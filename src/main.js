@@ -43,6 +43,10 @@ import './styles.css';
           year: '2026',
           liveUrl: 'https://alpasfarm.online/',
           repoUrl: 'https://github.com/Aberte-m4rlon/ALPASFARM',
+          previewImg: '/previews/alpasfarm.jpg',
+          secondaryPreviewImg: '/previews/alpasfarm-landing.jpg',
+          secondaryPreviewLabel: 'Platform Landing',
+          iframeAllowed: true,
           metrics: [
             { value: '3.53 / 4.00', label: 'ISO/IEC 25010 Quality' },
             { value: '3.63 / 4.00', label: 'UTAUT Acceptance' },
@@ -78,6 +82,8 @@ import './styles.css';
           year: '2026',
           liveUrl: 'https://pamtrack-rouge.vercel.app',
           repoUrl: 'https://github.com/Aberte-m4rlon/PamTrack',
+          previewImg: '/previews/pamtrack.jpg',
+          iframeAllowed: false,
           summary: 'Provincial commuter fare monitoring and live trip-safety web app serving Calapan City and all 14 municipalities of Oriental Mindoro—with OpenStreetMap/OSRM routing, strict official-vs-community fare separation, live trip sharing, and offline emergency alert audio.',
           problem: 'Commuters across provincial corridors lack a trustworthy, mobile-first reference for verified fares versus informal estimates, as well as reliable live trip sharing on intermittent mobile networks.',
           solution: 'Engineered a Tagalog-localized React/Supabase platform with PostgreSQL check constraints enforcing zero fabricated official fares, OSRM road-distance calculations, and real-time trip sharing with speed, heading, trail, and ETA.',
@@ -237,7 +243,9 @@ import './styles.css';
           year: '2025',
           liveUrl: 'https://car-brown-delta.vercel.app',
           repoUrl: 'https://github.com/Aberte-m4rlon/Car',
-          summary: 'Motion-driven Progressive Web App automotive storefront built with React, Framer Motion, and Vite PWA—guiding buyers seamlessly from editorial landing page to vehicle catalog and order confirmation.',
+          previewImg: '/previews/car.jpg',
+          iframeAllowed: true,
+          summary: 'Motion-driven Progressive Web App automotive storefront (AutoSphere) built with React, Framer Motion, and Vite PWA—guiding buyers seamlessly from editorial landing page to vehicle catalog and order confirmation.',
           problem: 'Showroom catalogs often feel sluggish on mobile devices and break down between browsing specs and placing an order.',
           solution: 'Engineered an installable React PWA with hardware-accelerated Framer Motion transitions, responsive car listing views, and a dedicated order workflow.',
           stack: ['React', 'JavaScript', 'Vite PWA', 'Framer Motion', 'Tailwind CSS', 'React Router', 'Axios'],
@@ -294,31 +302,29 @@ import './styles.css';
       ];
 
       const CREDENTIALS = [
-        // 5 Featured Resume Credentials
-        { title: 'Cyber Threat Management', issuer: 'Cisco Networking Academy · Digital Credential', date: 'Oct 2026', category: 'Security', featured: true },
-        { title: '8th MIMAROPA Regional IT Congress', issuer: 'Divine Word College of Calapan, Inc.', date: 'Nov 2026', category: 'UI & Leadership', featured: true },
-        { title: 'Minds Meet Interface: Effective UI Design', issuer: 'Certificate of Participation · Signed Series Ep. 1', date: 'Oct 2026', category: 'UI & Leadership', featured: true },
-        { title: 'Cyber Security 101: Legal Rights & Protective Measures', issuer: 'Certificate of Appreciation · Signed Series Ep. 5', date: 'Oct 2026', category: 'Security', featured: true },
-        { title: 'Code to Success: Mastering SDLC', issuer: 'Clarendon College / JPCS & PSITE MIMAROPA', date: 'Aug 2026', category: 'AI & Dev', featured: true },
-        // 18 Signed IT Seminar Series Certificates from Google Drive
-        { title: 'Ep. 18 · AI Revolution: How Artificial Intelligence is Changing the IT Industry', issuer: 'Signed Certificate · IT Seminar Series', date: '2026', category: 'AI & Dev', featured: false },
-        { title: 'Ep. 17 · Building Beyond Code: Introduction to IT Startup Entrepreneurship', issuer: 'Signed Certificate · IT Seminar Series', date: '2026', category: 'UI & Leadership', featured: false },
-        { title: 'Ep. 16 · Confidentiality in the Digital World: Safeguarding Data Against Cyber Threats', issuer: 'Signed Certificate · IT Seminar Series', date: '2026', category: 'Security', featured: false },
-        { title: 'Ep. 15 · Tech To Profit: Turning Digital Skills Into Side Hustle Opportunities', issuer: 'Signed Certificate · IT Seminar Series', date: '2026', category: 'UI & Leadership', featured: false },
-        { title: 'Ep. 14 · Prompt To Programs: Leveraging Generative AI in Software Development', issuer: 'Signed Certificate · IT Seminar Series', date: '2026', category: 'AI & Dev', featured: false },
-        { title: 'Ep. 13 · Understanding Artificial Intelligence: Applications & Impacts on IT', issuer: 'Signed Certificate · IT Seminar Series', date: '2026', category: 'AI & Dev', featured: false },
-        { title: 'Ep. 12 · Marketing in the AI Era: Tools, Trends, and Media Literacy', issuer: 'Signed Certificate · IT Seminar Series', date: '2026', category: 'UI & Leadership', featured: false },
-        { title: 'Ep. 11 · Think Before You Click: Surviving Scams, AI, and Misinformation', issuer: 'Signed Certificate · IT Seminar Series', date: '2026', category: 'Security', featured: false },
-        { title: 'Ep. 10 · IoT Unlocked: How Everyday Devices Talk to Each Other', issuer: 'Signed Certificate · IT Seminar Series', date: '2026', category: 'AI & Dev', featured: false },
-        { title: 'Ep. 9 · Will AI Take Your Job? Skills You Need in an AI-Powered World', issuer: 'Signed Certificate · IT Seminar Series', date: '2026', category: 'AI & Dev', featured: false },
-        { title: 'Ep. 8 · Getting Started with Git and GitHub', issuer: 'Signed Certificate · IT Seminar Series', date: '2026', category: 'AI & Dev', featured: false },
-        { title: 'Ep. 7 · CREATE. INNOVATE. PROTECT.: Intellectual Property Rights in IT', issuer: 'Signed Certificate · IT Seminar Series', date: '2026', category: 'Security', featured: false },
-        { title: 'Ep. 6 · Deepfakes and Misinformation: Navigating Truth in the Digital Age', issuer: 'Signed Certificate · IT Seminar Series', date: '2026', category: 'Security', featured: false },
-        { title: 'Ep. 5 · Cyber Security 101: Legal Rights, Daily Threats & Protective Measures', issuer: 'Signed Certificate · IT Seminar Series', date: '2026', category: 'Security', featured: false },
-        { title: 'Ep. 4 · TechSpark: Turning Ideas Into Digital Responsibilities', issuer: 'Signed Certificate · IT Seminar Series', date: '2026', category: 'UI & Leadership', featured: false },
-        { title: 'Ep. 3 · Digital Integrity: Upholding Ethics in IT Operations', issuer: 'Signed Certificate · IT Seminar Series', date: '2026', category: 'Security', featured: false },
-        { title: 'Ep. 2 · Introduction to Cybersecurity: Threats, Attacks & Digital Protection', issuer: 'Signed Certificate · IT Seminar Series', date: '2026', category: 'Security', featured: false },
-        { title: 'Ep. 1 · Minds Meet Interface: How User Behavior Shapes Effective UI Design', issuer: 'Signed Certificate · IT Seminar Series', date: '2026', category: 'UI & Leadership', featured: false }
+        // 3 External Resume Credentials (verified on Resume PDF)
+        { id: 'cisco-ctm', title: 'Cyber Threat Management', issuer: 'Cisco Networking Academy · Digital Credential', date: 'Oct 2026', category: 'Security', featured: true, image: '' },
+        { id: 'mimaropa-8th', title: '8th MIMAROPA Regional IT Congress', issuer: 'Divine Word College of Calapan, Inc.', date: 'Nov 2026', category: 'UI & Leadership', featured: true, image: '' },
+        { id: 'sdlc-clarendon', title: 'Code to Success: Mastering SDLC', issuer: 'Clarendon College / JPCS & PSITE MIMAROPA', date: 'Aug 2026', category: 'AI & Dev', featured: true, image: '' },
+        // 18 Signed IT Seminar Series Certificates with Real Rendered Previews from Google Drive
+        { id: 'ep01', title: 'Ep. 1 · Minds Meet Interface: Effective UI Design', issuer: 'Mindoro State University · JPCS & PSITE (Signed)', date: 'Oct 2026', category: 'UI & Leadership', featured: true, image: '/certs/ep01.jpg' },
+        { id: 'ep05', title: 'Ep. 5 · Cyber Security 101: Legal Rights & Protective Measures', issuer: 'Mindoro State University · JPCS (Signed Appreciation)', date: 'Oct 2026', category: 'Security', featured: true, image: '/certs/ep05.jpg' },
+        { id: 'ep18', title: 'Ep. 18 · AI Revolution: How AI is Changing the IT Industry', issuer: 'Mindoro State University · JPCS (Signed)', date: 'Oct 2026', category: 'AI & Dev', featured: false, image: '/certs/ep18.jpg' },
+        { id: 'ep14', title: 'Ep. 14 · Prompt To Programs: Leveraging Generative AI in Dev', issuer: 'Mindoro State University · JPCS (Signed)', date: 'Oct 2026', category: 'AI & Dev', featured: false, image: '/certs/ep14.jpg' },
+        { id: 'ep08', title: 'Ep. 8 · Getting Started with Git and GitHub', issuer: 'Mindoro State University · JPCS (Signed)', date: 'Oct 2026', category: 'AI & Dev', featured: false, image: '/certs/ep08.jpg' },
+        { id: 'ep10', title: 'Ep. 10 · IoT Unlocked: How Everyday Devices Talk to Each Other', issuer: 'Mindoro State University · JPCS (Signed)', date: 'Oct 2026', category: 'AI & Dev', featured: false, image: '/certs/ep10.jpg' },
+        { id: 'ep17', title: 'Ep. 17 · Building Beyond Code: IT Startup Entrepreneurship', issuer: 'Mindoro State University · JPCS (Signed)', date: 'Oct 2026', category: 'UI & Leadership', featured: false, image: '/certs/ep17.jpg' },
+        { id: 'ep16', title: 'Ep. 16 · Confidentiality in the Digital World: Safeguarding Data', issuer: 'Mindoro State University · JPCS (Signed)', date: 'Oct 2026', category: 'Security', featured: false, image: '/certs/ep16.jpg' },
+        { id: 'ep15', title: 'Ep. 15 · Tech To Profit: Turning Digital Skills Into Side Hustles', issuer: 'Mindoro State University · JPCS (Signed)', date: 'Oct 2026', category: 'UI & Leadership', featured: false, image: '/certs/ep15.jpg' },
+        { id: 'ep13', title: 'Ep. 13 · Understanding Artificial Intelligence in IT', issuer: 'Mindoro State University · JPCS (Signed)', date: 'Oct 2026', category: 'AI & Dev', featured: false, image: '/certs/ep13.jpg' },
+        { id: 'ep12', title: 'Ep. 12 · Marketing in the AI Era: Tools, Trends & Media Literacy', issuer: 'Mindoro State University · JPCS (Signed)', date: 'Oct 2026', category: 'UI & Leadership', featured: false, image: '/certs/ep12.jpg' },
+        { id: 'ep11', title: 'Ep. 11 · Think Before You Click: Surviving Scams & AI', issuer: 'Mindoro State University · JPCS (Signed)', date: 'Oct 2026', category: 'Security', featured: false, image: '/certs/ep11.jpg' },
+        { id: 'ep09', title: 'Ep. 9 · Will AI Take Your Job? Skills for an AI-Powered World', issuer: 'Mindoro State University · JPCS (Signed)', date: 'Oct 2026', category: 'AI & Dev', featured: false, image: '/certs/ep09.jpg' },
+        { id: 'ep07', title: 'Ep. 7 · CREATE. INNOVATE. PROTECT.: IP Rights in IT', issuer: 'Mindoro State University · JPCS (Signed)', date: 'Oct 2026', category: 'Security', featured: false, image: '/certs/ep07.jpg' },
+        { id: 'ep06', title: 'Ep. 6 · Deepfakes & Misinformation: Navigating Digital Truth', issuer: 'Mindoro State University · JPCS (Signed)', date: 'Oct 2026', category: 'Security', featured: false, image: '/certs/ep06.jpg' },
+        { id: 'ep04', title: 'Ep. 4 · TechSpark: Turning Ideas Into Digital Responsibilities', issuer: 'Mindoro State University · JPCS (Signed)', date: 'Oct 2026', category: 'UI & Leadership', featured: false, image: '/certs/ep04.jpg' },
+        { id: 'ep03', title: 'Ep. 3 · Digital Integrity: Upholding Ethics in IT Operations', issuer: 'Mindoro State University · JPCS (Signed)', date: 'Oct 2026', category: 'Security', featured: false, image: '/certs/ep03.jpg' },
+        { id: 'ep02', title: 'Ep. 2 · Introduction to Cybersecurity: Threats & Protection', issuer: 'Mindoro State University · JPCS (Signed)', date: 'Oct 2026', category: 'Security', featured: false, image: '/certs/ep02.jpg' }
       ];
 
       // =========================================================================
@@ -331,8 +337,9 @@ import './styles.css';
         layerFilter: '',
         viewMode: 'grid', // 'grid' | 'list'
         activeModalIndex: -1,
+        activeCertIndex: -1,
         activeCapability: 'frontend',
-        certFilter: 'featured',
+        certFilter: 'gallery',
         activeScope: 'Junior Developer Role',
         pamOrigin: 'Bongabong',
         pamDest: 'Pinamalayan',
@@ -738,6 +745,24 @@ import './styles.css';
                   : p.id === 'games'
                     ? '9 Mini-Games'
                     : p.year;
+            const previewBlock = p.previewImg ? `
+              <button type="button" data-open-project="${p.id}"
+                      class="relative block w-full overflow-hidden border-b border-[var(--border)] bg-[var(--content)] text-left cursor-pointer focus-ring group/preview"
+                      aria-label="Inspect live preview for ${escapeHtml(p.name)}">
+                <div class="aspect-[16/10] w-full overflow-hidden">
+                  <img src="${p.previewImg}" alt="Real website preview of ${escapeHtml(p.name)}" loading="lazy"
+                       class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover/preview:scale-[1.03]" />
+                </div>
+                <div class="absolute inset-x-0 bottom-0 p-3 flex items-center justify-between gap-2 bg-gradient-to-t from-black/70 via-black/30 to-transparent">
+                  <span class="px-2.5 py-1 rounded-lg bg-black/65 backdrop-blur-md text-white font-mono text-xs border border-white/15">
+                    ${p.iframeAllowed ? 'Real Capture + Interactive Embed' : 'Real Live Capture'}
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg bg-white/95 text-neutral-900 font-semibold text-xs shadow-sm transition-transform duration-200 group-hover/preview:translate-x-0.5">
+                    Preview Site →
+                  </span>
+                </div>
+              </button>
+            ` : '';
             return `
             <article class="surface-elevated spotlight-card interactive-card rounded-2xl flex flex-col justify-between min-w-0 overflow-hidden group">
               <!-- Architectural Header Ribbon -->
@@ -752,6 +777,8 @@ import './styles.css';
                   <span class="text-[var(--muted-foreground)] hidden sm:inline">${escapeHtml(highlightChip)}</span>
                 </div>
               </div>
+
+              ${previewBlock}
 
               <!-- Card Body -->
               <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5 min-w-0">
@@ -922,7 +949,60 @@ import './styles.css';
           </div>
         ` : '';
 
+        const websitePreviewBlock = p.previewImg ? `
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--content)] overflow-hidden">
+            <div class="px-3.5 py-2.5 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-[var(--border)] shrink-0"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[var(--border)] shrink-0"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[var(--border)] shrink-0"></span>
+                <span class="font-mono text-xs text-[var(--muted-foreground)] truncate ml-1">${escapeHtml(p.liveUrl)}</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Website preview modes">
+                <button type="button" data-preview-mode="snapshot" aria-selected="true"
+                        class="tab-pill px-2.5 py-1 rounded-lg border border-[var(--border)] text-xs font-medium cursor-pointer focus-ring">
+                  Real Capture
+                </button>
+                ${p.secondaryPreviewImg ? `
+                  <button type="button" data-preview-mode="secondary" aria-selected="false"
+                          class="tab-pill px-2.5 py-1 rounded-lg border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] cursor-pointer focus-ring">
+                    ${escapeHtml(p.secondaryPreviewLabel || 'Alt View')}
+                  </button>
+                ` : ''}
+                ${p.iframeAllowed ? `
+                  <button type="button" data-preview-mode="live" aria-selected="false"
+                          class="tab-pill px-2.5 py-1 rounded-lg border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] cursor-pointer focus-ring">
+                    Live Interactive Site
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+
+            <div id="modal-preview-viewport-bar" class="hidden px-3.5 py-2 border-b border-[var(--border)] bg-[var(--card)] flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-mono text-[var(--muted-foreground)]">Live embedded preview — interact directly below</span>
+              <div class="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] p-0.5 bg-[var(--content)]">
+                <button type="button" data-vp="desktop" aria-pressed="true" class="tab-pill px-2.5 py-0.5 rounded-md text-xs font-medium cursor-pointer">Desktop</button>
+                <button type="button" data-vp="mobile" aria-pressed="false" class="tab-pill px-2.5 py-0.5 rounded-md text-xs font-medium cursor-pointer">Mobile (390px)</button>
+              </div>
+            </div>
+
+            <div id="modal-preview-stage" class="bg-[var(--content)] flex justify-center overflow-hidden">
+              <img src="${p.previewImg}" alt="Real website preview of ${escapeHtml(p.name)}"
+                   class="w-full max-h-[420px] object-cover object-top block" />
+            </div>
+
+            ${!p.iframeAllowed ? `
+              <div class="px-3.5 py-2 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+                <span>Live site enforces <code class="font-mono text-[var(--foreground)]">X-Frame-Options: DENY</code> for commuter security — showing verified real capture.</span>
+                <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="font-mono text-[var(--link)] hover:underline shrink-0">Launch Live ↗</a>
+              </div>
+            ` : ''}
+          </div>
+        ` : '';
+
         document.getElementById('modal-body').innerHTML = `
+          ${websitePreviewBlock}
+
           ${metricsBlock}
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -973,6 +1053,52 @@ import './styles.css';
             </div>
           </div>
         `;
+
+        // Wire browser-chrome preview mode switcher inside modal
+        if (p.previewImg) {
+          const stage = document.getElementById('modal-preview-stage');
+          const vpBar = document.getElementById('modal-preview-viewport-bar');
+          let currentVp = 'desktop';
+
+          const setPreviewMode = (mode) => {
+            document.querySelectorAll('#modal-body [data-preview-mode]').forEach((b) => {
+              const active = b.dataset.previewMode === mode;
+              b.setAttribute('aria-selected', String(active));
+              b.classList.toggle('text-[var(--muted-foreground)]', !active);
+            });
+            if (vpBar) vpBar.classList.toggle('hidden', mode !== 'live');
+
+            if (mode === 'snapshot') {
+              stage.innerHTML = `<img src="${p.previewImg}" alt="Real website preview of ${escapeHtml(p.name)}" class="w-full max-h-[420px] object-cover object-top block" />`;
+            } else if (mode === 'secondary' && p.secondaryPreviewImg) {
+              stage.innerHTML = `<img src="${p.secondaryPreviewImg}" alt="${escapeHtml(p.secondaryPreviewLabel || 'Alternate view')}" class="w-full max-h-[420px] object-cover object-top block" />`;
+            } else if (mode === 'live' && p.iframeAllowed) {
+              const widthClass = currentVp === 'mobile' ? 'w-[390px] max-w-full rounded-xl my-3 border border-[var(--border)] shadow-lg' : 'w-full';
+              stage.innerHTML = `<iframe src="${p.liveUrl}" title="Live interactive preview of ${escapeHtml(p.name)}" class="${widthClass} h-[460px] bg-white border-0" loading="eager" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+            }
+          };
+
+          document.querySelectorAll('#modal-body [data-preview-mode]').forEach((btn) => {
+            btn.addEventListener('click', () => setPreviewMode(btn.dataset.previewMode));
+          });
+
+          if (vpBar) {
+            vpBar.querySelectorAll('[data-vp]').forEach((vpBtn) => {
+              vpBtn.addEventListener('click', () => {
+                currentVp = vpBtn.dataset.vp;
+                vpBar.querySelectorAll('[data-vp]').forEach((b) => {
+                  b.setAttribute('aria-pressed', String(b.dataset.vp === currentVp));
+                });
+                const iframe = stage.querySelector('iframe');
+                if (iframe) {
+                  iframe.className = currentVp === 'mobile'
+                    ? 'w-[390px] max-w-full rounded-xl my-3 border border-[var(--border)] shadow-lg h-[460px] bg-white'
+                    : 'w-full h-[460px] bg-white border-0';
+                }
+              });
+            });
+          }
+        }
 
         const links = [];
         if (p.sandboxTab) {
@@ -1399,39 +1525,122 @@ import './styles.css';
       });
 
       // =========================================================================
-      // 4B. INTERACTIVE CREDENTIALS & TRAINING LEDGER
+      // 4B. VISUAL REAL CERTIFICATE GALLERY & LIGHTBOX
       // =========================================================================
+      const VISUAL_CERTS = CREDENTIALS.filter((c) => Boolean(c.image));
+      const certModal = document.getElementById('cert-modal');
+
+      function openCertModal(certId) {
+        const idx = VISUAL_CERTS.findIndex((c) => c.id === certId);
+        if (idx === -1) return;
+        state.activeCertIndex = idx;
+        renderCertModalContent(VISUAL_CERTS[idx], idx);
+        certModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        document.getElementById('cert-modal-close').focus();
+      }
+
+      function closeCertModal() {
+        certModal.classList.add('hidden');
+        document.body.style.overflow = '';
+        state.activeCertIndex = -1;
+      }
+
+      function renderCertModalContent(c, idx) {
+        document.getElementById('cert-modal-counter').textContent = `${idx + 1} / ${VISUAL_CERTS.length}`;
+        document.getElementById('cert-modal-category').textContent = c.category;
+        document.getElementById('cert-modal-date').textContent = c.date;
+        document.getElementById('cert-modal-title').textContent = c.title;
+        document.getElementById('cert-modal-issuer').textContent = c.issuer;
+        const img = document.getElementById('cert-modal-img');
+        img.src = c.image;
+        img.alt = c.title;
+        document.getElementById('cert-modal-open-full').href = c.image;
+      }
+
+      document.getElementById('cert-modal-close').addEventListener('click', closeCertModal);
+      document.getElementById('cert-modal-backdrop').addEventListener('click', closeCertModal);
+      document.getElementById('cert-modal-prev').addEventListener('click', () => {
+        if (state.activeCertIndex < 0) return;
+        const prev = (state.activeCertIndex - 1 + VISUAL_CERTS.length) % VISUAL_CERTS.length;
+        state.activeCertIndex = prev;
+        renderCertModalContent(VISUAL_CERTS[prev], prev);
+      });
+      document.getElementById('cert-modal-next').addEventListener('click', () => {
+        if (state.activeCertIndex < 0) return;
+        const next = (state.activeCertIndex + 1) % VISUAL_CERTS.length;
+        state.activeCertIndex = next;
+        renderCertModalContent(VISUAL_CERTS[next], next);
+      });
+
       function renderCredentials() {
         const listEl = document.getElementById('certs-list');
         const countEl = document.getElementById('certs-count-label');
         const filter = state.certFilter;
 
         const items = CREDENTIALS.filter((c) => {
+          if (filter === 'gallery') return Boolean(c.image);
           if (filter === 'featured') return c.featured;
-          if (filter === 'all') return true;
           return c.category === filter;
         });
 
-        countEl.textContent = filter === 'featured'
-          ? 'Showing 5 featured resume credentials · Switch tabs to browse all 23'
-          : `Showing ${items.length} of ${CREDENTIALS.length} verified credentials & signed seminar trainings`;
+        const withPreview = items.filter((c) => Boolean(c.image));
+        const resumeOnly = items.filter((c) => !c.image);
 
-        listEl.innerHTML = items.map((c) => `
-          <div class="surface-subtle rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div class="min-w-0">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-xs sm:text-sm font-semibold text-[var(--foreground)]">${escapeHtml(c.title)}</span>
-                ${c.featured ? '<span class="chip-tint px-2 py-0.5 rounded font-mono text-xs">Resume</span>' : ''}
+        countEl.textContent = filter === 'gallery'
+          ? `Showing all ${withPreview.length} real signed certificate previews · Click any card to inspect full-screen`
+          : `Showing ${items.length} credentials (${withPreview.length} with real certificate preview)`;
+
+        let html = '';
+
+        if (resumeOnly.length) {
+          html += `<div class="space-y-2 ${withPreview.length ? 'mb-4' : ''}">` + resumeOnly.map((c) => `
+            <div class="surface-subtle rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs sm:text-sm font-semibold text-[var(--foreground)]">${escapeHtml(c.title)}</span>
+                  <span class="chip-tint px-2 py-0.5 rounded-md font-mono text-xs">Resume Verified</span>
+                </div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${escapeHtml(c.issuer)}</div>
               </div>
-              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${escapeHtml(c.issuer)}</div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="chip-neutral px-2 py-0.5 rounded-md font-mono text-xs">${escapeHtml(c.category)}</span>
+                <span class="font-mono text-xs text-[var(--muted-foreground)] tabular-nums">${escapeHtml(c.date)}</span>
+              </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <span class="chip-neutral px-2 py-0.5 rounded font-mono text-xs">${escapeHtml(c.category)}</span>
-              <span class="font-mono text-xs text-[var(--muted-foreground)] tabular-nums">${escapeHtml(c.date)}</span>
-            </div>
-          </div>
-        `).join('');
+          `).join('') + `</div>`;
+        }
+
+        if (withPreview.length) {
+          html += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">` + withPreview.map((c) => `
+            <button type="button" data-open-cert="${c.id}"
+                    class="surface-subtle interactive-card rounded-xl overflow-hidden text-left cursor-pointer focus-ring group flex flex-col">
+              <div class="relative aspect-[1.41/1] w-full overflow-hidden bg-white border-b border-[var(--border)]">
+                <img src="${c.image}" alt="${escapeHtml(c.title)}" loading="lazy"
+                     class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+                <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-black/65 backdrop-blur-sm text-white font-mono text-xs opacity-90 group-hover:opacity-100">
+                  Inspect ↗
+                </span>
+              </div>
+              <div class="p-3 space-y-1 flex-1 flex flex-col justify-between">
+                <div class="text-xs font-semibold text-[var(--foreground)] leading-snug line-clamp-2">${escapeHtml(c.title)}</div>
+                <div class="flex items-center justify-between gap-2 pt-1 text-xs font-mono text-[var(--muted-foreground)]">
+                  <span class="truncate">${escapeHtml(c.category)}</span>
+                  <span class="shrink-0">${escapeHtml(c.date)}</span>
+                </div>
+              </div>
+            </button>
+          `).join('') + `</div>`;
+        }
+
+        listEl.innerHTML = html;
       }
+
+      document.getElementById('certs-list').addEventListener('click', (e) => {
+        const card = e.target.closest('[data-open-cert]');
+        if (!card) return;
+        openCertModal(card.dataset.openCert);
+      });
 
       document.getElementById('cert-filters').addEventListener('click', (e) => {
         const btn = e.target.closest('[data-cert-filter]');
@@ -1824,7 +2033,13 @@ import './styles.css';
         }
         if (e.key === 'Escape') {
           if (!cmdModal.classList.contains('hidden')) closeCmdPalette();
+          else if (!certModal.classList.contains('hidden')) closeCertModal();
           else if (!projectModal.classList.contains('hidden')) closeProjectModal();
+          return;
+        }
+        if (!certModal.classList.contains('hidden')) {
+          if (e.key === 'ArrowLeft') document.getElementById('cert-modal-prev').click();
+          if (e.key === 'ArrowRight') document.getElementById('cert-modal-next').click();
           return;
         }
         if (!projectModal.classList.contains('hidden')) {
