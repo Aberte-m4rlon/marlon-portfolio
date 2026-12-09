@@ -302,29 +302,19 @@ import './styles.css';
       ];
 
       const CREDENTIALS = [
-        // 3 External Resume Credentials (verified on Resume PDF)
-        { id: 'cisco-ctm', title: 'Cyber Threat Management', issuer: 'Cisco Networking Academy · Digital Credential', date: 'Oct 2026', category: 'Security', featured: true, image: '' },
-        { id: 'mimaropa-8th', title: '8th MIMAROPA Regional IT Congress', issuer: 'Divine Word College of Calapan, Inc.', date: 'Nov 2026', category: 'UI & Leadership', featured: true, image: '' },
-        { id: 'sdlc-clarendon', title: 'Code to Success: Mastering SDLC', issuer: 'Clarendon College / JPCS & PSITE MIMAROPA', date: 'Aug 2026', category: 'AI & Dev', featured: true, image: '' },
-        // 18 Signed IT Seminar Series Certificates with Real Rendered Previews from Google Drive
-        { id: 'ep01', title: 'Ep. 1 · Minds Meet Interface: Effective UI Design', issuer: 'Mindoro State University · JPCS & PSITE (Signed)', date: 'Oct 2026', category: 'UI & Leadership', featured: true, image: '/certs/ep01.jpg' },
-        { id: 'ep05', title: 'Ep. 5 · Cyber Security 101: Legal Rights & Protective Measures', issuer: 'Mindoro State University · JPCS (Signed Appreciation)', date: 'Oct 2026', category: 'Security', featured: true, image: '/certs/ep05.jpg' },
-        { id: 'ep18', title: 'Ep. 18 · AI Revolution: How AI is Changing the IT Industry', issuer: 'Mindoro State University · JPCS (Signed)', date: 'Oct 2026', category: 'AI & Dev', featured: false, image: '/certs/ep18.jpg' },
-        { id: 'ep14', title: 'Ep. 14 · Prompt To Programs: Leveraging Generative AI in Dev', issuer: 'Mindoro State University · JPCS (Signed)', date: 'Oct 2026', category: 'AI & Dev', featured: false, image: '/certs/ep14.jpg' },
-        { id: 'ep08', title: 'Ep. 8 · Getting Started with Git and GitHub', issuer: 'Mindoro State University · JPCS (Signed)', date: 'Oct 2026', category: 'AI & Dev', featured: false, image: '/certs/ep08.jpg' },
-        { id: 'ep10', title: 'Ep. 10 · IoT Unlocked: How Everyday Devices Talk to Each Other', issuer: 'Mindoro State University · JPCS (Signed)', date: 'Oct 2026', category: 'AI & Dev', featured: false, image: '/certs/ep10.jpg' },
-        { id: 'ep17', title: 'Ep. 17 · Building Beyond Code: IT Startup Entrepreneurship', issuer: 'Mindoro State University · JPCS (Signed)', date: 'Oct 2026', category: 'UI & Leadership', featured: false, image: '/certs/ep17.jpg' },
-        { id: 'ep16', title: 'Ep. 16 · Confidentiality in the Digital World: Safeguarding Data', issuer: 'Mindoro State University · JPCS (Signed)', date: 'Oct 2026', category: 'Security', featured: false, image: '/certs/ep16.jpg' },
-        { id: 'ep15', title: 'Ep. 15 · Tech To Profit: Turning Digital Skills Into Side Hustles', issuer: 'Mindoro State University · JPCS (Signed)', date: 'Oct 2026', category: 'UI & Leadership', featured: false, image: '/certs/ep15.jpg' },
-        { id: 'ep13', title: 'Ep. 13 · Understanding Artificial Intelligence in IT', issuer: 'Mindoro State University · JPCS (Signed)', date: 'Oct 2026', category: 'AI & Dev', featured: false, image: '/certs/ep13.jpg' },
-        { id: 'ep12', title: 'Ep. 12 · Marketing in the AI Era: Tools, Trends & Media Literacy', issuer: 'Mindoro State University · JPCS (Signed)', date: 'Oct 2026', category: 'UI & Leadership', featured: false, image: '/certs/ep12.jpg' },
-        { id: 'ep11', title: 'Ep. 11 · Think Before You Click: Surviving Scams & AI', issuer: 'Mindoro State University · JPCS (Signed)', date: 'Oct 2026', category: 'Security', featured: false, image: '/certs/ep11.jpg' },
-        { id: 'ep09', title: 'Ep. 9 · Will AI Take Your Job? Skills for an AI-Powered World', issuer: 'Mindoro State University · JPCS (Signed)', date: 'Oct 2026', category: 'AI & Dev', featured: false, image: '/certs/ep09.jpg' },
-        { id: 'ep07', title: 'Ep. 7 · CREATE. INNOVATE. PROTECT.: IP Rights in IT', issuer: 'Mindoro State University · JPCS (Signed)', date: 'Oct 2026', category: 'Security', featured: false, image: '/certs/ep07.jpg' },
-        { id: 'ep06', title: 'Ep. 6 · Deepfakes & Misinformation: Navigating Digital Truth', issuer: 'Mindoro State University · JPCS (Signed)', date: 'Oct 2026', category: 'Security', featured: false, image: '/certs/ep06.jpg' },
-        { id: 'ep04', title: 'Ep. 4 · TechSpark: Turning Ideas Into Digital Responsibilities', issuer: 'Mindoro State University · JPCS (Signed)', date: 'Oct 2026', category: 'UI & Leadership', featured: false, image: '/certs/ep04.jpg' },
-        { id: 'ep03', title: 'Ep. 3 · Digital Integrity: Upholding Ethics in IT Operations', issuer: 'Mindoro State University · JPCS (Signed)', date: 'Oct 2026', category: 'Security', featured: false, image: '/certs/ep03.jpg' },
-        { id: 'ep02', title: 'Ep. 2 · Introduction to Cybersecurity: Threats & Protection', issuer: 'Mindoro State University · JPCS (Signed)', date: 'Oct 2026', category: 'Security', featured: false, image: '/certs/ep02.jpg' }
+        // 10 Real Named Certificates (retrieved from Marlon's Gmail & linked participant folders)
+        { id: 'mimaropa-8th', title: '8th MIMAROPA Regional IT Congress (CODE GREEN 2026)', issuer: 'Divine Word College of Calapan, Inc. · School of IT & JPCS', date: 'Nov 20, 2026', category: 'UI & Leadership', featured: true, image: '/certs/mimaropa-8th.jpg' },
+        { id: 'minds-meet-interface', title: 'Minds Meet Interface: How User Behaviour Shapes Effective UI Design', issuer: 'Mindoro State University · JPCS MinSU Bongabong Chapter', date: 'Oct 17, 2026', category: 'UI & Leadership', featured: true, image: '/certs/minds-meet-interface.jpg' },
+        { id: 'cyber-security-101', title: 'Cyber Security 101: Legal Rights, Daily Threats & Protective Measures', issuer: 'Mindoro State University · JPCS (Certificate of Appreciation)', date: 'Oct 18, 2026', category: 'Security', featured: true, image: '/certs/cyber-security-101.jpg' },
+        { id: 'mastering-sdlc', title: 'Code to Success: Mastering Software Development Life Cycle (SDLC)', issuer: 'Clarendon College · JPCS & PSITE MIMAROPA', date: 'Aug 12, 2026', category: 'AI & Dev', featured: true, image: '/certs/mastering-sdlc.jpg' },
+        { id: 'infosectrain-coasp', title: 'Inside COASP: Offensive Security for Modern AI Systems (2 CPE)', issuer: 'InfosecTrain · Certificate of Achievement (ID: ISTE26x784860812)', date: 'Aug 12, 2026', category: 'Security', featured: true, image: '/certs/infosectrain-coasp.jpg' },
+        { id: 'cloud-essentials', title: 'Cloud Computing Essentials: AWS, Microsoft Azure & Google Cloud', issuer: 'Clarendon College · JPCS & PSITE MIMAROPA (Certificate of Appreciation)', date: 'Aug 11, 2026', category: 'AI & Dev', featured: true, image: '/certs/cloud-essentials.jpg' },
+        { id: 'will-ai-take-your-job', title: 'Will AI Take Your Job? Skills You Need in an AI-Powered World', issuer: 'Mindoro State University · JPCS MinSU Bongabong Chapter', date: 'Oct 23, 2026', category: 'AI & Dev', featured: false, image: '/certs/will-ai-take-your-job.jpg' },
+        { id: 'deepfakes-misinfo', title: 'Deepfakes & Misinformation: Navigating Truth in the Digital Age', issuer: 'Mindoro State University · JPCS MinSU Bongabong Chapter', date: 'Oct 18, 2026', category: 'Security', featured: false, image: '/certs/deepfakes-misinfo.jpg' },
+        { id: 'techspark', title: 'TECHSPARK: Turning Ideas Into Digital Responsibilities', issuer: 'Mindoro State University · JPCS MinSU Bongabong Chapter', date: 'Oct 17, 2026', category: 'UI & Leadership', featured: false, image: '/certs/techspark.jpg' },
+        { id: 'cybersecurity-digital-age', title: 'Cybersecurity in the Digital Age: Threats, Defenses & Best Practices', issuer: 'Clarendon College · JPCS & PSITE MIMAROPA', date: 'Aug 12, 2026', category: 'Security', featured: false, image: '/certs/cybersecurity-digital-age.jpg' },
+        // Verified Digital Credential (Cisco NetAcad completion email; PDF hosted behind NetAcad login)
+        { id: 'cisco-ctm', title: 'Cyber Threat Management', issuer: 'Cisco Networking Academy · Verified via NetAcad Completion Email', date: 'Oct 27, 2026', category: 'Security', featured: true, badge: 'NetAcad Verified', image: '' }
       ];
 
       // =========================================================================
@@ -1585,21 +1575,21 @@ import './styles.css';
         });
 
         const withPreview = items.filter((c) => Boolean(c.image));
-        const resumeOnly = items.filter((c) => !c.image);
+        const verifiedOnly = items.filter((c) => !c.image);
 
         countEl.textContent = filter === 'gallery'
-          ? `Showing all ${withPreview.length} real signed certificate previews · Click any card to inspect full-screen`
-          : `Showing ${items.length} credentials (${withPreview.length} with real certificate preview)`;
+          ? `Showing all ${withPreview.length} named certificates (Marlon Jr. Aberte) · Click any card to inspect full-screen`
+          : `Showing ${items.length} credentials (${withPreview.length} named certificate ${withPreview.length === 1 ? 'preview' : 'previews'})`;
 
         let html = '';
 
-        if (resumeOnly.length) {
-          html += `<div class="space-y-2 ${withPreview.length ? 'mb-4' : ''}">` + resumeOnly.map((c) => `
+        if (verifiedOnly.length) {
+          html += `<div class="space-y-2 ${withPreview.length ? 'mb-4' : ''}">` + verifiedOnly.map((c) => `
             <div class="surface-subtle rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="text-xs sm:text-sm font-semibold text-[var(--foreground)]">${escapeHtml(c.title)}</span>
-                  <span class="chip-tint px-2 py-0.5 rounded-md font-mono text-xs">Resume Verified</span>
+                  <span class="chip-tint px-2 py-0.5 rounded-md font-mono text-xs">${escapeHtml(c.badge || 'Verified')}</span>
                 </div>
                 <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${escapeHtml(c.issuer)}</div>
               </div>
@@ -1615,9 +1605,9 @@ import './styles.css';
           html += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">` + withPreview.map((c) => `
             <button type="button" data-open-cert="${c.id}"
                     class="surface-subtle interactive-card rounded-xl overflow-hidden text-left cursor-pointer focus-ring group flex flex-col">
-              <div class="relative aspect-[1.41/1] w-full overflow-hidden bg-white border-b border-[var(--border)]">
+              <div class="relative aspect-[1.41/1] w-full overflow-hidden bg-white border-b border-[var(--border)] flex items-center justify-center">
                 <img src="${c.image}" alt="${escapeHtml(c.title)}" loading="lazy"
-                     class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+                     class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.03]" />
                 <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-black/65 backdrop-blur-sm text-white font-mono text-xs opacity-90 group-hover:opacity-100">
                   Inspect ↗
                 </span>
@@ -1723,12 +1713,15 @@ import './styles.css';
         }
         if (lower === 'certs' || lower === 'certifications') {
           appendCliLine(trimmed, [
-            'Featured Certifications & Training (plus 18 Signed Seminar Series PDFs):',
-            '  [Oct 2026] Cyber Threat Management — Cisco Networking Academy (Digital Credential)',
-            '  [Nov 2026] 8th MIMAROPA Regional IT Congress — Divine Word College of Calapan, Inc.',
-            '  [Oct 2026] Minds Meet Interface: Effective UI Design — Certificate of Participation',
-            '  [Oct 2026] Cyber Security 101: Legal Rights & Protective Measures — Certificate of Appreciation',
-            '  [Aug 2026] Code to Success: Mastering SDLC — Clarendon College / JPCS & PSITE MIMAROPA'
+            'Verified Credentials (10 Official Named Certificates + Cisco NetAcad):',
+            '  [Nov 2026] 8th MIMAROPA Regional IT Congress (CODE GREEN 2026) — DWCC School of IT & JPCS',
+            '  [Oct 2026] Cyber Threat Management — Cisco Networking Academy (NetAcad Verified)',
+            '  [Oct 2026] Minds Meet Interface: Effective UI Design — MinSU Bongabong JPCS',
+            '  [Oct 2026] Cyber Security 101: Legal Rights & Protective Measures — MinSU Bongabong JPCS',
+            '  [Aug 2026] Inside COASP: Offensive Security for Modern AI Systems (2 CPE) — InfosecTrain',
+            '  [Aug 2026] Code to Success: Mastering SDLC — Clarendon College / JPCS & PSITE MIMAROPA',
+            '  [Aug 2026] Cloud Computing Essentials (AWS, Azure, GCP) — Clarendon College / JPCS & PSITE',
+            '  + 4 additional named certificates in gallery (Will AI Take Your Job?, Deepfakes & Misinfo, TECHSPARK, Cybersecurity in the Digital Age)'
           ]);
           return;
         }
@@ -1911,7 +1904,7 @@ import './styles.css';
         })),
         {
           title: 'View Education, ISO/UTAUT Validation & Certifications',
-          subtitle: 'BSIT MinSU Bongabong · Cisco Cyber Threat Mgmt · 23 Credentials',
+          subtitle: 'BSIT MinSU Bongabong · 10 Named Certs · Cisco NetAcad',
           tag: 'Background',
           action: () => document.getElementById('background').scrollIntoView({ behavior: 'smooth' })
         },
