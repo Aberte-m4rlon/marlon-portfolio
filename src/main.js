@@ -256,34 +256,6 @@ import {
         { layer: 'UI & State', detail: 'React + TypeScript + Tailwind CSS Touch-First Interface' },
         { layer: 'Cloud Sync', detail: 'Supabase JS Client for Progress & Activity Persistence' }
       ]
-    },
-    {
-      id: 'car',
-      index: '08',
-      name: 'Auto Showcase & Order PWA',
-      repo: 'Aberte-m4rlon/Car',
-      tagline: 'Installable Progressive Web App for Vehicle Discovery & Ordering',
-      categories: ['Interactive'],
-      layers: ['frontend'],
-      year: '2025',
-      liveUrl: 'https://car-brown-delta.vercel.app',
-      repoUrl: 'https://github.com/Aberte-m4rlon/Car',
-      previewImg: '/previews/car.jpg',
-      iframeAllowed: true,
-      summary: 'Motion-driven Progressive Web App automotive storefront (AutoSphere) built with React, Framer Motion, and Vite PWA—guiding buyers seamlessly from editorial landing page to vehicle catalog and order confirmation.',
-      problem: 'Showroom catalogs often feel sluggish on mobile devices and break down between browsing specs and placing an order.',
-      solution: 'Engineered an installable React PWA with hardware-accelerated Framer Motion transitions, responsive car listing views, and a dedicated order workflow.',
-      stack: ['React', 'JavaScript', 'Vite PWA', 'Framer Motion', 'Tailwind CSS', 'React Router', 'Axios'],
-      highlights: [
-        'Configured with vite-plugin-pwa for fast repeat visits and home-screen installability',
-        'Dedicated Landing, Car Listing catalog, and Order Page flows with smooth Framer Motion transitions',
-        'Deployed live on Vercel for instant global access'
-      ],
-      architecture: [
-        { layer: 'Experience Layer', detail: 'React + React Router + Framer Motion Page & Card Choreography' },
-        { layer: 'PWA & Delivery', detail: 'Vite + vite-plugin-pwa Service Worker Caching + Vercel Edge Hosting' },
-        { layer: 'API Client', detail: 'Axios Data Layer powering Catalog & Order Workflows' }
-      ]
     }
   ];
 
@@ -295,7 +267,7 @@ import {
       headline: 'Responsive, high-clarity interfaces engineered for mobile & desktop.',
       description: 'I build production web UIs with Laravel Blade, Tailwind CSS, React/TypeScript, Chart.js, and Alpine.js—prioritizing intuitive information hierarchy, responsive breakpoints, and smooth interaction flows.',
       skills: ['Tailwind CSS', 'Blade', 'React 18', 'TypeScript', 'JavaScript', 'Chart.js', 'Framer Motion', 'Leaflet', 'Alpine.js'],
-      projectIds: ['alpasfarm', 'pamtrack', 'quickstay', 'games', 'car']
+      projectIds: ['alpasfarm', 'pamtrack', 'quickstay', 'games']
     },
     {
       id: 'backend',
@@ -322,7 +294,7 @@ import {
       headline: 'Secure authentication, live geospatial telemetry, and resilient cloud/LAN shipping.',
       description: 'Shipping software that runs reliably in the field—combining Cloudflare, Google OAuth, Supabase Realtime, Socket.IO, WebRTC, OSRM routing, and Vercel/Docker deployments.',
       skills: ['Cloudflare', 'Google OAuth', 'OSRM', 'Socket.IO', 'WebRTC', 'Supabase', 'Vercel'],
-      projectIds: ['alpasfarm', 'pamtrack', 'barangay', 'car']
+      projectIds: ['alpasfarm', 'pamtrack', 'barangay']
     }
   ];
 
@@ -2403,7 +2375,7 @@ import {
   const cliInput = document.getElementById('cli-input');
   const CLI_COMPLETIONS = [
     'help', 'whoami', 'education', 'certs', 'certs 1', 'certs 5', 'resume',
-    'ls projects', 'open alpasfarm', 'open pamtrack', 'open bplo', 'open car',
+    'ls projects', 'open alpasfarm', 'open pamtrack', 'open bplo', 'open games',
     'demo pam', 'demo farm', 'demo lab', 'theme dark', 'theme light',
     'accent emerald', 'accent cobalt', 'accent amber', 'accent plum', 'accent ink',
     'sound on', 'sound off', 'confetti', 'stack', 'contact', 'copy email', 'copy phone', 'clear'
@@ -2442,7 +2414,7 @@ import {
         '  education               — Degree, university & academic reference',
         '  certs / certs <1-10>    — List credentials or open named certificate #N',
         '  resume                  — Concise resume snapshot with ISO/UTAUT scores',
-        '  ls projects             — List all 8 featured repositories',
+        '  ls projects             — List all 7 featured repositories',
         '  open <project>          — Open interactive case study (e.g. open alpasfarm)',
         '  demo <pam|farm|lab>     — Jump to PamTrack, ALPASFARM, or UI Accent Lab',
         '  theme <light|dark>      — Switch portfolio surface theme live',
