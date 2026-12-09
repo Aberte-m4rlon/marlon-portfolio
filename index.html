@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Marlon Jr. Aberte — Junior Software Developer · Full-Stack Web Developer</title>
-  <meta name="description" content="Interactive portfolio of Marlon Jr. Aberte (BSIT, Mindoro State University – Bongabong Campus): PHP/Laravel, TypeScript/React, MySQL/PostgreSQL, and Computer Vision web systems including ALPASFARM (alpasfarm.tech) and PamTrack." />
+  <meta name="description" content="Interactive portfolio of Marlon Jr. Aberte (BSIT, Mindoro State University – Bongabong Campus): PHP/Laravel, TypeScript/React, MySQL/PostgreSQL, and Computer Vision web systems including ALPASFARM (alpasfarm.online) and PamTrack." />
   <meta property="og:title" content="Marlon Jr. Aberte — Full-Stack Web Developer" />
-  <meta property="og:description" content="Interactive engineering portfolio featuring ALPASFARM (alpasfarm.tech), PamTrack, civic-tech systems, live product sandboxes, and ISO/IEC 25010 & UTAUT validated work." />
+  <meta property="og:description" content="Interactive engineering portfolio featuring ALPASFARM (alpasfarm.online), PamTrack, civic-tech systems, live product sandboxes, and ISO/IEC 25010 & UTAUT validated work." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     (function () {
       try {
@@ -26,33 +26,36 @@
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
 
+  <!-- Subtle atmospheric wash & tactile paper grain -->
+  <div class="ambient-hero-wash" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
 
   <!-- Sticky Header -->
   <header class="sticky top-0 z-40 nav-glass">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
-      <a href="#top" id="brand-home" class="flex items-center gap-2.5 min-w-0 focus-ring rounded-md py-1">
-        <span class="w-8 h-8 rounded-lg flex items-center justify-center font-mono text-xs font-bold shrink-0"
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#top" id="brand-home" class="flex items-center gap-3 min-w-0 focus-ring rounded-lg py-1 group">
+        <span class="w-9 h-9 rounded-xl flex items-center justify-center font-mono text-xs font-bold shrink-0 shadow-sm transition-transform duration-200 group-hover:scale-105"
               style="background-color: var(--primary); color: var(--primary-foreground);">
           MA
         </span>
         <div class="min-w-0 leading-tight">
-          <div class="text-sm font-semibold tracking-tight truncate">Marlon Jr. Aberte</div>
-          <div class="text-xs text-[var(--muted-foreground)] font-mono truncate">Full-Stack Web Developer</div>
+          <div class="text-sm font-bold tracking-tight truncate">Marlon Jr. Aberte</div>
+          <div class="text-xs text-[var(--muted-foreground)] font-mono truncate">Full-Stack Developer</div>
         </div>
       </a>
 
-      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
-        <a href="#work" id="nav-work" class="px-3 py-1.5 rounded-md text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--accent)] transition-colors focus-ring">Work</a>
-        <a href="#demos" id="nav-demos" class="px-3 py-1.5 rounded-md text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--accent)] transition-colors focus-ring">Sandboxes</a>
-        <a href="#capabilities" id="nav-capabilities" class="px-3 py-1.5 rounded-md text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--accent)] transition-colors focus-ring">Skills</a>
-        <a href="#background" id="nav-background" class="px-3 py-1.5 rounded-md text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--accent)] transition-colors focus-ring">Background</a>
-        <a href="#terminal" id="nav-terminal" class="px-3 py-1.5 rounded-md text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--accent)] transition-colors focus-ring">CLI</a>
-        <a href="#contact" id="nav-contact" class="px-3 py-1.5 rounded-md text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--accent)] transition-colors focus-ring">Contact</a>
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1 p-1 rounded-xl border border-[var(--border)] bg-[var(--content)]/60">
+        <a href="#work" id="nav-work" data-nav-section="work" class="nav-link px-3 py-1.5 rounded-lg text-xs font-medium focus-ring">Work</a>
+        <a href="#demos" id="nav-demos" data-nav-section="demos" class="nav-link px-3 py-1.5 rounded-lg text-xs font-medium focus-ring">Sandboxes</a>
+        <a href="#capabilities" id="nav-capabilities" data-nav-section="capabilities" class="nav-link px-3 py-1.5 rounded-lg text-xs font-medium focus-ring">Skills</a>
+        <a href="#background" id="nav-background" data-nav-section="background" class="nav-link px-3 py-1.5 rounded-lg text-xs font-medium focus-ring">Background</a>
+        <a href="#terminal" id="nav-terminal" data-nav-section="terminal" class="nav-link px-3 py-1.5 rounded-lg text-xs font-medium focus-ring">CLI</a>
+        <a href="#contact" id="nav-contact" data-nav-section="contact" class="nav-link px-3 py-1.5 rounded-lg text-xs font-medium focus-ring">Contact</a>
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
-                <button id="theme-toggle-btn" type="button"
-                class="btn-secondary focus-ring p-1.5 rounded-lg cursor-pointer inline-flex items-center justify-center"
+        <button id="theme-toggle-btn" type="button"
+                class="btn-secondary focus-ring p-2 rounded-xl cursor-pointer inline-flex items-center justify-center"
                 aria-label="Toggle color theme" title="Switch light / dark theme">
           <svg id="theme-icon-sun" class="hidden w-4 h-4 text-[var(--foreground)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
@@ -63,17 +66,17 @@
         </button>
 
         <button id="cmd-palette-trigger" type="button"
-                class="btn-secondary focus-ring inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer"
+                class="btn-secondary focus-ring inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer"
                 aria-label="Open command palette">
           <svg class="w-3.5 h-3.5 text-[var(--muted-foreground)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
           </svg>
           <span class="hidden sm:inline">Jump</span>
-          <kbd class="font-mono text-xs px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">⌘K</kbd>
+          <kbd class="font-mono text-xs px-1.5 py-0.5 rounded-md bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">⌘K</kbd>
         </button>
 
         <button id="mobile-menu-toggle" type="button"
-                class="md:hidden btn-secondary focus-ring p-2 rounded-lg cursor-pointer"
+                class="md:hidden btn-secondary focus-ring p-2 rounded-xl cursor-pointer"
                 aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <path d="M4 7h16M4 12h16M4 17h16"/>
@@ -82,70 +85,64 @@
       </div>
     </div>
 
+    <div id="scroll-progress" aria-hidden="true"></div>
+
     <!-- Mobile Nav Drawer -->
     <div id="mobile-nav-drawer" class="hidden md:hidden border-t border-[var(--border)] bg-[var(--background)] px-4 py-3">
       <div class="grid grid-cols-2 gap-2">
-        <a href="#work" class="mobile-nav-link px-3 py-2 rounded-lg surface-subtle text-xs font-medium text-center">Selected Work</a>
-        <a href="#demos" class="mobile-nav-link px-3 py-2 rounded-lg surface-subtle text-xs font-medium text-center">Live Sandboxes</a>
-        <a href="#capabilities" class="mobile-nav-link px-3 py-2 rounded-lg surface-subtle text-xs font-medium text-center">Skills Matrix</a>
-        <a href="#background" class="mobile-nav-link px-3 py-2 rounded-lg surface-subtle text-xs font-medium text-center">Education &amp; Certs</a>
-        <a href="#terminal" class="mobile-nav-link px-3 py-2 rounded-lg surface-subtle text-xs font-medium text-center">CLI Terminal</a>
-        <a href="#contact" class="mobile-nav-link px-3 py-2 rounded-lg btn-primary text-xs font-medium text-center">Contact Me</a>
+        <a href="#work" class="mobile-nav-link px-3 py-2 rounded-xl surface-subtle text-xs font-medium text-center">Selected Work</a>
+        <a href="#demos" class="mobile-nav-link px-3 py-2 rounded-xl surface-subtle text-xs font-medium text-center">Live Sandboxes</a>
+        <a href="#capabilities" class="mobile-nav-link px-3 py-2 rounded-xl surface-subtle text-xs font-medium text-center">Skills Matrix</a>
+        <a href="#background" class="mobile-nav-link px-3 py-2 rounded-xl surface-subtle text-xs font-medium text-center">Education &amp; Certs</a>
+        <a href="#terminal" class="mobile-nav-link px-3 py-2 rounded-xl surface-subtle text-xs font-medium text-center">CLI Terminal</a>
+        <a href="#contact" class="mobile-nav-link px-3 py-2 rounded-xl btn-primary text-xs font-medium text-center">Contact Me</a>
       </div>
     </div>
   </header>
 
-  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 pb-20">
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 pb-24">
 
     <!-- HERO SECTION -->
-    <section aria-labelledby="hero-heading" class="pt-10 sm:pt-14 pb-12 sm:pb-16 border-b border-[var(--border)]">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+    <section aria-labelledby="hero-heading" class="pt-12 sm:pt-16 pb-16 sm:pb-20 border-b border-[var(--border)]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
 
-        <!-- Editorial Intro -->
-        <div class="lg:col-span-7 space-y-6 min-w-0">
-          <!-- Profile Identity Strip with Portrait -->
-          <div class="flex items-center gap-4">
-            <img id="hero-avatar" alt="Portrait of Marlon Jr. Aberte" width="68" height="82"
-                 src="/avatar.jpg"
-                 class="w-[68px] h-[82px] rounded-xl object-cover object-top border border-[var(--card-border)] shrink-0 shadow-sm" />
-            <div class="min-w-0">
-              <p class="font-mono text-xs uppercase tracking-widest text-[var(--muted-foreground)]">
-                Junior Software Developer · Full-Stack Web Developer
-              </p>
-              <p class="text-xs text-[var(--foreground)] font-medium mt-1">
-                Bulalacao, Oriental Mindoro, PH · BSIT @ Mindoro State University – Bongabong
-              </p>
-            </div>
+        <!-- Left Editorial Column -->
+        <div class="lg:col-span-7 space-y-7 min-w-0">
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs uppercase tracking-widest text-[var(--muted-foreground)]">
+            <span>Bulalacao, Oriental Mindoro, PH</span>
+            <span aria-hidden="true">·</span>
+            <span>BSIT · MinSU Bongabong</span>
           </div>
 
-          <h1 id="hero-heading" class="display-title text-3xl sm:text-5xl font-bold text-[var(--foreground)]">
-            Building production web systems for real communities, farms, and everyday operations.
+          <h1 id="hero-heading" class="display-title text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold text-[var(--foreground)]">
+            Engineering production web systems for <span class="editorial-italic font-normal text-[1.08em]">real communities</span>, farms, and daily operations.
           </h1>
 
           <p class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl leading-relaxed">
-            I’m <strong class="text-[var(--foreground)] font-semibold">Marlon Jr. Aberte</strong> — a results-driven full-stack web developer skilled in <span class="font-mono text-xs text-[var(--foreground)]">PHP/Laravel</span>, <span class="font-mono text-xs text-[var(--foreground)]">MySQL/PostgreSQL</span>, <span class="font-mono text-xs text-[var(--foreground)]">JavaScript/TypeScript</span>, and <span class="font-mono text-xs text-[var(--foreground)]">Python</span>. I architect and ship production apps with responsive UI/UX, secure OAuth/Cloudflare auth, REST APIs, and computer vision—including <span class="font-mono text-xs text-[var(--foreground)]">alpasfarm.tech</span>, validated against ISO/IEC 25010 and UTAUT standards.
+            I’m <strong class="text-[var(--foreground)] font-semibold">Marlon Jr. Aberte</strong> — a Junior Software &amp; Full-Stack Web Developer crafting resilient software across <span class="font-mono text-xs text-[var(--foreground)]">PHP/Laravel</span>, <span class="font-mono text-xs text-[var(--foreground)]">MySQL/PostgreSQL</span>, <span class="font-mono text-xs text-[var(--foreground)]">TypeScript/React</span>, and <span class="font-mono text-xs text-[var(--foreground)]">Python</span>. Lead developer of <a href="https://alpasfarm.online/" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-[var(--link)] underline underline-offset-4 hover:opacity-80">alpasfarm.online</a>, validated with end users against ISO/IEC 25010 and UTAUT standards.
           </p>
 
-          <!-- Action Row -->
+          <!-- Primary & External Actions -->
           <div class="flex flex-wrap items-center gap-2.5 pt-1">
-            <a href="#work" id="hero-cta-work" class="btn-primary focus-ring inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium">
+            <a href="#work" id="hero-cta-work" class="btn-primary focus-ring inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold">
               Explore 8 Projects
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
               </svg>
             </a>
-            <a href="#background" id="hero-cta-background" class="btn-secondary focus-ring inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-medium">
-              Education &amp; Certs
+            <a href="https://alpasfarm.online/" target="_blank" rel="noopener noreferrer" id="hero-alpasfarm-link"
+               class="btn-secondary focus-ring inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium">
+              alpasfarm.online ↗
             </a>
             <a href="https://www.linkedin.com/in/marlon-jr-aberte-b54305428" target="_blank" rel="noopener noreferrer" id="hero-linkedin-link"
-               class="btn-secondary focus-ring inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-medium">
+               class="btn-secondary focus-ring inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
               </svg>
               LinkedIn
             </a>
             <a href="https://github.com/Aberte-m4rlon" target="_blank" rel="noopener noreferrer" id="hero-github-link"
-               class="btn-secondary focus-ring inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-medium">
+               class="btn-secondary focus-ring inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
               </svg>
@@ -153,53 +150,70 @@
             </a>
           </div>
 
-          <!-- Verified Engineering Footprint Strip -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-[var(--border)]">
+          <!-- Architectural Metric Ledger -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-[var(--border)]">
             <div class="min-w-0">
-              <div class="font-mono text-lg sm:text-xl font-bold tabular-nums text-[var(--foreground)]">3.53<span class="text-xs font-normal text-[var(--muted-foreground)]">/4.0</span></div>
-              <div class="text-xs text-[var(--muted-foreground)]">ISO/IEC 25010 Quality</div>
+              <div class="font-mono text-xl sm:text-2xl font-bold tabular-nums text-[var(--foreground)]">3.53<span class="text-xs font-normal text-[var(--muted-foreground)]">/4.0</span></div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">ISO/IEC 25010 Mean</div>
             </div>
             <div class="min-w-0">
-              <div class="font-mono text-lg sm:text-xl font-bold tabular-nums text-[var(--foreground)]">3.63<span class="text-xs font-normal text-[var(--muted-foreground)]">/4.0</span></div>
-              <div class="text-xs text-[var(--muted-foreground)]">UTAUT Acceptance</div>
+              <div class="font-mono text-xl sm:text-2xl font-bold tabular-nums text-[var(--foreground)]">3.63<span class="text-xs font-normal text-[var(--muted-foreground)]">/4.0</span></div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">UTAUT Acceptance</div>
             </div>
             <div class="min-w-0">
-              <div class="font-mono text-lg sm:text-xl font-bold tabular-nums text-[var(--foreground)]">21</div>
-              <div class="text-xs text-[var(--muted-foreground)]">GitHub Repositories</div>
+              <div class="font-mono text-xl sm:text-2xl font-bold tabular-nums text-[var(--foreground)]">21</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">GitHub Repositories</div>
             </div>
             <div class="min-w-0">
-              <div class="font-mono text-lg sm:text-xl font-bold tabular-nums text-[var(--foreground)]">23</div>
-              <div class="text-xs text-[var(--muted-foreground)]">Verified Certs &amp; Talks</div>
+              <div class="font-mono text-xl sm:text-2xl font-bold tabular-nums text-[var(--foreground)]">23</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Verified Credentials</div>
             </div>
           </div>
         </div>
 
-        <!-- Interactive Systems Topology Canvas -->
+        <!-- Right Column: Developer Dossier & Interactive Systems Topology -->
         <div class="lg:col-span-5 min-w-0">
-          <div class="surface-elevated rounded-2xl p-4 sm:p-5 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <h2 class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Interactive Architecture Map</h2>
-                <p class="text-xs text-[var(--foreground)] font-medium mt-0.5">Click any engineering layer to filter work</p>
+          <div class="surface-elevated spotlight-card rounded-2xl overflow-hidden">
+            <!-- Studio Portrait Header Strip -->
+            <div class="p-4 sm:p-5 border-b border-[var(--border)] flex items-center gap-4 bg-[var(--content)]/50">
+              <img id="hero-avatar" alt="Portrait of Marlon Jr. Aberte" width="60" height="72" src="/avatar.jpg"
+                   class="w-[60px] h-[72px] rounded-xl object-cover object-top border border-[var(--card-border)] shrink-0 shadow-sm" />
+              <div class="min-w-0 flex-1">
+                <div class="text-sm font-bold tracking-tight text-[var(--foreground)]">Marlon Jr. Aberte</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Junior Software · Full-Stack Web Dev</div>
+                <div class="flex flex-wrap items-center gap-2 mt-2">
+                  <span class="status-live px-2 py-0.5 rounded-md font-mono text-xs font-medium">Open to Roles</span>
+                  <span class="font-mono text-xs text-[var(--muted-foreground)]">@Aberte-m4rlon</span>
+                </div>
               </div>
-              <button id="topology-reset-btn" type="button"
-                      class="hidden text-xs font-mono text-[var(--link)] hover:underline cursor-pointer focus-ring rounded px-1.5 py-0.5">
-                Reset
-              </button>
             </div>
 
-            <div id="topology-canvas-wrap" class="relative w-full rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--content)]" style="height: 268px;">
-              <canvas id="topology-canvas" class="block w-full h-full cursor-pointer" aria-label="Interactive engineering systems topology graph"></canvas>
-            </div>
+            <!-- Interactive Systems Topology Canvas -->
+            <div class="p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Interactive Architecture Map</h2>
+                  <p class="text-xs text-[var(--foreground)] font-medium mt-0.5">Click any engineering layer to filter work</p>
+                </div>
+                <button id="topology-reset-btn" type="button"
+                        class="hidden text-xs font-mono text-[var(--link)] hover:underline cursor-pointer focus-ring rounded px-1.5 py-0.5">
+                  Reset
+                </button>
+              </div>
 
-            <div id="topology-readout" class="flex items-center justify-between gap-3 pt-1 text-xs">
-              <span id="topology-caption" class="text-[var(--muted-foreground)] truncate">
-                Select a node (Frontend, AI/CV, Civic/Gov, Realtime, Data)
-              </span>
-              <button id="topology-jump-btn" type="button"
-                      class="hidden shrink-0 font-mono text-xs font-medium text-[var(--link)] hover:underline cursor-pointer">
-                View matching →
-              </button>
+              <div id="topology-canvas-wrap" class="relative w-full rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--content)]" style="height: 248px;">
+                <canvas id="topology-canvas" class="block w-full h-full cursor-pointer" aria-label="Interactive engineering systems topology graph"></canvas>
+              </div>
+
+              <div id="topology-readout" class="flex items-center justify-between gap-3 pt-0.5 text-xs">
+                <span id="topology-caption" class="text-[var(--muted-foreground)] truncate">
+                  Select a node (Frontend, AI/CV, Civic/Gov, Realtime, Data)
+                </span>
+                <button id="topology-jump-btn" type="button"
+                        class="hidden shrink-0 font-mono text-xs font-medium text-[var(--link)] hover:underline cursor-pointer">
+                  View matching →
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -207,47 +221,47 @@
     </section>
 
     <!-- SELECTED WORK SECTION -->
-    <section id="work" aria-labelledby="work-heading" class="py-12 sm:py-16 border-b border-[var(--border)] scroll-mt-16">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+    <section id="work" aria-labelledby="work-heading" class="py-14 sm:py-20 border-b border-[var(--border)] scroll-mt-16 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
         <div class="space-y-1.5 min-w-0">
           <p class="font-mono text-xs uppercase tracking-widest text-[var(--muted-foreground)]">01 / Selected Engineering Work</p>
-          <h2 id="work-heading" class="section-title text-2xl sm:text-3xl font-bold text-[var(--foreground)]">
-            Shipped Systems &amp; Case Studies
+          <h2 id="work-heading" class="section-title text-2xl sm:text-4xl font-extrabold text-[var(--foreground)]">
+            Shipped Systems &amp; <span class="editorial-italic font-normal">Case Studies</span>
           </h2>
         </div>
 
-        <div class="flex items-center gap-2 shrink-0">
+        <div class="flex items-center gap-2.5 shrink-0">
           <span id="project-count-label" class="font-mono text-xs text-[var(--muted-foreground)] tabular-nums">Showing 8 of 8</span>
-          <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--content)]" role="group" aria-label="Layout toggle">
+          <div class="inline-flex rounded-xl border border-[var(--border)] p-0.5 bg-[var(--content)]" role="group" aria-label="Layout toggle">
             <button id="view-grid-btn" type="button" aria-pressed="true"
-                    class="tab-pill px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer focus-ring">Grid</button>
+                    class="tab-pill px-3 py-1 rounded-lg text-xs font-medium cursor-pointer focus-ring">Grid</button>
             <button id="view-list-btn" type="button" aria-pressed="false"
-                    class="tab-pill px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer focus-ring">Index</button>
+                    class="tab-pill px-3 py-1 rounded-lg text-xs font-medium cursor-pointer focus-ring">Index</button>
           </div>
         </div>
       </div>
 
-      <!-- Filter Bar (mobile-compact, single scrollable pill strip + search) -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+      <!-- Filter Bar -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-7">
         <div id="category-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0" role="tablist" aria-label="Filter projects by category">
           <button type="button" id="filter-all" data-category="all" role="tab" aria-selected="true"
-                  class="tab-pill shrink-0 px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium cursor-pointer focus-ring">
+                  class="tab-pill shrink-0 px-3.5 py-1.5 rounded-xl border border-[var(--border)] text-xs font-medium cursor-pointer focus-ring">
             All (8)
           </button>
           <button type="button" id="filter-civic" data-category="Civic Tech" role="tab" aria-selected="false"
-                  class="tab-pill shrink-0 px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">
+                  class="tab-pill shrink-0 px-3.5 py-1.5 rounded-xl border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">
             Civic Tech (4)
           </button>
           <button type="button" id="filter-ai" data-category="AI & Vision" role="tab" aria-selected="false"
-                  class="tab-pill shrink-0 px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">
+                  class="tab-pill shrink-0 px-3.5 py-1.5 rounded-xl border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">
             AI &amp; Vision (1)
           </button>
           <button type="button" id="filter-fullstack" data-category="Full-Stack" role="tab" aria-selected="false"
-                  class="tab-pill shrink-0 px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">
+                  class="tab-pill shrink-0 px-3.5 py-1.5 rounded-xl border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">
             Full-Stack (6)
           </button>
           <button type="button" id="filter-interactive" data-category="Interactive" role="tab" aria-selected="false"
-                  class="tab-pill shrink-0 px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">
+                  class="tab-pill shrink-0 px-3.5 py-1.5 rounded-xl border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">
             Interactive (2)
           </button>
         </div>
@@ -257,12 +271,12 @@
             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
           </svg>
           <input id="project-search" type="search" placeholder="Filter by stack, repo, or keyword..."
-                 class="w-full pl-8 pr-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus-ring" />
+                 class="w-full pl-8 pr-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus-ring" />
         </div>
       </div>
 
-      <!-- Active tag indicator -->
-      <div id="active-filter-banner" class="hidden mb-5 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-lg surface-subtle text-xs">
+      <!-- Active Filter Indicator -->
+      <div id="active-filter-banner" class="hidden mb-6 flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-xl surface-subtle text-xs">
         <span id="active-filter-text" class="text-[var(--muted-foreground)]"></span>
         <button id="clear-filters-btn" type="button" class="font-mono text-xs text-[var(--link)] hover:underline cursor-pointer">
           Clear filters
@@ -270,28 +284,28 @@
       </div>
 
       <!-- Projects Container -->
-      <div id="projects-container" class="grid grid-cols-1 md:grid-cols-2 gap-5" aria-live="polite"></div>
+      <div id="projects-container" class="grid grid-cols-1 md:grid-cols-2 gap-6" aria-live="polite"></div>
 
       <!-- Empty State -->
-      <div id="projects-empty" class="hidden surface-subtle rounded-2xl p-8 text-center space-y-3">
-        <p class="text-sm font-medium text-[var(--foreground)]">No projects match that filter.</p>
+      <div id="projects-empty" class="hidden surface-subtle rounded-2xl p-10 text-center space-y-3">
+        <p class="text-sm font-semibold text-[var(--foreground)]">No projects match that filter.</p>
         <p class="text-xs text-[var(--muted-foreground)]">Try clearing the search query or switching back to all categories.</p>
-        <button id="empty-reset-btn" type="button" class="btn-secondary px-3.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer">
+        <button id="empty-reset-btn" type="button" class="btn-secondary px-4 py-2 rounded-xl text-xs font-medium cursor-pointer">
           Show all 8 projects
         </button>
       </div>
     </section>
 
     <!-- LIVE INTERACTIVE SANDBOXES SECTION -->
-    <section id="demos" aria-labelledby="demos-heading" class="py-12 sm:py-16 border-b border-[var(--border)] scroll-mt-16">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+    <section id="demos" aria-labelledby="demos-heading" class="py-14 sm:py-20 border-b border-[var(--border)] scroll-mt-16 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
         <div class="space-y-1.5">
           <p class="font-mono text-xs uppercase tracking-widest text-[var(--muted-foreground)]">02 / Interactive Product Sandboxes</p>
-          <h2 id="demos-heading" class="section-title text-2xl sm:text-3xl font-bold text-[var(--foreground)]">
-            Test Flagship Flows Directly
+          <h2 id="demos-heading" class="section-title text-2xl sm:text-4xl font-extrabold text-[var(--foreground)]">
+            Test Flagship Flows <span class="editorial-italic font-normal">Live</span>
           </h2>
           <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-2xl">
-            Lightweight interactive replicas of core product mechanics from my two flagship systems—built so you can feel the UX and data-integrity logic without leaving this page.
+            Hands-on interactive simulations modeled directly after my two flagship systems—built so you can experience the UX and data-integrity guardrails right on this page.
           </p>
         </div>
 
@@ -308,19 +322,19 @@
       </div>
 
       <!-- SANDBOX 1: PAMTRACK -->
-      <div id="sandbox-panel-pamtrack" class="surface-elevated rounded-2xl p-5 sm:p-6 space-y-6 animate-in">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[var(--border)]">
+      <div id="sandbox-panel-pamtrack" class="surface-elevated rounded-2xl p-5 sm:p-7 space-y-6 animate-in">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-[var(--border)]">
           <div>
             <div class="flex flex-wrap items-center gap-2">
-              <h3 class="text-base font-semibold text-[var(--foreground)]">Pamasahe Tracker — Oriental Mindoro Corridor Explorer</h3>
+              <h3 class="text-base sm:text-lg font-bold tracking-tight text-[var(--foreground)]">Pamasahe Tracker — Oriental Mindoro Corridor Explorer</h3>
               <span class="status-estimate px-2 py-0.5 rounded-md font-mono text-xs font-medium">SIMULATOR ESTIMATE</span>
             </div>
             <p class="text-xs text-[var(--muted-foreground)] mt-1">
-              Demonstrates PamTrack’s corridor selection, statutory 20% commuter discount calculation, and strict Official-vs-Community fare verification guardrails.
+              Demonstrates PamTrack’s inter-municipal corridor routing, 20% statutory commuter discount calculation, and strict Official-vs-Community fare verification guardrails.
             </p>
           </div>
           <a href="https://pamtrack-rouge.vercel.app" target="_blank" rel="noopener noreferrer"
-             class="btn-secondary shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium">
+             class="btn-secondary shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium">
             Open Live App ↗
           </a>
         </div>
@@ -331,28 +345,28 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
               <div>
                 <label for="pam-origin" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1.5">Origin Municipality</label>
-                <select id="pam-origin" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] focus-ring"></select>
+                <select id="pam-origin" class="w-full px-3 py-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] focus-ring"></select>
               </div>
               <div>
                 <label for="pam-dest" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1.5">Destination Municipality</label>
-                <select id="pam-dest" class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] focus-ring"></select>
+                <select id="pam-dest" class="w-full px-3 py-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] focus-ring"></select>
               </div>
             </div>
 
-            <div class="flex items-center justify-between gap-2">
-              <button id="pam-swap-btn" type="button" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer focus-ring">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button id="pam-swap-btn" type="button" class="btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer focus-ring">
                 ⇄ Swap Corridor
               </button>
-              <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--content)]" role="group" aria-label="Passenger type">
+              <div class="inline-flex rounded-xl border border-[var(--border)] p-0.5 bg-[var(--content)]" role="group" aria-label="Passenger type">
                 <button id="pam-regular-btn" type="button" aria-pressed="true"
-                        class="tab-pill px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer focus-ring">Regular</button>
+                        class="tab-pill px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer focus-ring">Regular</button>
                 <button id="pam-discount-btn" type="button" aria-pressed="false"
-                        class="tab-pill px-2.5 py-1 rounded-md text-xs font-medium cursor-pointer focus-ring">Student / Senior (-20%)</button>
+                        class="tab-pill px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer focus-ring">Student / Senior (-20%)</button>
               </div>
             </div>
 
             <!-- Readout Card -->
-            <div class="rounded-xl p-4 surface-subtle space-y-3">
+            <div class="rounded-2xl p-4 sm:p-5 surface-subtle space-y-3">
               <div class="flex items-baseline justify-between gap-3">
                 <div>
                   <div class="text-xs text-[var(--muted-foreground)]">Illustrative Corridor Fare</div>
@@ -365,7 +379,7 @@
               </div>
 
               <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span id="pam-verification-badge" class="status-estimate px-2 py-0.5 rounded font-mono text-xs">COMMUNITY ESTIMATE</span>
+                <span id="pam-verification-badge" class="status-estimate px-2 py-0.5 rounded-md font-mono text-xs">COMMUNITY ESTIMATE</span>
                 <span id="pam-policy-note" class="text-[var(--muted-foreground)]">Requires issuing_authority + doc ref for Official status</span>
               </div>
             </div>
@@ -373,16 +387,14 @@
 
           <!-- Interactive Stylized Oriental Mindoro Corridor SVG -->
           <div class="lg:col-span-7 min-w-0">
-            <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 sm:p-4 overflow-x-auto">
-              <div class="flex items-center justify-between gap-2 mb-2 text-xs">
-                <span class="font-mono text-[var(--muted-foreground)]">STRONG REPUBLIC NAUTICAL HIGHWAY — ORIENTAL MINDORO</span>
-                <span id="pam-corridor-label" class="font-mono font-medium text-[var(--foreground)]">Bongabong → Pinamalayan</span>
+            <div class="rounded-2xl border border-[var(--border)] bg-[var(--content)] p-4 sm:p-5 overflow-x-auto">
+              <div class="flex items-center justify-between gap-2 mb-3 text-xs">
+                <span class="font-mono text-[var(--muted-foreground)]">STRONG REPUBLIC NAUTICAL HIGHWAY · ORIENTAL MINDORO</span>
+                <span id="pam-corridor-label" class="font-mono font-semibold text-[var(--foreground)]">Bongabong → Pinamalayan</span>
               </div>
-              <svg id="mindoro-map-svg" viewBox="0 0 640 240" class="w-full h-auto min-w-[440px]" role="img" aria-label="Interactive Oriental Mindoro corridor map">
-                <!-- Populated dynamically in JS so colors adapt cleanly via CSS vars -->
-              </svg>
-              <p class="text-xs text-[var(--muted-foreground)] mt-2">
-                Click any municipality node along the highway to change the destination. Built with zero fabricated official tariff claims—matching PamTrack’s database integrity rules.
+              <svg id="mindoro-map-svg" viewBox="0 0 640 244" class="w-full h-auto min-w-[440px]" role="img" aria-label="Interactive Oriental Mindoro corridor map"></svg>
+              <p class="text-xs text-[var(--muted-foreground)] mt-3">
+                Click any municipality node along the highway to update the destination. Mirrors PamTrack’s zero-fabricated-official-fares policy.
               </p>
             </div>
           </div>
@@ -390,44 +402,44 @@
       </div>
 
       <!-- SANDBOX 2: ALPASFARM -->
-      <div id="sandbox-panel-alpasfarm" class="hidden surface-elevated rounded-2xl p-5 sm:p-6 space-y-6 animate-in">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[var(--border)]">
+      <div id="sandbox-panel-alpasfarm" class="hidden surface-elevated rounded-2xl p-5 sm:p-7 space-y-6 animate-in">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-[var(--border)]">
           <div>
             <div class="flex flex-wrap items-center gap-2">
-              <h3 class="text-base font-semibold text-[var(--foreground)]">ALPASFARM — Smart Livestock Gate &amp; 8-View AI Screening</h3>
+              <h3 class="text-base sm:text-lg font-bold tracking-tight text-[var(--foreground)]">ALPASFARM — Smart Livestock Gate &amp; 8-View AI Screening</h3>
               <span class="status-live px-2 py-0.5 rounded-md font-mono text-xs font-medium">PIPELINE DEMO</span>
             </div>
             <p class="text-xs text-[var(--muted-foreground)] mt-1">
-              Simulates the QR Smart Gate entry counter (Tapo RTSP line-crossing separation) and the guided 8-view camera health triage workflow (Gemini primary → Groq fallback).
+              Simulates the QR Smart Gate entry counter (Tapo RTSP line-crossing separation) and the guided 8-view camera health triage workflow (Roboflow / Gemini primary → Groq fallback).
             </p>
           </div>
-          <a href="https://alpasfarm.tech/" target="_blank" rel="noopener noreferrer"
-             class="btn-secondary shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium">
-            Open alpasfarm.tech ↗
+          <a href="https://alpasfarm.online/" target="_blank" rel="noopener noreferrer"
+             class="btn-secondary shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium">
+            Open alpasfarm.online ↗
           </a>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <!-- Left: Smart Gate Counter & Animal Selector -->
           <div class="lg:col-span-5 space-y-4 min-w-0">
-            <div class="rounded-xl p-4 surface-subtle space-y-3">
+            <div class="rounded-2xl p-4 surface-subtle space-y-3">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Tapo CCTV Line-Crossing Session</span>
                 <button id="farm-reset-gate" type="button" class="text-xs font-mono text-[var(--link)] hover:underline cursor-pointer">Reset</button>
               </div>
               <div class="grid grid-cols-2 gap-3">
-                <div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-3">
+                <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3.5">
                   <div class="text-xs text-[var(--muted-foreground)]">Goats Entered</div>
                   <div id="farm-goat-count" class="font-mono text-2xl font-bold tabular-nums text-[var(--foreground)] mt-0.5">14</div>
                 </div>
-                <div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-3">
+                <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3.5">
                   <div class="text-xs text-[var(--muted-foreground)]">Sheep Entered</div>
                   <div id="farm-sheep-count" class="font-mono text-2xl font-bold tabular-nums text-[var(--foreground)] mt-0.5">6</div>
                 </div>
               </div>
               <div class="flex flex-wrap gap-2">
-                <button id="farm-add-goat" type="button" class="btn-secondary flex-1 px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer focus-ring">+ Log Goat Crossing</button>
-                <button id="farm-add-sheep" type="button" class="btn-secondary flex-1 px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer focus-ring">+ Log Sheep Crossing</button>
+                <button id="farm-add-goat" type="button" class="btn-secondary flex-1 px-3 py-2 rounded-xl text-xs font-medium cursor-pointer focus-ring">+ Log Goat Crossing</button>
+                <button id="farm-add-sheep" type="button" class="btn-secondary flex-1 px-3 py-2 rounded-xl text-xs font-medium cursor-pointer focus-ring">+ Log Sheep Crossing</button>
               </div>
             </div>
 
@@ -439,15 +451,26 @@
 
           <!-- Right: 8-View Guided Sweep & Screening Output -->
           <div class="lg:col-span-7 space-y-4 min-w-0">
-            <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 sm:p-5 space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="rounded-2xl border border-[var(--border)] bg-[var(--content)] p-4 sm:p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <div id="farm-selected-title" class="text-sm font-semibold text-[var(--foreground)]">GOAT-014 · Boer Buck</div>
-                  <div id="farm-selected-meta" class="text-xs font-mono text-[var(--muted-foreground)]">Weight: 54.2 kg · Last Vaccine: CDT Booster · Pen A-2</div>
+                  <div id="farm-selected-title" class="text-sm font-bold text-[var(--foreground)]">GOAT-014 · Boer Buck</div>
+                  <div id="farm-selected-meta" class="text-xs font-mono text-[var(--muted-foreground)] mt-0.5">Weight: 54.2 kg · Last Vaccine: CDT Booster · Pen A-2</div>
                 </div>
-                <button id="farm-run-sweep" type="button" class="btn-primary px-3.5 py-2 rounded-lg text-xs font-medium cursor-pointer focus-ring">
+                <button id="farm-run-sweep" type="button" class="btn-primary px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer focus-ring">
                   Run 8-View Camera Sweep
                 </button>
+              </div>
+
+              <!-- Progress Bar -->
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-xs font-mono text-[var(--muted-foreground)]">
+                  <span>Guided Capture Progress</span>
+                  <span id="farm-sweep-pct" class="tabular-nums text-[var(--foreground)]">0 / 8 views</span>
+                </div>
+                <div class="h-1.5 w-full rounded-full bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+                  <div id="farm-sweep-bar" class="h-full rounded-full transition-all duration-150" style="width: 0%; background-color: var(--primary);"></div>
+                </div>
               </div>
 
               <!-- 8-View Progress Grid -->
@@ -457,10 +480,10 @@
               <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span class="font-mono text-[var(--muted-foreground)]">Endpoint: /api/health/screen</span>
-                  <span id="farm-provider-pill" class="chip-neutral px-2 py-0.5 rounded font-mono text-xs">Idle · Ready</span>
+                  <span id="farm-provider-pill" class="chip-neutral px-2 py-0.5 rounded-md font-mono text-xs">Idle · Ready</span>
                 </div>
                 <div id="farm-result-body" class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-                  Click <strong class="text-[var(--foreground)]">Run 8-View Camera Sweep</strong> to simulate multi-angle capture and structured visible-observation screening. Captured images are never saved to PostgreSQL—only structured screening records.
+                  Click <strong class="text-[var(--foreground)]">Run 8-View Camera Sweep</strong> to simulate multi-angle capture and structured visible-observation screening. Captured images are never saved to the database—only structured screening records.
                 </div>
                 <p class="text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)]">
                   Integrity guardrail: Visible observations only; cannot rule out illness and is not a veterinary diagnosis.
@@ -473,173 +496,186 @@
     </section>
 
     <!-- CAPABILITIES & TECH MATRIX SECTION -->
-    <section id="capabilities" aria-labelledby="capabilities-heading" class="py-12 sm:py-16 border-b border-[var(--border)] scroll-mt-16">
-      <div class="space-y-1.5 mb-6">
+    <section id="capabilities" aria-labelledby="capabilities-heading" class="py-14 sm:py-20 border-b border-[var(--border)] scroll-mt-16 reveal">
+      <div class="space-y-1.5 mb-7">
         <p class="font-mono text-xs uppercase tracking-widest text-[var(--muted-foreground)]">03 / Proven Technical Matrix</p>
-        <h2 id="capabilities-heading" class="section-title text-2xl sm:text-3xl font-bold text-[var(--foreground)]">
-          Evidence-Backed Stack
+        <h2 id="capabilities-heading" class="section-title text-2xl sm:text-4xl font-extrabold text-[var(--foreground)]">
+          Evidence-Backed <span class="editorial-italic font-normal">Stack</span>
         </h2>
         <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-2xl">
-          No arbitrary percentage bars. Select a domain below, then click any technology to filter the exact shipped projects that prove it.
+          No arbitrary self-rated bars. Select a domain below, then click any technology to filter the exact shipped projects that prove it.
         </p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Domain Selector Tabs -->
         <div class="lg:col-span-4 flex lg:flex-col gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0" role="tablist" aria-label="Capability domains" id="capability-tabs"></div>
-
-        <!-- Domain Details -->
-        <div id="capability-detail" class="lg:col-span-8 surface-elevated rounded-2xl p-5 sm:p-6 space-y-5 min-w-0"></div>
+        <div id="capability-detail" class="lg:col-span-8 surface-elevated spotlight-card rounded-2xl p-6 sm:p-7 space-y-5 min-w-0"></div>
       </div>
     </section>
 
     <!-- BACKGROUND, EDUCATION & CREDENTIALS SECTION -->
-    <section id="background" aria-labelledby="background-heading" class="py-12 sm:py-16 border-b border-[var(--border)] scroll-mt-16">
-      <div class="space-y-1.5 mb-6">
+    <section id="background" aria-labelledby="background-heading" class="py-14 sm:py-20 border-b border-[var(--border)] scroll-mt-16 reveal">
+      <div class="space-y-1.5 mb-7">
         <p class="font-mono text-xs uppercase tracking-widest text-[var(--muted-foreground)]">04 / Personal Background &amp; Credentials</p>
-        <h2 id="background-heading" class="section-title text-2xl sm:text-3xl font-bold text-[var(--foreground)]">
-          Education, Validation &amp; Certifications
+        <h2 id="background-heading" class="section-title text-2xl sm:text-4xl font-extrabold text-[var(--foreground)]">
+          Education, Evaluation &amp; <span class="editorial-italic font-normal">Certifications</span>
         </h2>
         <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-2xl">
-          Academic foundation at Mindoro State University – Bongabong Campus, industry credentials, and 18 signed IT seminar completions spanning cybersecurity, IoT, Git, UI/UX, and generative AI.
+          Academic foundation at Mindoro State University – Bongabong Campus, empirical user-acceptance testing, and 23 verified certifications &amp; seminar trainings.
         </p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Left Column: Education + Academic Reference -->
+        <!-- Left Column: Education + Empirical Validation & Reference -->
         <div class="lg:col-span-5 space-y-5 min-w-0">
-          <div class="surface-elevated rounded-2xl p-5 space-y-4">
+          <div class="surface-elevated spotlight-card rounded-2xl p-6 space-y-4">
             <div class="flex items-center justify-between gap-2">
               <span class="font-mono text-xs uppercase tracking-wider text-[var(--muted-foreground)]">Education</span>
-              <span class="chip-tint px-2 py-0.5 rounded font-mono text-xs">Aug 2023 – Present</span>
+              <span class="chip-tint px-2.5 py-0.5 rounded-md font-mono text-xs">Aug 2023 – Present</span>
             </div>
 
             <div>
-              <h3 class="text-base font-bold tracking-tight text-[var(--foreground)]">Bachelor of Science in Information Technology</h3>
-              <p class="text-xs sm:text-sm font-medium text-[var(--foreground)] mt-1">Mindoro State University – Bongabong Campus</p>
+              <h3 class="text-base sm:text-lg font-bold tracking-tight text-[var(--foreground)]">Bachelor of Science in Information Technology</h3>
+              <p class="text-xs sm:text-sm font-semibold text-[var(--foreground)] mt-1">Mindoro State University – Bongabong Campus</p>
               <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Labasan, Bongabong, Oriental Mindoro, Philippines</p>
             </div>
 
-            <div class="pt-3 border-t border-[var(--border)] space-y-2">
+            <div class="pt-3.5 border-t border-[var(--border)] space-y-2.5">
               <div class="font-mono text-xs uppercase tracking-wider text-[var(--muted-foreground)]">Relevant Coursework</div>
               <div class="flex flex-wrap gap-1.5">
-                <span class="chip-neutral px-2.5 py-1 rounded-md text-xs">Software Development</span>
-                <span class="chip-neutral px-2.5 py-1 rounded-md text-xs">Database Design &amp; Management</span>
-                <span class="chip-neutral px-2.5 py-1 rounded-md text-xs">Web Technologies</span>
-                <span class="chip-neutral px-2.5 py-1 rounded-md text-xs">Networking</span>
-                <span class="chip-neutral px-2.5 py-1 rounded-md text-xs">System Analysis</span>
-                <span class="chip-neutral px-2.5 py-1 rounded-md text-xs">UI/UX Design</span>
+                <span class="chip-neutral px-2.5 py-1 rounded-lg text-xs">Software Development</span>
+                <span class="chip-neutral px-2.5 py-1 rounded-lg text-xs">Database Design &amp; Management</span>
+                <span class="chip-neutral px-2.5 py-1 rounded-lg text-xs">Web Technologies</span>
+                <span class="chip-neutral px-2.5 py-1 rounded-lg text-xs">Networking</span>
+                <span class="chip-neutral px-2.5 py-1 rounded-lg text-xs">System Analysis</span>
+                <span class="chip-neutral px-2.5 py-1 rounded-lg text-xs">UI/UX Design</span>
               </div>
             </div>
           </div>
 
-          <div class="surface-elevated rounded-2xl p-5 space-y-3">
-            <div class="font-mono text-xs uppercase tracking-wider text-[var(--muted-foreground)]">Academic Validation &amp; Reference</div>
-            <div class="grid grid-cols-2 gap-3">
-              <div class="surface-subtle rounded-xl p-3">
-                <div class="font-mono text-lg font-bold tabular-nums text-[var(--foreground)]">3.53 <span class="text-xs font-normal text-[var(--muted-foreground)]">/ 4.00</span></div>
-                <div class="text-xs text-[var(--muted-foreground)] mt-0.5">ISO/IEC 25010 Quality</div>
+          <div class="surface-elevated spotlight-card rounded-2xl p-6 space-y-4">
+            <div class="font-mono text-xs uppercase tracking-wider text-[var(--muted-foreground)]">Empirical System Validation (ALPASFARM)</div>
+
+            <div class="space-y-3">
+              <div class="space-y-1.5">
+                <div class="flex items-baseline justify-between text-xs">
+                  <span class="font-medium text-[var(--foreground)]">ISO/IEC 25010 Software Quality</span>
+                  <span class="font-mono font-bold tabular-nums text-[var(--foreground)]">3.53 / 4.00</span>
+                </div>
+                <div class="h-2 w-full rounded-full bg-[var(--content)] border border-[var(--border)] overflow-hidden">
+                  <div class="h-full rounded-full" style="width: 88.25%; background-color: var(--primary);"></div>
+                </div>
               </div>
-              <div class="surface-subtle rounded-xl p-3">
-                <div class="font-mono text-lg font-bold tabular-nums text-[var(--foreground)]">3.63 <span class="text-xs font-normal text-[var(--muted-foreground)]">/ 4.00</span></div>
-                <div class="text-xs text-[var(--muted-foreground)] mt-0.5">UTAUT Acceptance</div>
+
+              <div class="space-y-1.5">
+                <div class="flex items-baseline justify-between text-xs">
+                  <span class="font-medium text-[var(--foreground)]">UTAUT User Acceptance Standard</span>
+                  <span class="font-mono font-bold tabular-nums text-[var(--foreground)]">3.63 / 4.00</span>
+                </div>
+                <div class="h-2 w-full rounded-full bg-[var(--content)] border border-[var(--border)] overflow-hidden">
+                  <div class="h-full rounded-full" style="width: 90.75%; background-color: var(--primary);"></div>
+                </div>
               </div>
             </div>
-            <div class="pt-3 border-t border-[var(--border)]">
-              <div class="text-xs text-[var(--muted-foreground)]">Academic Reference</div>
-              <div class="text-sm font-semibold text-[var(--foreground)] mt-0.5">Glenda C. Binay</div>
+
+            <div class="pt-4 border-t border-[var(--border)]">
+              <div class="font-mono text-xs uppercase tracking-wider text-[var(--muted-foreground)]">Academic Reference</div>
+              <div class="text-sm font-bold text-[var(--foreground)] mt-1">Glenda C. Binay</div>
               <div class="text-xs text-[var(--muted-foreground)]">Instructor, Information Technology Society (ITS) · Mindoro State University – Bongabong Campus</div>
             </div>
           </div>
         </div>
 
         <!-- Right Column: Filterable Certifications & Training Ledger -->
-        <div class="lg:col-span-7 surface-elevated rounded-2xl p-5 sm:p-6 space-y-4 min-w-0">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="lg:col-span-7 surface-elevated rounded-2xl p-6 space-y-4 min-w-0">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h3 class="text-sm sm:text-base font-bold text-[var(--foreground)]">Certifications &amp; IT Training</h3>
+              <h3 class="text-base font-bold tracking-tight text-[var(--foreground)]">Certifications &amp; IT Training</h3>
               <p id="certs-count-label" class="text-xs text-[var(--muted-foreground)] mt-0.5">5 featured resume credentials · 18 signed seminar certificates</p>
             </div>
           </div>
 
           <div id="cert-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Filter certifications">
             <button type="button" id="cert-tab-featured" data-cert-filter="featured" role="tab" aria-selected="true"
-                    class="tab-pill shrink-0 px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium cursor-pointer focus-ring">
+                    class="tab-pill shrink-0 px-3 py-1.5 rounded-xl border border-[var(--border)] text-xs font-medium cursor-pointer focus-ring">
               Featured (5)
             </button>
             <button type="button" id="cert-tab-all" data-cert-filter="all" role="tab" aria-selected="false"
-                    class="tab-pill shrink-0 px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">
+                    class="tab-pill shrink-0 px-3 py-1.5 rounded-xl border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">
               All Credentials (23)
             </button>
             <button type="button" id="cert-tab-security" data-cert-filter="Security" role="tab" aria-selected="false"
-                    class="tab-pill shrink-0 px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">
+                    class="tab-pill shrink-0 px-3 py-1.5 rounded-xl border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">
               Cybersecurity
             </button>
             <button type="button" id="cert-tab-ai" data-cert-filter="AI & Dev" role="tab" aria-selected="false"
-                    class="tab-pill shrink-0 px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">
+                    class="tab-pill shrink-0 px-3 py-1.5 rounded-xl border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">
               AI, IoT &amp; Dev
             </button>
             <button type="button" id="cert-tab-ui" data-cert-filter="UI & Leadership" role="tab" aria-selected="false"
-                    class="tab-pill shrink-0 px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">
+                    class="tab-pill shrink-0 px-3 py-1.5 rounded-xl border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">
               UI &amp; Congress
             </button>
           </div>
 
-          <div id="certs-list" class="space-y-2.5 max-h-[380px] overflow-y-auto thin-scroll pr-1" aria-live="polite"></div>
+          <div id="certs-list" class="space-y-2.5 max-h-[390px] overflow-y-auto thin-scroll pr-1" aria-live="polite"></div>
         </div>
       </div>
     </section>
 
     <!-- INTERACTIVE DEVELOPER CLI SECTION -->
-    <section id="terminal" aria-labelledby="terminal-heading" class="py-12 sm:py-16 border-b border-[var(--border)] scroll-mt-16">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+    <section id="terminal" aria-labelledby="terminal-heading" class="py-14 sm:py-20 border-b border-[var(--border)] scroll-mt-16 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div class="space-y-1">
           <p class="font-mono text-xs uppercase tracking-widest text-[var(--muted-foreground)]">05 / Interactive Shell</p>
-          <h2 id="terminal-heading" class="section-title text-2xl sm:text-3xl font-bold text-[var(--foreground)]">
-            Query Portfolio via CLI
+          <h2 id="terminal-heading" class="section-title text-2xl sm:text-4xl font-extrabold text-[var(--foreground)]">
+            Query Portfolio via <span class="editorial-italic font-normal">CLI</span>
           </h2>
         </div>
         <div class="flex flex-wrap gap-1.5" aria-label="Quick terminal commands">
-          <button type="button" data-cli="whoami" class="cli-chip chip-neutral px-2.5 py-1 rounded-md font-mono text-xs cursor-pointer hover:border-[var(--primary)] transition-colors">whoami</button>
-          <button type="button" data-cli="education" class="cli-chip chip-neutral px-2.5 py-1 rounded-md font-mono text-xs cursor-pointer hover:border-[var(--primary)] transition-colors">education</button>
-          <button type="button" data-cli="certs" class="cli-chip chip-neutral px-2.5 py-1 rounded-md font-mono text-xs cursor-pointer hover:border-[var(--primary)] transition-colors">certs</button>
-          <button type="button" data-cli="ls projects" class="cli-chip chip-neutral px-2.5 py-1 rounded-md font-mono text-xs cursor-pointer hover:border-[var(--primary)] transition-colors">ls projects</button>
-          <button type="button" data-cli="open alpasfarm" class="cli-chip chip-neutral px-2.5 py-1 rounded-md font-mono text-xs cursor-pointer hover:border-[var(--primary)] transition-colors">open alpasfarm</button>
-          <button type="button" data-cli="contact" class="cli-chip chip-neutral px-2.5 py-1 rounded-md font-mono text-xs cursor-pointer hover:border-[var(--primary)] transition-colors">contact</button>
+          <button type="button" data-cli="whoami" class="cli-chip chip-neutral px-2.5 py-1 rounded-lg font-mono text-xs cursor-pointer hover:border-[var(--primary)] transition-colors">whoami</button>
+          <button type="button" data-cli="education" class="cli-chip chip-neutral px-2.5 py-1 rounded-lg font-mono text-xs cursor-pointer hover:border-[var(--primary)] transition-colors">education</button>
+          <button type="button" data-cli="certs" class="cli-chip chip-neutral px-2.5 py-1 rounded-lg font-mono text-xs cursor-pointer hover:border-[var(--primary)] transition-colors">certs</button>
+          <button type="button" data-cli="ls projects" class="cli-chip chip-neutral px-2.5 py-1 rounded-lg font-mono text-xs cursor-pointer hover:border-[var(--primary)] transition-colors">ls projects</button>
+          <button type="button" data-cli="open alpasfarm" class="cli-chip chip-neutral px-2.5 py-1 rounded-lg font-mono text-xs cursor-pointer hover:border-[var(--primary)] transition-colors">open alpasfarm</button>
+          <button type="button" data-cli="contact" class="cli-chip chip-neutral px-2.5 py-1 rounded-lg font-mono text-xs cursor-pointer hover:border-[var(--primary)] transition-colors">contact</button>
         </div>
       </div>
 
       <div class="surface-elevated rounded-2xl overflow-hidden">
-        <div class="px-4 py-2.5 border-b border-[var(--border)] bg-[var(--content)] flex items-center justify-between gap-2 text-xs font-mono text-[var(--muted-foreground)]">
+        <div class="px-4 py-3 border-b border-[var(--border)] bg-[var(--content)] flex items-center justify-between gap-2 text-xs font-mono text-[var(--muted-foreground)]">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-[var(--border)]"></span>
             <span class="w-2.5 h-2.5 rounded-full bg-[var(--border)]"></span>
             <span class="w-2.5 h-2.5 rounded-full bg-[var(--border)]"></span>
-            <span class="ml-1 text-[var(--foreground)]">marlon@aberte-portfolio:~</span>
+            <span class="ml-1.5 text-[var(--foreground)] font-medium">marlon@aberte-portfolio:~</span>
           </div>
-          <button id="cli-clear-btn" type="button" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">clear</button>
+          <div class="flex items-center gap-3">
+            <span class="hidden sm:inline text-xs text-[var(--muted-foreground)]">↑/↓ history</span>
+            <button id="cli-clear-btn" type="button" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">clear</button>
+          </div>
         </div>
 
-        <div id="cli-output" class="p-4 font-mono text-xs space-y-2 max-h-64 overflow-y-auto thin-scroll bg-[var(--card)]" aria-live="polite"></div>
+        <div id="cli-output" class="p-4 sm:p-5 font-mono text-xs space-y-2 max-h-64 overflow-y-auto thin-scroll bg-[var(--card)]" aria-live="polite"></div>
 
-        <form id="cli-form" class="flex items-center gap-2 px-4 py-3 border-t border-[var(--border)] bg-[var(--content)]">
-          <label for="cli-input" class="font-mono text-xs font-semibold shrink-0" style="color: var(--primary);">$</label>
+        <form id="cli-form" class="flex items-center gap-2.5 px-4 py-3 border-t border-[var(--border)] bg-[var(--content)]">
+          <label for="cli-input" class="font-mono text-xs font-bold shrink-0" style="color: var(--primary);">$</label>
           <input id="cli-input" type="text" autocomplete="off" spellcheck="false"
                  placeholder="Type a command (try: help, whoami, education, certs, resume, open alpasfarm)..."
                  class="w-full bg-transparent text-xs font-mono text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none" />
-          <button type="submit" class="btn-secondary px-2.5 py-1 rounded-md font-mono text-xs cursor-pointer shrink-0">Run</button>
+          <button type="submit" class="btn-secondary px-3 py-1 rounded-lg font-mono text-xs cursor-pointer shrink-0">Run</button>
         </form>
       </div>
     </section>
 
     <!-- CONTACT & COLLABORATION COMPOSER -->
-    <section id="contact" aria-labelledby="contact-heading" class="pt-12 sm:pt-16 scroll-mt-16">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <section id="contact" aria-labelledby="contact-heading" class="pt-14 sm:pt-20 scroll-mt-16 reveal">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         <div class="lg:col-span-5 space-y-5 min-w-0">
           <div class="space-y-1.5">
             <p class="font-mono text-xs uppercase tracking-widest text-[var(--muted-foreground)]">06 / Connect</p>
-            <h2 id="contact-heading" class="section-title text-2xl sm:text-3xl font-bold text-[var(--foreground)]">
-              Let’s build something useful together.
+            <h2 id="contact-heading" class="section-title text-2xl sm:text-4xl font-extrabold text-[var(--foreground)]">
+              Let’s build something <span class="editorial-italic font-normal">useful</span> together.
             </h2>
             <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
               Seeking an entry-level Software Developer or Full-Stack Web Developer role—and open to civic-tech, Laravel/React, and applied computer-vision collaborations. Based in Bulalacao, Oriental Mindoro, PH.
@@ -685,11 +721,11 @@
               <span class="font-mono text-xs text-[var(--link)] shrink-0">Visit ↗</span>
             </a>
 
-            <a href="https://alpasfarm.tech/" target="_blank" rel="noopener noreferrer"
+            <a href="https://alpasfarm.online/" target="_blank" rel="noopener noreferrer"
                class="surface-subtle rounded-xl p-3.5 flex items-center justify-between gap-3 hover:border-[var(--primary)] transition-colors">
               <div class="min-w-0">
                 <div class="text-xs text-[var(--muted-foreground)]">Flagship Production Platform</div>
-                <div class="font-mono text-xs sm:text-sm font-medium text-[var(--foreground)] truncate">alpasfarm.tech</div>
+                <div class="font-mono text-xs sm:text-sm font-medium text-[var(--foreground)] truncate">alpasfarm.online</div>
               </div>
               <span class="font-mono text-xs text-[var(--link)] shrink-0">Open ↗</span>
             </a>
@@ -698,46 +734,46 @@
 
         <!-- Interactive Collaboration Brief Builder -->
         <div class="lg:col-span-7 min-w-0">
-          <form id="inquiry-form" class="surface-elevated rounded-2xl p-5 sm:p-6 space-y-4">
+          <form id="inquiry-form" class="surface-elevated spotlight-card rounded-2xl p-6 sm:p-7 space-y-5">
             <div>
-              <h3 class="text-sm font-semibold text-[var(--foreground)]">Quick Project / Role Inquiry</h3>
+              <h3 class="text-base font-bold tracking-tight text-[var(--foreground)]">Quick Project / Role Inquiry</h3>
               <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Select a track and compose a structured message you can launch via email or copy instantly.</p>
             </div>
 
             <div>
               <span class="block text-xs font-medium text-[var(--muted-foreground)] mb-2">Engagement Type</span>
               <div id="scope-pills" class="flex flex-wrap gap-2">
-                <button type="button" data-scope="Junior Developer Role" aria-pressed="true" class="tab-pill px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium cursor-pointer focus-ring">Junior Developer Role</button>
-                <button type="button" data-scope="Full-Stack Web App" aria-pressed="false" class="tab-pill px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] cursor-pointer focus-ring">Full-Stack Web App</button>
-                <button type="button" data-scope="Civic / LGU System" aria-pressed="false" class="tab-pill px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] cursor-pointer focus-ring">Civic / LGU System</button>
-                <button type="button" data-scope="AI & Computer Vision" aria-pressed="false" class="tab-pill px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] cursor-pointer focus-ring">AI &amp; Computer Vision</button>
+                <button type="button" data-scope="Junior Developer Role" aria-pressed="true" class="tab-pill px-3 py-1.5 rounded-xl border border-[var(--border)] text-xs font-medium cursor-pointer focus-ring">Junior Developer Role</button>
+                <button type="button" data-scope="Full-Stack Web App" aria-pressed="false" class="tab-pill px-3 py-1.5 rounded-xl border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] cursor-pointer focus-ring">Full-Stack Web App</button>
+                <button type="button" data-scope="Civic / LGU System" aria-pressed="false" class="tab-pill px-3 py-1.5 rounded-xl border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] cursor-pointer focus-ring">Civic / LGU System</button>
+                <button type="button" data-scope="AI & Computer Vision" aria-pressed="false" class="tab-pill px-3 py-1.5 rounded-xl border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] cursor-pointer focus-ring">AI &amp; Computer Vision</button>
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <label for="inquiry-name" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Your Name</label>
+                <label for="inquiry-name" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1.5">Your Name</label>
                 <input id="inquiry-name" type="text" required placeholder="Alex Rivera"
-                       class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus-ring" />
+                       class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus-ring" />
               </div>
               <div>
-                <label for="inquiry-org" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Company / Organization (optional)</label>
+                <label for="inquiry-org" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1.5">Company / Organization (optional)</label>
                 <input id="inquiry-org" type="text" placeholder="Tech Company, Studio, or LGU"
-                       class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus-ring" />
+                       class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus-ring" />
               </div>
             </div>
 
             <div>
-              <label for="inquiry-message" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">What are we building or hiring for?</label>
+              <label for="inquiry-message" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1.5">What are we building or hiring for?</label>
               <textarea id="inquiry-message" rows="3" required placeholder="Share your role details, timeline, or tech stack..."
-                        class="w-full px-3 py-2 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus-ring resize-y"></textarea>
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus-ring resize-y"></textarea>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2.5 pt-1">
-              <button type="submit" id="inquiry-mailto-btn" class="btn-primary px-4 py-2 rounded-lg text-xs font-medium cursor-pointer focus-ring">
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button type="submit" id="inquiry-mailto-btn" class="btn-primary px-5 py-2.5 rounded-xl text-xs font-semibold cursor-pointer focus-ring">
                 Open in Email Client
               </button>
-              <button type="button" id="inquiry-copy-btn" class="btn-secondary px-4 py-2 rounded-lg text-xs font-medium cursor-pointer focus-ring">
+              <button type="button" id="inquiry-copy-btn" class="btn-secondary px-4 py-2.5 rounded-xl text-xs font-medium cursor-pointer focus-ring">
                 Copy Formatted Brief
               </button>
             </div>
@@ -749,11 +785,11 @@
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-[var(--border)] bg-[var(--content)]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--muted-foreground)]">
+  <footer class="border-t border-[var(--border)] bg-[var(--content)]/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--muted-foreground)]">
       <div>© 2026 Marlon Jr. Aberte · Bulalacao, Oriental Mindoro, Philippines</div>
       <div class="flex items-center gap-4 font-mono">
-        <span>Press <kbd class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">⌘K</kbd> to navigate</span>
+        <span>Press <kbd class="px-1.5 py-0.5 rounded-md bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">⌘K</kbd> to navigate</span>
         <a href="#top" class="text-[var(--link)] hover:underline">Back to top ↑</a>
       </div>
     </div>
@@ -763,33 +799,30 @@
   <div id="project-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
     <div id="modal-backdrop" class="fixed inset-0 overlay-backdrop"></div>
     <div class="relative z-10 w-full sm:max-w-3xl max-h-[92vh] sm:max-h-[86vh] flex flex-col rounded-t-2xl sm:rounded-2xl bg-[var(--card)] border border-[var(--card-border)] shadow-2xl overflow-hidden animate-in">
-      <!-- Modal Header -->
-      <div class="px-5 py-4 border-b border-[var(--border)] flex items-start justify-between gap-4 bg-[var(--content)]">
+      <div class="px-5 sm:px-6 py-4 border-b border-[var(--border)] flex items-start justify-between gap-4 bg-[var(--content)]">
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2 mb-1">
             <span id="modal-project-index" class="font-mono text-xs text-[var(--muted-foreground)]">01</span>
-            <span id="modal-project-category" class="chip-tint px-2 py-0.5 rounded font-mono text-xs">Category</span>
-            <span id="modal-project-status" class="hidden status-live px-2 py-0.5 rounded font-mono text-xs">LIVE ON VERCEL</span>
+            <span id="modal-project-category" class="chip-tint px-2 py-0.5 rounded-md font-mono text-xs">Category</span>
+            <span id="modal-project-status" class="hidden status-live px-2 py-0.5 rounded-md font-mono text-xs">LIVE PRODUCTION</span>
           </div>
           <h3 id="modal-project-title" class="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)]">Project Title</h3>
           <p id="modal-project-tagline" class="text-xs text-[var(--muted-foreground)] mt-0.5"></p>
         </div>
         <button id="modal-close-btn" type="button" aria-label="Close case study"
-                class="btn-secondary p-2 rounded-lg cursor-pointer shrink-0 focus-ring">
+                class="btn-secondary p-2 rounded-xl cursor-pointer shrink-0 focus-ring">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12"/>
           </svg>
         </button>
       </div>
 
-      <!-- Modal Scrollable Content -->
       <div id="modal-body" class="p-5 sm:p-6 overflow-y-auto thin-scroll space-y-6"></div>
 
-      <!-- Modal Footer -->
-      <div class="px-5 py-3.5 border-t border-[var(--border)] bg-[var(--content)] flex flex-wrap items-center justify-between gap-3">
+      <div class="px-5 sm:px-6 py-3.5 border-t border-[var(--border)] bg-[var(--content)] flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2">
-          <button id="modal-prev-btn" type="button" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer focus-ring">← Prev</button>
-          <button id="modal-next-btn" type="button" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer focus-ring">Next →</button>
+          <button id="modal-prev-btn" type="button" class="btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer focus-ring">← Prev</button>
+          <button id="modal-next-btn" type="button" class="btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer focus-ring">Next →</button>
         </div>
         <div id="modal-action-links" class="flex flex-wrap items-center gap-2"></div>
       </div>
@@ -800,13 +833,13 @@
   <div id="cmd-modal" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4" role="dialog" aria-modal="true" aria-label="Command palette">
     <div id="cmd-backdrop" class="fixed inset-0 overlay-backdrop"></div>
     <div class="relative z-10 w-full max-w-lg rounded-2xl bg-[var(--card)] border border-[var(--card-border)] shadow-2xl overflow-hidden animate-in">
-      <div class="flex items-center gap-2.5 px-4 py-3 border-b border-[var(--border)]">
+      <div class="flex items-center gap-2.5 px-4 py-3.5 border-b border-[var(--border)]">
         <svg class="w-4 h-4 text-[var(--muted-foreground)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
         </svg>
         <input id="cmd-input" type="text" autocomplete="off" placeholder="Jump to a project, sandbox, section, or action..."
                class="w-full bg-transparent text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none" />
-        <kbd class="font-mono text-xs px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">ESC</kbd>
+        <kbd class="font-mono text-xs px-1.5 py-0.5 rounded-md bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">ESC</kbd>
       </div>
       <div id="cmd-results" class="max-h-72 overflow-y-auto thin-scroll p-2 space-y-1"></div>
     </div>
@@ -817,7 +850,6 @@
        class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 px-4 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--card-border)] shadow-xl text-xs font-medium text-[var(--foreground)]">
   </div>
 
-  
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>

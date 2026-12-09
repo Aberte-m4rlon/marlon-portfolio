@@ -41,7 +41,7 @@ import './styles.css';
           categories: ['AI & Vision', 'Full-Stack'],
           layers: ['frontend', 'ai', 'data', 'realtime'],
           year: '2026',
-          liveUrl: 'https://alpasfarm.tech/',
+          liveUrl: 'https://alpasfarm.online/',
           repoUrl: 'https://github.com/Aberte-m4rlon/ALPASFARM',
           metrics: [
             { value: '3.53 / 4.00', label: 'ISO/IEC 25010 Quality' },
@@ -49,7 +49,7 @@ import './styles.css';
             { value: '12+ Modules', label: '35+ Blade Views & PWA' },
             { value: '15 Models', label: '10+ Migrations · 13 Ctrls' }
           ],
-          summary: 'Production smart livestock platform deployed at alpasfarm.tech managing goat and sheep profiles, health records, breeding schedules, vaccinations, inventory, sales, and activity logs across 12+ modules—powered by Roboflow / YOLO computer vision, Tapo RTSP gate counting, QR ear-tag scanning, linear-regression weight forecasting, and Cloudflare + Google OAuth security.',
+          summary: 'Production smart livestock platform deployed at alpasfarm.online managing goat and sheep profiles, health records, breeding schedules, vaccinations, inventory, sales, and activity logs across 12+ modules—powered by Roboflow / YOLO computer vision, Tapo RTSP gate counting, QR ear-tag scanning, linear-regression weight forecasting, and Cloudflare + Google OAuth security.',
           problem: 'Small-to-mid livestock farms struggle to unify daily gate headcounts, vaccination schedules, breeding/milk/weight logs, and early visual health checks without manual errors or costly proprietary hardware.',
           solution: 'Engineered and deployed a production Laravel 10 + MySQL platform (10+ migrations, 15 Eloquent models, 13 controllers, 35+ responsive Blade views) alongside React/TypeScript PWA and Python vision services—validated with real end users on ISO/IEC 25010 (3.53/4.00) and UTAUT (3.63/4.00).',
           stack: ['Laravel 10', 'PHP', 'MySQL', 'React', 'TypeScript', 'Python', 'Roboflow', 'YOLO / ONNX', 'Chart.js', 'Cloudflare', 'Google OAuth', 'Supabase', 'Docker'],
@@ -60,7 +60,7 @@ import './styles.css';
             'Validated software quality and usability with real end users: 3.53 / 4.00 overall mean on ISO/IEC 25010 quality metrics and 3.63 / 4.00 on UTAUT user acceptance standards'
           ],
           architecture: [
-            { layer: 'Production Web & PWA', detail: 'Laravel 10 + 35+ Blade Views (alpasfarm.tech) & React/TypeScript PWA + Chart.js Profitability Dashboards' },
+            { layer: 'Production Web & PWA', detail: 'Laravel 10 + 35+ Blade Views (alpasfarm.online) & React/TypeScript PWA + Chart.js Profitability Dashboards' },
             { layer: 'Computer Vision & Gate', detail: 'Roboflow AI Health & Re-ID Scanner, Custom YOLO/ONNX Detectors, Tapo RTSP Gate Counter, QR Ear-Tag Scanning' },
             { layer: 'Security & Intelligence', detail: 'Cloudflare + Google OAuth, Automated Health Alerts, Linear-Regression Weight Forecasting, Gemini → Groq AI' },
             { layer: 'Relational & Cloud Data', detail: 'MySQL (10+ Migrations, 15 Eloquent Models, 13 Controllers) + Supabase PostgreSQL & Firebase Companion Storage' }
@@ -701,80 +701,103 @@ import './styles.css';
         if (state.viewMode === 'list') {
           container.className = 'flex flex-col gap-3';
           container.innerHTML = list.map((p) => `
-            <article class="surface-elevated interactive-card rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <article class="surface-elevated spotlight-card interactive-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div class="min-w-0 space-y-1">
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="font-mono text-xs text-[var(--muted-foreground)]">${p.index}</span>
-                  <h3 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">${escapeHtml(p.name)}</h3>
-                  <span class="chip-neutral px-2 py-0.5 rounded font-mono text-xs">${escapeHtml(p.categories[0])}</span>
-                  ${p.liveUrl ? '<span class="status-live px-2 py-0.5 rounded font-mono text-xs">LIVE</span>' : ''}
+                  <h3 class="text-sm sm:text-base font-bold tracking-tight text-[var(--foreground)]">${escapeHtml(p.name)}</h3>
+                  <span class="chip-neutral px-2 py-0.5 rounded-md font-mono text-xs">${escapeHtml(p.categories[0])}</span>
+                  ${p.liveUrl ? '<span class="status-live px-2 py-0.5 rounded-md font-mono text-xs">LIVE</span>' : ''}
                 </div>
                 <p class="text-xs text-[var(--muted-foreground)] line-clamp-1">${escapeHtml(p.tagline)}</p>
               </div>
               <div class="flex flex-wrap items-center gap-2 shrink-0">
                 ${p.stack.slice(0, 3).map((tech) => `
                   <button type="button" data-tech="${escapeHtml(tech)}"
-                          class="tech-filter-btn chip-neutral px-2 py-1 rounded-md font-mono text-xs cursor-pointer hover:border-[var(--primary)]">
+                          class="tech-filter-btn chip-neutral px-2 py-1 rounded-lg font-mono text-xs cursor-pointer hover:border-[var(--primary)]">
                     ${escapeHtml(tech)}
                   </button>
                 `).join('')}
                 <button type="button" data-open-project="${p.id}"
-                        class="btn-primary px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer focus-ring">
+                        class="btn-primary px-3.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer focus-ring">
                   Case Study →
                 </button>
               </div>
             </article>
           `).join('');
         } else {
-          container.className = 'grid grid-cols-1 md:grid-cols-2 gap-5';
-          container.innerHTML = list.map((p) => `
-            <article class="surface-elevated interactive-card rounded-2xl p-5 flex flex-col justify-between gap-4 min-w-0">
-              <div class="space-y-3 min-w-0">
-                <div class="flex items-center justify-between gap-2">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="font-mono text-xs text-[var(--muted-foreground)]">${p.index}</span>
-                    <span class="chip-tint px-2 py-0.5 rounded font-mono text-xs">${escapeHtml(p.categories.join(' · '))}</span>
-                  </div>
-                  <div class="flex items-center gap-2 shrink-0">
-                    ${p.liveUrl ? '<span class="status-live px-2 py-0.5 rounded font-mono text-xs">LIVE</span>' : ''}
-                    <span class="font-mono text-xs text-[var(--muted-foreground)]">${p.year}</span>
-                  </div>
+          container.className = 'grid grid-cols-1 md:grid-cols-2 gap-6';
+          container.innerHTML = list.map((p) => {
+            const hostLabel = p.liveUrl ? p.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '') : p.repo;
+            const highlightChip = p.id === 'alpasfarm'
+              ? 'ISO 3.53 · UTAUT 3.63'
+              : p.id === 'pamtrack'
+                ? '15 LGUs · OSRM Routing'
+                : p.id === 'trackiffy'
+                  ? '5 Role Dashboards'
+                  : p.id === 'games'
+                    ? '9 Mini-Games'
+                    : p.year;
+            return `
+            <article class="surface-elevated spotlight-card interactive-card rounded-2xl flex flex-col justify-between min-w-0 overflow-hidden group">
+              <!-- Architectural Header Ribbon -->
+              <div class="project-ribbon px-5 py-3 flex items-center justify-between gap-2 text-xs font-mono">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="font-bold text-[var(--foreground)]">${p.index}</span>
+                  <span class="text-[var(--muted-foreground)]">/</span>
+                  <span class="text-[var(--muted-foreground)] truncate">${escapeHtml(hostLabel)}</span>
                 </div>
-
-                <div>
-                  <h3 class="text-base sm:text-lg font-bold tracking-tight text-[var(--foreground)]">${escapeHtml(p.name)}</h3>
-                  <p class="text-xs font-medium text-[var(--muted-foreground)] mt-0.5">${escapeHtml(p.tagline)}</p>
-                </div>
-
-                <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
-                  ${escapeHtml(p.summary)}
-                </p>
-
-                <div class="flex flex-wrap gap-1.5 pt-1">
-                  ${p.stack.slice(0, 6).map((tech) => `
-                    <button type="button" data-tech="${escapeHtml(tech)}"
-                            class="tech-filter-btn chip-neutral px-2 py-0.5 rounded-md font-mono text-xs cursor-pointer hover:border-[var(--primary)] transition-colors">
-                      ${escapeHtml(tech)}
-                    </button>
-                  `).join('')}
-                  ${p.stack.length > 6 ? `<span class="px-2 py-0.5 font-mono text-xs text-[var(--muted-foreground)]">+${p.stack.length - 6}</span>` : ''}
+                <div class="flex items-center gap-2 shrink-0">
+                  ${p.liveUrl ? '<span class="status-live px-2 py-0.5 rounded-md font-mono text-xs font-medium">LIVE</span>' : ''}
+                  <span class="text-[var(--muted-foreground)] hidden sm:inline">${escapeHtml(highlightChip)}</span>
                 </div>
               </div>
 
-              <div class="pt-3.5 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
-                <button type="button" data-open-project="${p.id}"
-                        class="btn-primary px-3.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer focus-ring">
-                  Inspect Architecture →
-                </button>
+              <!-- Card Body -->
+              <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5 min-w-0">
+                <div class="space-y-3 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="chip-tint px-2.5 py-0.5 rounded-md font-mono text-xs">${escapeHtml(p.categories.join(' · '))}</span>
+                    <span class="font-mono text-xs text-[var(--muted-foreground)]">${p.year}</span>
+                  </div>
 
-                <div class="flex items-center gap-3 text-xs font-mono">
-                  ${p.sandboxTab ? `<button type="button" data-jump-sandbox="${p.sandboxTab}" class="text-[var(--link)] hover:underline cursor-pointer">Try Demo</button>` : ''}
-                  ${p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">Live ↗</a>` : ''}
-                  <a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:underline">Code ↗</a>
+                  <div>
+                    <h3 class="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)]">${escapeHtml(p.name)}</h3>
+                    <p class="text-xs font-medium text-[var(--muted-foreground)] mt-0.5">${escapeHtml(p.tagline)}</p>
+                  </div>
+
+                  <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+                    ${escapeHtml(p.summary)}
+                  </p>
+
+                  <div class="flex flex-wrap gap-1.5 pt-1">
+                    ${p.stack.slice(0, 6).map((tech) => `
+                      <button type="button" data-tech="${escapeHtml(tech)}"
+                              class="tech-filter-btn chip-neutral px-2 py-0.5 rounded-lg font-mono text-xs cursor-pointer hover:border-[var(--primary)] transition-colors">
+                        ${escapeHtml(tech)}
+                      </button>
+                    `).join('')}
+                    ${p.stack.length > 6 ? `<span class="px-2 py-0.5 font-mono text-xs text-[var(--muted-foreground)]">+${p.stack.length - 6}</span>` : ''}
+                  </div>
+                </div>
+
+                <div class="pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+                  <button type="button" data-open-project="${p.id}"
+                          class="btn-primary inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer focus-ring">
+                    <span>Inspect Architecture</span>
+                    <span class="inline-block transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+                  </button>
+
+                  <div class="flex items-center gap-3 text-xs font-mono">
+                    ${p.sandboxTab ? `<button type="button" data-jump-sandbox="${p.sandboxTab}" class="text-[var(--link)] hover:underline cursor-pointer">Try Demo</button>` : ''}
+                    ${p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">Live ↗</a>` : ''}
+                    <a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:underline">Code ↗</a>
+                  </div>
                 </div>
               </div>
             </article>
-          `).join('');
+          `;
+          }).join('');
         }
       }
 
@@ -883,7 +906,7 @@ import './styles.css';
         const statusEl = document.getElementById('modal-project-status');
         statusEl.classList.toggle('hidden', !p.liveUrl);
         if (p.liveUrl) {
-          statusEl.textContent = p.liveUrl.includes('alpasfarm.tech') ? 'LIVE · ALPASFARM.TECH' : 'LIVE PRODUCTION';
+          statusEl.textContent = p.liveUrl.includes('alpasfarm.online') ? 'LIVE · ALPASFARM.ONLINE' : 'LIVE PRODUCTION';
         }
         document.getElementById('modal-project-title').textContent = p.name;
         document.getElementById('modal-project-tagline').textContent = p.tagline;
@@ -1104,6 +1127,7 @@ import './styles.css';
 
           html += `
             <g class="mindoro-node cursor-pointer" data-lgu="${escapeHtml(m.name)}" role="button" tabindex="0" aria-label="Select ${escapeHtml(m.name)}">
+              ${isEndpoint ? `<circle cx="${m.x}" cy="${m.y}" r="8" fill="none" stroke="var(--primary)" stroke-width="2" class="svg-pulse-ring" />` : ''}
               <circle cx="${m.x}" cy="${m.y}" r="${isEndpoint ? 8 : 5.5}"
                       fill="${isEndpoint ? 'var(--primary)' : (isOnRoute ? 'var(--card)' : 'var(--content)')}"
                       stroke="${isOnRoute ? 'var(--primary)' : 'var(--muted-foreground)'}"
@@ -1111,7 +1135,7 @@ import './styles.css';
               <text x="${m.lx}" y="${m.ly}" text-anchor="${m.anchor}"
                     fill="${isEndpoint ? 'var(--foreground)' : 'var(--muted-foreground)'}"
                     font-size="12" font-weight="${isEndpoint ? '700' : '500'}"
-                    font-family="system-ui, -apple-system, sans-serif">
+                    font-family="Plus Jakarta Sans, system-ui, -apple-system, sans-serif">
                 ${escapeHtml(m.name === 'Calapan City' ? 'Calapan' : m.name)}
               </text>
             </g>
@@ -1222,10 +1246,14 @@ import './styles.css';
 
       function renderSweepViews(completedCount) {
         const grid = document.getElementById('farm-views-grid');
+        const bar = document.getElementById('farm-sweep-bar');
+        const pct = document.getElementById('farm-sweep-pct');
+        if (bar) bar.style.width = `${Math.round((completedCount / 8) * 100)}%`;
+        if (pct) pct.textContent = `${completedCount} / 8 views`;
         grid.innerHTML = SWEEP_VIEWS.map((label, idx) => {
           const done = idx < completedCount;
           return `
-            <div class="px-2.5 py-2 rounded-lg border text-xs font-mono flex items-center justify-between gap-1 ${done ? 'status-live' : 'bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)]'}">
+            <div class="px-2.5 py-2 rounded-lg border text-xs font-mono flex items-center justify-between gap-1 transition-colors ${done ? 'status-live' : 'bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)]'}">
               <span class="truncate">${label}</span>
               <span>${done ? '✓' : '·'}</span>
             </div>
@@ -1458,7 +1486,7 @@ import './styles.css';
             '  open <project>      — Open interactive case study (e.g. open alpasfarm, open pamtrack)',
             '  demo <pam|farm>     — Jump straight to a live interactive sandbox',
             '  stack               — Primary languages, frameworks & cloud tools',
-            '  contact             — Email, mobile, LinkedIn, GitHub & alpasfarm.tech',
+            '  contact             — Email, mobile, LinkedIn, GitHub & alpasfarm.online',
             '  copy email / phone  — Copy contact details to clipboard',
             '  clear               — Clear terminal output'
           ]);
@@ -1470,7 +1498,7 @@ import './styles.css';
             'Role:      Junior Software Developer · Full-Stack Web Developer',
             'Location:  Bulalacao, Oriental Mindoro, Philippines',
             'Education: BS in Information Technology — Mindoro State University (Bongabong Campus)',
-            'Flagship:  ALPASFARM (https://alpasfarm.tech/) — ISO/IEC 25010: 3.53/4.00 | UTAUT: 3.63/4.00',
+            'Flagship:  ALPASFARM (https://alpasfarm.online/) — ISO/IEC 25010: 3.53/4.00 | UTAUT: 3.63/4.00',
             'Focus:     PHP/Laravel 10, MySQL/PostgreSQL, JavaScript/TypeScript/React, Python CV'
           ]);
           return;
@@ -1499,7 +1527,7 @@ import './styles.css';
           appendCliLine(trimmed, [
             '=== MARLON JR. ABERTE — SOFTWARE DEVELOPER RESUME SNAPSHOT ===',
             'Bulalacao, Oriental Mindoro, PH | 09566832892 | abertemarlonjr@gmail.com',
-            'Lead Developer — ALPASFARM (Jun 2026 – Nov 2026) | https://alpasfarm.tech/',
+            'Lead Developer — ALPASFARM (Jun 2026 – Nov 2026) | https://alpasfarm.online/',
             '  • 12+ modules, 10+ migrations, 15 Eloquent models, 13 controllers, 35+ Blade views',
             '  • Roboflow CV AI Health & Re-ID Scanner, Gate Camera counting, QR ear-tag scanning',
             '  • Cloudflare + Google OAuth, linear-regression weight forecasting, Chart.js dashboards',
@@ -1529,7 +1557,7 @@ import './styles.css';
             'Mobile:   09566832892',
             'LinkedIn: https://www.linkedin.com/in/marlon-jr-aberte-b54305428',
             'GitHub:   https://github.com/Aberte-m4rlon',
-            'Web:      https://alpasfarm.tech/',
+            'Web:      https://alpasfarm.online/',
             'Tip:      Type "copy email" or "copy phone" to copy instantly.'
           ]);
           return;
@@ -1567,10 +1595,30 @@ import './styles.css';
         appendCliLine(trimmed, [`Unknown command: "${trimmed}". Type "help" for available commands.`]);
       }
 
+      const cliHistory = [];
+      let cliHistoryIdx = -1;
+
       document.getElementById('cli-form').addEventListener('submit', (e) => {
         e.preventDefault();
-        executeCli(cliInput.value);
+        const val = cliInput.value.trim();
+        if (val) {
+          cliHistory.push(val);
+          cliHistoryIdx = cliHistory.length;
+        }
+        executeCli(val);
         cliInput.value = '';
+      });
+
+      cliInput.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowUp' && cliHistory.length) {
+          e.preventDefault();
+          cliHistoryIdx = Math.max(0, cliHistoryIdx - 1);
+          cliInput.value = cliHistory[cliHistoryIdx] || '';
+        } else if (e.key === 'ArrowDown' && cliHistory.length) {
+          e.preventDefault();
+          cliHistoryIdx = Math.min(cliHistory.length, cliHistoryIdx + 1);
+          cliInput.value = cliHistory[cliHistoryIdx] || '';
+        }
       });
 
       document.querySelectorAll('.cli-chip').forEach((btn) => {
@@ -1701,10 +1749,10 @@ import './styles.css';
           action: () => window.open('https://www.linkedin.com/in/marlon-jr-aberte-b54305428', '_blank', 'noopener,noreferrer')
         },
         {
-          title: 'Open ALPASFARM Production (alpasfarm.tech)',
+          title: 'Open ALPASFARM Production (alpasfarm.online)',
           subtitle: 'Live smart livestock management system',
           tag: 'External',
-          action: () => window.open('https://alpasfarm.tech/', '_blank', 'noopener,noreferrer')
+          action: () => window.open('https://alpasfarm.online/', '_blank', 'noopener,noreferrer')
         }
       ];
 
@@ -1786,6 +1834,58 @@ import './styles.css';
       });
 
       // =========================================================================
+      // 8. AMBIENT MICRO-INTERACTIONS (Spotlight Sheen, Scroll-Spy, Reveals)
+      // =========================================================================
+      document.addEventListener('pointermove', (e) => {
+        const card = e.target.closest('.spotlight-card');
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      }, { passive: true });
+
+      const scrollBar = document.getElementById('scroll-progress');
+      const navLinks = Array.from(document.querySelectorAll('[data-nav-section]'));
+      const trackedSections = navLinks
+        .map((el) => ({ el, section: document.getElementById(el.dataset.navSection) }))
+        .filter((x) => x.section);
+
+      function updateScrollUI() {
+        const doc = document.documentElement;
+        const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+        if (scrollBar) scrollBar.style.width = `${pct.toFixed(1)}%`;
+
+        let currentId = '';
+        const offset = 150;
+        for (const item of trackedSections) {
+          if (item.section.getBoundingClientRect().top <= offset) {
+            currentId = item.section.id;
+          }
+        }
+        navLinks.forEach((link) => {
+          link.setAttribute('data-active', String(link.dataset.navSection === currentId));
+        });
+      }
+
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && !prefersReducedMotion) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // =========================================================================
       // INITIALIZE
       // =========================================================================
       renderProjects();
@@ -1796,4 +1896,5 @@ import './styles.css';
       renderFarmAnimals();
       renderSweepViews(0);
       resizeTopologyCanvas();
+      updateScrollUI();
     })();
