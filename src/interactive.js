@@ -1,0 +1,627 @@
+// =========================================================================
+// SUPER-INTERACTIVE ENGINE:
+// Web Audio SFX · Ambient Constellation & Confetti · Magnetic Cursor & 3D Tilt
+// Theme/Accent Controller · Live PHT Clock & Counters · Explorer Tracker
+// =========================================================================
+
+export const ACCENTS = ['emerald', 'cobalt', 'amber', 'plum', 'ink'];
+
+export function readCssVar(name, fallback) {
+  const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  return val || fallback;
+}
+
+// -------------------------------------------------------------------------
+// 1. SYNTHESIZED WEB AUDIO TACTILE SFX ENGINE (Zero external audio files)
+// -------------------------------------------------------------------------
+export function createSfxEngine() {
+  let enabled = false;
+  let audioCtx = null;
+
+  function getCtx() {
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function tone(freqStart, freqEnd, duration, type = 'sine', gainPeak = 0.045, delay = 0) {
+    if (!enabled) return;
+    const ctx = getCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freqStart, now);
+    if (freqEnd !== freqStart) {
+      osc.frequency.exponentialRampToValueAtTime(Math.max(40, freqEnd), now + duration);
+    }
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.01);
+  }
+
+  function play(kind) {
+    if (!enabled) return;
+    if (kind === 'click') {
+      tone(540, 290, 0.036, 'triangle', 0.04);
+    } else if (kind === 'switch') {
+      tone(680, 920, 0.045, 'sine', 0.035);
+    } else if (kind === 'success') {
+      tone(523.25, 523.25, 0.11, 'sine', 0.04, 0);
+      tone(659.25, 659.25, 0.14, 'sine', 0.04, 0.06);
+    } else if (kind === 'unlock') {
+      tone(523.25, 523.25, 0.09, 'triangle', 0.045, 0);
+      tone(659.25, 659.25, 0.09, 'triangle', 0.045, 0.07);
+      tone(783.99, 1046.5, 0.18, 'sine', 0.05, 0.14);
+    } else if (kind === 'siren') {
+      tone(740, 980, 0.18, 'sawtooth', 0.028, 0);
+      tone(980, 740, 0.18, 'sawtooth', 0.028, 0.2);
+    }
+  }
+
+  function syncUi() {
+    const headerBtn = document.getElementById('sound-toggle-btn');
+    const iconOff = document.getElementById('sound-icon-off');
+    const iconOn = document.getElementById('sound-icon-on');
+    const labBtn = document.getElementById('lab-sound-toggle');
+    const labToken = document.getElementById('lab-token-sfx');
+
+    if (headerBtn) {
+      headerBtn.setAttribute('aria-pressed', String(enabled));
+      headerBtn.setAttribute('aria-label', enabled ? 'Mute tactile sound effects' : 'Enable tactile sound effects');
+    }
+    if (iconOff) iconOff.classList.toggle('hidden', enabled);
+    if (iconOn) iconOn.classList.toggle('hidden', !enabled);
+    if (labBtn) {
+      labBtn.setAttribute('aria-pressed', String(enabled));
+      labBtn.textContent = enabled ? '🔊 Tactile Audio FX: ON' : '🔇 Tactile Audio FX: OFF';
+    }
+    if (labToken) labToken.textContent = enabled ? 'active' : 'muted';
+  }
+
+  function setEnabled(next) {
+    enabled = Boolean(next);
+    syncUi();
+    if (enabled) play('switch');
+  }
+
+  function toggle() {
+    setEnabled(!enabled);
+    return enabled;
+  }
+
+  syncUi();
+
+  return {
+    play,
+    toggle,
+    setEnabled,
+    isEnabled: () => enabled
+  };
+}
+
+// -------------------------------------------------------------------------
+// 2. AMBIENT CONSTELLATION FIELD + CLICK RIPPLES + CONFETTI FX ENGINE
+// -------------------------------------------------------------------------
+export function initAmbientAndFx() {
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ambientCanvas = document.getElementById('ambient-canvas');
+  const fxCanvas = document.getElementById('fx-canvas');
+  const actx = ambientCanvas ? ambientCanvas.getContext('2d') : null;
+  const fctx = fxCanvas ? fxCanvas.getContext('2d') : null;
+
+  let w = window.innerWidth;
+  let h = window.innerHeight;
+  let particlesEnabled = !prefersReducedMotion;
+  const pointer = { x: -999, y: -999, active: false };
+  const ripples = [];
+  const confetti = [];
+
+  const nodes = [];
+  const NODE_COUNT = 34;
+
+  function resize() {
+    w = window.innerWidth;
+    h = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (ambientCanvas && actx) {
+      ambientCanvas.width = Math.floor(w * dpr);
+      ambientCanvas.height = Math.floor(h * dpr);
+      actx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    if (fxCanvas && fctx) {
+      fxCanvas.width = Math.floor(w * dpr);
+      fxCanvas.height = Math.floor(h * dpr);
+      fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+  }
+
+  function seedNodes() {
+    nodes.length = 0;
+    for (let i = 0; i < NODE_COUNT; i++) {
+      nodes.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.34,
+        vy: (Math.random() - 0.5) * 0.34,
+        r: 1.4 + Math.random() * 1.4
+      });
+    }
+  }
+
+  resize();
+  seedNodes();
+  window.addEventListener('resize', resize);
+
+  window.addEventListener('pointermove', (e) => {
+    pointer.x = e.clientX;
+    pointer.y = e.clientY;
+    pointer.active = true;
+  }, { passive: true });
+
+  window.addEventListener('pointerleave', () => {
+    pointer.active = false;
+  });
+
+  document.addEventListener('pointerdown', (e) => {
+    if (!particlesEnabled || prefersReducedMotion) return;
+    ripples.push({ x: e.clientX, y: e.clientY, r: 4, alpha: 0.36 });
+  }, { passive: true });
+
+  function launchConfetti(originX = w * 0.5, originY = h * 0.35, count = 68) {
+    if (prefersReducedMotion || !fctx) return;
+    const palette = [
+      readCssVar('--primary', '#115e42'),
+      readCssVar('--chart-2', '#0e7490'),
+      readCssVar('--chart-3', '#b45309'),
+      readCssVar('--success', '#34d399'),
+      readCssVar('--foreground', '#121715')
+    ];
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+      const speed = 3.2 + Math.random() * 7.8;
+      confetti.push({
+        x: originX,
+        y: originY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 3.6,
+        size: 4 + Math.random() * 4.5,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.28,
+        color: palette[i % palette.length],
+        life: 1
+      });
+    }
+  }
+
+  function frame() {
+    if (actx) {
+      actx.clearRect(0, 0, w, h);
+      if (particlesEnabled && !prefersReducedMotion) {
+        const primary = readCssVar('--primary', '#115e42');
+        const border = readCssVar('--border', '#e2dfd7');
+
+        // Draw click ripples
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          rp.r += 3.1;
+          rp.alpha *= 0.93;
+          if (rp.alpha < 0.015) {
+            ripples.splice(i, 1);
+            continue;
+          }
+          actx.save();
+          actx.beginPath();
+          actx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          actx.strokeStyle = primary;
+          actx.globalAlpha = rp.alpha;
+          actx.lineWidth = 1.4;
+          actx.stroke();
+          actx.restore();
+        }
+
+        // Update & draw drifting nodes
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < -10) n.x = w + 10;
+          if (n.x > w + 10) n.x = -10;
+          if (n.y < -10) n.y = h + 10;
+          if (n.y > h + 10) n.y = -10;
+
+          if (pointer.active) {
+            const dx = pointer.x - n.x;
+            const dy = pointer.y - n.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 150 && dist > 1) {
+              actx.save();
+              actx.beginPath();
+              actx.moveTo(n.x, n.y);
+              actx.lineTo(pointer.x, pointer.y);
+              actx.strokeStyle = primary;
+              actx.globalAlpha = (1 - dist / 150) * 0.22;
+              actx.lineWidth = 1;
+              actx.stroke();
+              actx.restore();
+              // Gentle gravitational nudge
+              n.x += (dx / dist) * 0.14;
+              n.y += (dy / dist) * 0.14;
+            }
+          }
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const d = Math.hypot(n.x - m.x, n.y - m.y);
+            if (d < 130) {
+              actx.save();
+              actx.beginPath();
+              actx.moveTo(n.x, n.y);
+              actx.lineTo(m.x, m.y);
+              actx.strokeStyle = border;
+              actx.globalAlpha = (1 - d / 130) * 0.35;
+              actx.lineWidth = 0.8;
+              actx.stroke();
+              actx.restore();
+            }
+          }
+
+          actx.save();
+          actx.beginPath();
+          actx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          actx.fillStyle = primary;
+          actx.globalAlpha = 0.28;
+          actx.fill();
+          actx.restore();
+        }
+      }
+    }
+
+    if (fctx && confetti.length) {
+      fctx.clearRect(0, 0, w, h);
+      for (let i = confetti.length - 1; i >= 0; i--) {
+        const c = confetti[i];
+        c.x += c.vx;
+        c.y += c.vy;
+        c.vx *= 0.985;
+        c.vy += 0.22;
+        c.rot += c.vrot;
+        c.life -= 0.014;
+        if (c.life <= 0 || c.y > h + 30) {
+          confetti.splice(i, 1);
+          continue;
+        }
+        fctx.save();
+        fctx.translate(c.x, c.y);
+        fctx.rotate(c.rot);
+        fctx.globalAlpha = Math.min(1, c.life * 1.4);
+        fctx.fillStyle = c.color;
+        fctx.fillRect(-c.size / 2, -c.size * 0.32, c.size, c.size * 0.64);
+        fctx.restore();
+      }
+      if (!confetti.length) fctx.clearRect(0, 0, w, h);
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(frame);
+
+  return {
+    launchConfetti,
+    setParticlesEnabled(next) {
+      particlesEnabled = Boolean(next);
+      const btn = document.getElementById('lab-particles-toggle');
+      if (btn) {
+        btn.setAttribute('aria-pressed', String(particlesEnabled));
+        btn.textContent = particlesEnabled ? '✦ Constellation Field: ON' : '✦ Constellation Field: OFF';
+      }
+    },
+    isParticlesEnabled: () => particlesEnabled
+  };
+}
+
+// -------------------------------------------------------------------------
+// 3. TACTILE CURSOR FOLLOWER + 3D PERSPECTIVE TILT + MAGNETIC BUTTONS
+// -------------------------------------------------------------------------
+export function initTactilePhysics() {
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (prefersReducedMotion || !finePointer) {
+    return { setTiltScale() {} };
+  }
+
+  let tiltScale = 1.0;
+
+  // Custom Cursor Ring
+  const ring = document.getElementById('cursor-ring');
+  const labelEl = document.getElementById('cursor-label');
+  let tx = -100;
+  let ty = -100;
+  let rx = -100;
+  let ry = -100;
+
+  if (ring) {
+    window.addEventListener('pointermove', (e) => {
+      tx = e.clientX;
+      ty = e.clientY;
+      ring.classList.add('is-visible');
+
+      const labeled = e.target.closest('[data-cursor]');
+      const interactive = e.target.closest('a, button, [role="button"], input, select, textarea');
+      if (labeled && labeled.dataset.cursor) {
+        if (labelEl) labelEl.textContent = labeled.dataset.cursor;
+        ring.classList.add('has-label');
+        ring.classList.remove('is-active');
+      } else if (interactive) {
+        ring.classList.remove('has-label');
+        ring.classList.add('is-active');
+      } else {
+        ring.classList.remove('has-label', 'is-active');
+      }
+    }, { passive: true });
+
+    document.addEventListener('pointerleave', () => {
+      ring.classList.remove('is-visible');
+    });
+
+    function animateCursor() {
+      rx += (tx - rx) * 0.2;
+      ry += (ty - ry) * 0.2;
+      const w = ring.offsetWidth || 28;
+      const h = ring.offsetHeight || 28;
+      ring.style.transform = `translate3d(${(rx - w / 2).toFixed(1)}px, ${(ry - h / 2).toFixed(1)}px, 0)`;
+      requestAnimationFrame(animateCursor);
+    }
+    requestAnimationFrame(animateCursor);
+  }
+
+  // 3D Perspective Tilt + Spotlight Sheen (delegated so dynamically rendered cards work!)
+  let activeTiltEl = null;
+
+  document.addEventListener('pointermove', (e) => {
+    const spot = e.target.closest('.spotlight-card');
+    if (spot) {
+      const rect = spot.getBoundingClientRect();
+      spot.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      spot.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    }
+
+    const tiltEl = e.target.closest('.tilt-card');
+    if (activeTiltEl && activeTiltEl !== tiltEl) {
+      activeTiltEl.style.transform = '';
+      activeTiltEl = null;
+    }
+    if (tiltEl && tiltScale > 0) {
+      activeTiltEl = tiltEl;
+      const rect = tiltEl.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+      const py = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+      const maxDeg = 5.5 * tiltScale;
+      const rxDeg = (-py * maxDeg).toFixed(2);
+      const ryDeg = (px * maxDeg).toFixed(2);
+      tiltEl.style.transform = `perspective(1000px) rotateX(${rxDeg}deg) rotateY(${ryDeg}deg) translateY(-2px)`;
+    }
+
+    const mag = e.target.closest('.magnetic-btn');
+    if (mag) {
+      const rect = mag.getBoundingClientRect();
+      const dx = ((e.clientX - (rect.left + rect.width / 2)) / Math.max(1, rect.width / 2)) * 6;
+      const dy = ((e.clientY - (rect.top + rect.height / 2)) / Math.max(1, rect.height / 2)) * 4;
+      mag.style.transform = `translate3d(${dx.toFixed(1)}px, ${(dy - 1).toFixed(1)}px, 0)`;
+    }
+  }, { passive: true });
+
+  document.addEventListener('pointerout', (e) => {
+    const tiltEl = e.target.closest('.tilt-card');
+    if (tiltEl && !tiltEl.contains(e.relatedTarget)) {
+      tiltEl.style.transform = '';
+      if (activeTiltEl === tiltEl) activeTiltEl = null;
+    }
+    const mag = e.target.closest('.magnetic-btn');
+    if (mag && !mag.contains(e.relatedTarget)) {
+      mag.style.transform = '';
+    }
+  });
+
+  return {
+    setTiltScale(val) {
+      tiltScale = Math.max(0, Math.min(1.5, val));
+      document.documentElement.style.setProperty('--tilt-scale', String(tiltScale));
+    }
+  };
+}
+
+// -------------------------------------------------------------------------
+// 4. LIVE PHT CLOCK + ROLLING HERO COUNTERS
+// -------------------------------------------------------------------------
+export function initClockAndCounters() {
+  const clockEl = document.getElementById('pht-clock');
+  function updateClock() {
+    if (!clockEl) return;
+    try {
+      const fmt = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Manila',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true
+      });
+      clockEl.textContent = `${fmt.format(new Date())} PHT`;
+    } catch (_) {
+      clockEl.textContent = 'UTC+8 PHT';
+    }
+  }
+  updateClock();
+  setInterval(updateClock, 15000);
+
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const counters = document.querySelectorAll('.count-up');
+  if (prefersReducedMotion || !counters.length) return;
+
+  counters.forEach((el) => {
+    const target = parseFloat(el.dataset.target || '0');
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+    const start = performance.now();
+    const duration = 900;
+    function step(now) {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = (target * eased).toFixed(decimals);
+      if (t < 1) requestAnimationFrame(step);
+      else el.textContent = target.toFixed(decimals);
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+// -------------------------------------------------------------------------
+// 5. LIVE THEME & ACCENT CONTROLLER
+// -------------------------------------------------------------------------
+export function createThemeController(sfx, onCustomize) {
+  function getTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function getAccent() {
+    return document.documentElement.getAttribute('data-accent') || 'emerald';
+  }
+
+  function syncUi() {
+    const isDark = getTheme() === 'dark';
+    const accent = getAccent();
+
+    const sun = document.getElementById('theme-icon-sun');
+    const moon = document.getElementById('theme-icon-moon');
+    const btn = document.getElementById('theme-toggle-btn');
+    if (sun) sun.classList.toggle('hidden', !isDark);
+    if (moon) moon.classList.toggle('hidden', isDark);
+    if (btn) btn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+
+    const lightBtn = document.getElementById('lab-theme-light');
+    const darkBtn = document.getElementById('lab-theme-dark');
+    if (lightBtn) lightBtn.setAttribute('aria-pressed', String(!isDark));
+    if (darkBtn) darkBtn.setAttribute('aria-pressed', String(isDark));
+
+    document.querySelectorAll('[data-accent-pick]').forEach((sw) => {
+      const active = sw.dataset.accentPick === accent;
+      sw.setAttribute('aria-pressed', String(active));
+      sw.style.borderColor = active ? 'var(--primary)' : 'var(--border)';
+    });
+
+    const tokAccent = document.getElementById('lab-token-accent');
+    const tokTheme = document.getElementById('lab-token-theme');
+    if (tokAccent) tokAccent.textContent = accent;
+    if (tokTheme) tokTheme.textContent = isDark ? 'dark' : 'light';
+  }
+
+  function setTheme(next, notify = true) {
+    const clean = next === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', clean);
+    try { localStorage.setItem('portfolio-theme', clean); } catch (_) {}
+    syncUi();
+    window.dispatchEvent(new Event('themechange'));
+    if (notify) {
+      sfx.play('switch');
+      if (onCustomize) onCustomize();
+    }
+  }
+
+  function setAccent(next, notify = true) {
+    const clean = ACCENTS.includes(next) ? next : 'emerald';
+    if (clean === 'emerald') {
+      document.documentElement.removeAttribute('data-accent');
+    } else {
+      document.documentElement.setAttribute('data-accent', clean);
+    }
+    try { localStorage.setItem('portfolio-accent', clean); } catch (_) {}
+    syncUi();
+    window.dispatchEvent(new Event('themechange'));
+    if (notify) {
+      sfx.play('switch');
+      if (onCustomize) onCustomize();
+    }
+  }
+
+  function toggleTheme() {
+    setTheme(getTheme() === 'dark' ? 'light' : 'dark', true);
+  }
+
+  function cycleAccent() {
+    const cur = getAccent();
+    const next = ACCENTS[(ACCENTS.indexOf(cur) + 1) % ACCENTS.length];
+    setAccent(next, true);
+    return next;
+  }
+
+  const headerBtn = document.getElementById('theme-toggle-btn');
+  if (headerBtn) headerBtn.addEventListener('click', toggleTheme);
+
+  syncUi();
+
+  return { getTheme, getAccent, setTheme, setAccent, toggleTheme, cycleAccent, syncUi };
+}
+
+// -------------------------------------------------------------------------
+// 6. EXPLORER GAMIFICATION TRACKER (6 Interactive Milestones)
+// -------------------------------------------------------------------------
+const MILESTONES = [
+  { id: 'topology', label: 'Drag or click the Physics Architecture Map' },
+  { id: 'preview', label: 'Inspect a Case Study & Live Website Preview' },
+  { id: 'sandbox', label: 'Run a Live Commute or AI Gate Simulation' },
+  { id: 'cert', label: 'Inspect a Real Named Certificate / 3D Stack' },
+  { id: 'cli', label: 'Run a command in the Interactive CLI' },
+  { id: 'customize', label: 'Customize the Live Theme or Accent Palette' }
+];
+
+export function createExplorerTracker({ sfx, launchConfetti, showToast }) {
+  const unlocked = new Set();
+  let celebrated = false;
+
+  function render() {
+    const badge = document.getElementById('explorer-badge');
+    const countEl = document.getElementById('explorer-popover-count');
+    const listEl = document.getElementById('explorer-list');
+    const n = unlocked.size;
+    if (badge) badge.textContent = `${n}/${MILESTONES.length}`;
+    if (countEl) countEl.textContent = `${n} / ${MILESTONES.length}`;
+    if (listEl) {
+      listEl.innerHTML = MILESTONES.map((m) => {
+        const done = unlocked.has(m.id);
+        return `
+          <li class="flex items-start gap-2 ${done ? 'text-[var(--foreground)] font-medium' : 'text-[var(--muted-foreground)]'}">
+            <span class="font-mono font-bold shrink-0" style="color: ${done ? 'var(--primary)' : 'var(--muted-foreground)'};">${done ? '✓' : '○'}</span>
+            <span>${m.label}</span>
+          </li>
+        `;
+      }).join('');
+    }
+  }
+
+  function unlock(id) {
+    if (unlocked.has(id)) return;
+    const item = MILESTONES.find((m) => m.id === id);
+    if (!item) return;
+    unlocked.add(id);
+    render();
+    sfx.play('unlock');
+
+    if (unlocked.size === MILESTONES.length && !celebrated) {
+      celebrated = true;
+      launchConfetti(window.innerWidth * 0.5, window.innerHeight * 0.45, 95);
+      showToast('★ Full-Stack Explorer Complete (6/6)! You tried every interactive layer.');
+    }
+  }
+
+  render();
+  return { unlock, getCount: () => unlocked.size, total: MILESTONES.length };
+}
