@@ -223,37 +223,87 @@
           </div>
         </div>
 
-        <!-- Right Column: Developer Dossier & Draggable Spring-Physics Topology -->
+        <!-- Right Column: 3D Flippable Holographic Dev Pass & Physics Topology -->
         <div class="lg:col-span-5 min-w-0">
           <div class="surface-elevated spotlight-card tilt-card rounded-2xl overflow-hidden">
-            <!-- Studio Portrait Header Strip -->
-            <div class="p-4 sm:p-5 border-b border-[var(--border)] flex items-center gap-4 bg-[var(--content)]/50">
-              <img id="hero-avatar" alt="Portrait of Marlon Jr. Aberte" width="60" height="72" src="/avatar.jpg"
-                   class="w-[60px] h-[72px] rounded-xl object-cover object-top border border-[var(--card-border)] shrink-0 shadow-sm" />
-              <div class="min-w-0 flex-1">
-                <div class="text-sm font-bold tracking-tight text-[var(--foreground)]">Marlon Jr. Aberte</div>
-                <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Junior Software · Full-Stack Web Dev</div>
-                <div class="flex flex-wrap items-center gap-2 mt-2">
-                  <span class="status-live px-2 py-0.5 rounded-md font-mono text-xs font-medium">Open to Roles</span>
-                  <span class="font-mono text-xs text-[var(--muted-foreground)]">@Aberte-m4rlon</span>
+            <!-- 3D Flippable Holographic Developer Pass -->
+            <div class="flip-scene border-b border-[var(--border)] bg-[var(--content)]/50">
+              <div id="dev-pass-card" class="flip-card">
+                <!-- Front Face -->
+                <div class="flip-face holo-foil p-4 sm:p-5 flex items-center gap-4" data-cursor="FLIP ↻">
+                  <img id="hero-avatar" alt="Portrait of Marlon Jr. Aberte" width="60" height="72" src="/avatar.jpg"
+                       class="w-[60px] h-[72px] rounded-xl object-cover object-top border border-[var(--card-border)] shrink-0 shadow-sm" />
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="min-w-0">
+                        <div class="text-sm font-bold tracking-tight text-[var(--foreground)] truncate">Marlon Jr. Aberte</div>
+                        <div class="text-xs text-[var(--muted-foreground)] mt-0.5 truncate">Junior Software · Full-Stack Web Dev</div>
+                      </div>
+                      <button id="dev-pass-flip-btn" type="button" title="Flip 3D Holographic Dev Pass (Shortcut: F)"
+                              class="btn-secondary shrink-0 px-2 py-1 rounded-lg font-mono text-[11px] cursor-pointer focus-ring">
+                        Flip ↻
+                      </button>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 mt-2">
+                      <span class="status-live px-2 py-0.5 rounded-md font-mono text-xs font-medium">Open to Roles</span>
+                      <span class="font-mono text-xs text-[var(--muted-foreground)]">@Aberte-m4rlon</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Back Face -->
+                <div class="flip-face flip-back holo-foil p-4 sm:p-5 flex flex-col justify-between gap-2.5 bg-[var(--card)]">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="chip-tint px-2 py-0.5 rounded font-mono text-[10px] font-bold">DEV PASS · PH</span>
+                      <span class="font-mono text-[11px] text-[var(--muted-foreground)] truncate">ISO 3.53 · UTAUT 3.63</span>
+                    </div>
+                    <button id="dev-pass-unflip-btn" type="button"
+                            class="btn-secondary shrink-0 px-2 py-1 rounded-lg font-mono text-[11px] cursor-pointer focus-ring">
+                      Front ↺
+                    </button>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button id="dev-pass-hi-btn" type="button" data-cursor="WAVE 👋"
+                            class="btn-primary px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer focus-ring inline-flex items-center gap-1.5">
+                      <span>Say Hi 👋</span>
+                      <span id="dev-pass-hi-count" class="font-mono text-[11px] opacity-90 tabular-nums">12</span>
+                    </button>
+                    <button id="dev-pass-copy-btn" type="button" data-cursor="COPY"
+                            class="btn-secondary px-2.5 py-1.5 rounded-lg font-mono text-xs cursor-pointer focus-ring">
+                      Copy Email
+                    </button>
+                    <a href="https://alpasfarm.online/" target="_blank" rel="noopener noreferrer"
+                       class="font-mono text-xs text-[var(--link)] hover:underline ml-auto">alpasfarm.online ↗</a>
+                  </div>
                 </div>
               </div>
             </div>
 
             <!-- Draggable Spring-Physics Systems Topology Canvas -->
             <div class="p-4 sm:p-5 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <div>
-                  <div class="flex items-center gap-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5">
                     <h2 class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Physics Architecture Map</h2>
                     <span class="chip-tint px-1.5 py-0.5 rounded font-mono text-[10px]">DRAG · CLICK</span>
                   </div>
-                  <p class="text-xs text-[var(--foreground)] font-medium mt-0.5">Pull any node to stretch springs or click to filter work</p>
+                  <p class="text-xs text-[var(--foreground)] font-medium mt-0.5">Pull nodes to stretch springs or fire live signals</p>
                 </div>
-                <button id="topology-reset-btn" type="button"
-                        class="hidden text-xs font-mono text-[var(--link)] hover:underline cursor-pointer focus-ring rounded px-1.5 py-0.5">
-                  Reset
-                </button>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button id="topology-pulse-btn" type="button" title="Fire multi-hop signal wave"
+                          class="btn-secondary px-2 py-1 rounded-lg font-mono text-[11px] cursor-pointer focus-ring">
+                    ⚡ Pulse
+                  </button>
+                  <button id="topology-shake-btn" type="button" title="Explode & spring-bounce nodes"
+                          class="btn-secondary px-2 py-1 rounded-lg font-mono text-[11px] cursor-pointer focus-ring">
+                    🌀 Shake
+                  </button>
+                  <button id="topology-reset-btn" type="button"
+                          class="hidden text-xs font-mono text-[var(--link)] hover:underline cursor-pointer focus-ring rounded px-1.5 py-0.5">
+                    Reset
+                  </button>
+                </div>
               </div>
 
               <div id="topology-canvas-wrap" data-cursor="DRAG"
@@ -263,7 +313,7 @@
 
               <div id="topology-readout" class="flex items-center justify-between gap-3 pt-0.5 text-xs">
                 <span id="topology-caption" class="text-[var(--muted-foreground)] truncate">
-                  Drag nodes or click (Frontend, AI/CV, Civic/Gov, Realtime, Data)
+                  Drag nodes, hit Shake/Pulse, or click a layer to filter work
                 </span>
                 <button id="topology-jump-btn" type="button"
                         class="hidden shrink-0 font-mono text-xs font-medium text-[var(--link)] hover:underline cursor-pointer">
@@ -273,6 +323,17 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- SCROLL-VELOCITY KINETIC TECH MARQUEE -->
+    <section aria-label="Interactive technology stack ribbon" class="py-5 border-b border-[var(--border)] space-y-2">
+      <div class="flex items-center justify-between gap-2 text-xs font-mono text-[var(--muted-foreground)]">
+        <span>INTERACTIVE STACK STREAM · SCROLL-VELOCITY SYNCED</span>
+        <span class="hidden sm:inline">Click any tech pill to filter matching systems ↓</span>
+      </div>
+      <div class="marquee-viewport py-1">
+        <div id="kinetic-marquee-track" class="marquee-track"></div>
       </div>
     </section>
 
@@ -326,7 +387,7 @@
           <svg class="w-3.5 h-3.5 text-[var(--muted-foreground)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
           </svg>
-          <input id="project-search" type="search" placeholder="Filter by stack, repo, or keyword..."
+          <input id="project-search" type="search" placeholder="Press / to filter stack or repo..."
                  class="w-full pl-8 pr-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus-ring" />
         </div>
       </div>
@@ -361,22 +422,26 @@
             Test Flagship Flows <span class="editorial-italic font-normal">Live</span>
           </h2>
           <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-2xl">
-            Hands-on simulations modeled directly after my shipped systems—plus a live UI &amp; Accent Lab to customize this entire portfolio in real time.
+            Hands-on simulations modeled directly after my shipped systems, a playable 20-second Code Sprint mini-game, and a live UI &amp; Physics Lab.
           </p>
         </div>
 
         <div class="inline-flex rounded-xl border border-[var(--border)] p-1 bg-[var(--content)] shrink-0 self-start sm:self-auto overflow-x-auto max-w-full" role="tablist" aria-label="Sandbox switcher">
           <button id="sandbox-tab-pamtrack" type="button" role="tab" aria-selected="true"
-                  class="tab-pill shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer focus-ring">
-            PamTrack Live Trip
+                  class="tab-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer focus-ring">
+            PamTrack Trip
           </button>
           <button id="sandbox-tab-alpasfarm" type="button" role="tab" aria-selected="false"
-                  class="tab-pill shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">
-            ALPASFARM Gate &amp; AI
+                  class="tab-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">
+            ALPASFARM AI
+          </button>
+          <button id="sandbox-tab-arcade" type="button" role="tab" aria-selected="false"
+                  class="tab-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">
+            ⚡ Code Sprint
           </button>
           <button id="sandbox-tab-lab" type="button" role="tab" aria-selected="false"
-                  class="tab-pill shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">
-            UI &amp; Accent Lab
+                  class="tab-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">
+            UI &amp; Physics Lab
           </button>
         </div>
       </div>
@@ -679,6 +744,28 @@
               </div>
             </div>
 
+            <!-- Interactive Background Particle Force Field Mode -->
+            <div class="surface-subtle rounded-xl p-4 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 text-xs font-mono">
+                <span class="uppercase tracking-wider text-[var(--muted-foreground)]">Cursor Particle Force Field (Shortcut: G)</span>
+                <span class="text-[var(--muted-foreground)]">Move cursor &amp; click anywhere</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-particle-mode="magnetic" aria-pressed="true"
+                        class="tab-pill px-3 py-2 rounded-lg border border-[var(--border)] text-xs font-medium cursor-pointer focus-ring">
+                  🧲 Magnetic
+                </button>
+                <button type="button" data-particle-mode="repel" aria-pressed="false"
+                        class="tab-pill px-3 py-2 rounded-lg border border-[var(--border)] text-xs font-medium cursor-pointer focus-ring">
+                  💥 Repel Field
+                </button>
+                <button type="button" data-particle-mode="vortex" aria-pressed="false"
+                        class="tab-pill px-3 py-2 rounded-lg border border-[var(--border)] text-xs font-medium cursor-pointer focus-ring">
+                  🌀 Orbital Vortex
+                </button>
+              </div>
+            </div>
+
             <div class="flex flex-wrap items-center gap-2.5">
               <button id="lab-sound-toggle" type="button" aria-pressed="false"
                       class="btn-secondary px-4 py-2 rounded-xl text-xs font-medium cursor-pointer focus-ring">
@@ -726,6 +813,48 @@
           </div>
         </div>
       </div>
+
+      <!-- SANDBOX 4: PLAYABLE CODE SPRINT ARCADE MINI-GAME -->
+      <div id="sandbox-panel-arcade" class="hidden surface-elevated rounded-2xl p-5 sm:p-7 space-y-5 animate-in">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[var(--border)]">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="text-base sm:text-lg font-bold tracking-tight text-[var(--foreground)]">Code Sprint — 20-Second Bug-Squash &amp; Deploy Arcade</h3>
+              <span class="status-live px-2 py-0.5 rounded-md font-mono text-xs font-medium">PLAYABLE CANVAS</span>
+            </div>
+            <p id="arcade-status" class="text-xs text-[var(--muted-foreground)] mt-1">
+              Inspired by Lumi &amp; Friends — squash crimson Bugs (+10) and catch emerald Deploys (+25) before the 20s sprint clock runs out!
+            </p>
+          </div>
+          <button id="arcade-start-btn" type="button" data-cursor="PLAY"
+                  class="btn-primary shrink-0 px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer focus-ring">
+            ▶ Start 20s Sprint
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono">
+          <div class="surface-subtle rounded-xl p-3">
+            <div class="text-[11px] text-[var(--muted-foreground)]">SCORE</div>
+            <div id="arcade-score" class="text-xl font-bold tabular-nums text-[var(--foreground)]">0</div>
+          </div>
+          <div class="surface-subtle rounded-xl p-3">
+            <div class="text-[11px] text-[var(--muted-foreground)]">STREAK MULT</div>
+            <div id="arcade-combo" class="text-xl font-bold tabular-nums text-[var(--primary)]">1x</div>
+          </div>
+          <div class="surface-subtle rounded-xl p-3">
+            <div class="text-[11px] text-[var(--muted-foreground)]">TIME LEFT</div>
+            <div id="arcade-timer" class="text-xl font-bold tabular-nums text-[var(--foreground)]">20.0s</div>
+          </div>
+          <div class="surface-subtle rounded-xl p-3">
+            <div class="text-[11px] text-[var(--muted-foreground)]">PERSONAL BEST</div>
+            <div id="arcade-best" class="text-xl font-bold tabular-nums text-[var(--foreground)]">0</div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl overflow-hidden border border-[var(--border)] bg-[#09110d]" style="height: 264px;">
+          <canvas id="arcade-canvas" class="block w-full h-full" aria-label="Playable Code Sprint bug squashing mini-game"></canvas>
+        </div>
+      </div>
     </section>
 
     <!-- CAPABILITIES & TECH MATRIX SECTION -->
@@ -736,12 +865,21 @@
           Evidence-Backed <span class="editorial-italic font-normal">Stack</span>
         </h2>
         <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-2xl">
-          No arbitrary self-rated bars. Select a domain below, then click any technology to filter the exact shipped projects that prove it.
+          No arbitrary self-rated bars. Click any domain or radar axis below, then click any technology to filter the exact shipped projects that prove it.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-4 flex lg:flex-col gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0" role="tablist" aria-label="Capability domains" id="capability-tabs"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-4 space-y-4 min-w-0">
+          <div class="flex lg:flex-col gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0" role="tablist" aria-label="Capability domains" id="capability-tabs"></div>
+          <div class="surface-elevated rounded-2xl p-4 space-y-2 hidden lg:block">
+            <div class="flex items-center justify-between text-xs font-mono text-[var(--muted-foreground)]">
+              <span>INTERACTIVE RADAR</span>
+              <span>Click axis</span>
+            </div>
+            <svg id="capability-radar-svg" viewBox="0 0 340 240" class="w-full h-auto" role="img" aria-label="Interactive engineering capability radar"></svg>
+          </div>
+        </div>
         <div id="capability-detail" class="lg:col-span-8 surface-elevated spotlight-card tilt-card rounded-2xl p-6 sm:p-7 space-y-5 min-w-0"></div>
       </div>
     </section>
@@ -969,6 +1107,36 @@
               <span class="font-mono text-xs text-[var(--link)] shrink-0">Open ↗</span>
             </a>
           </div>
+
+          <!-- Interactive Reaction Fountain Wall -->
+          <div class="surface-elevated rounded-2xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between text-xs font-mono text-[var(--muted-foreground)]">
+              <span>QUICK REACTIONS</span>
+              <span>Tap to cheer · sparks live</span>
+            </div>
+            <div id="reaction-wall" class="flex flex-wrap gap-2">
+              <button type="button" data-reaction="fire" data-emoji="🔥" data-cursor="CHEER"
+                      class="reaction-chip surface-subtle px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer focus-ring inline-flex items-center gap-1.5">
+                <span>🔥 Impressive</span>
+                <span class="font-mono text-[11px] text-[var(--muted-foreground)] tabular-nums" data-reaction-count="fire">14</span>
+              </button>
+              <button type="button" data-reaction="ux" data-emoji="⚡" data-cursor="CHEER"
+                      class="reaction-chip surface-subtle px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer focus-ring inline-flex items-center gap-1.5">
+                <span>⚡ Great UX</span>
+                <span class="font-mono text-[11px] text-[var(--muted-foreground)] tabular-nums" data-reaction-count="ux">11</span>
+              </button>
+              <button type="button" data-reaction="stack" data-emoji="🚀" data-cursor="CHEER"
+                      class="reaction-chip surface-subtle px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer focus-ring inline-flex items-center gap-1.5">
+                <span>🚀 Clean Stack</span>
+                <span class="font-mono text-[11px] text-[var(--muted-foreground)] tabular-nums" data-reaction-count="stack">9</span>
+              </button>
+              <button type="button" data-reaction="hire" data-emoji="🏆" data-cursor="CHEER"
+                      class="reaction-chip surface-subtle px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer focus-ring inline-flex items-center gap-1.5">
+                <span>🏆 Hire Marlon</span>
+                <span class="font-mono text-[11px] text-[var(--muted-foreground)] tabular-nums" data-reaction-count="hire">7</span>
+              </button>
+            </div>
+          </div>
         </div>
 
         <!-- Interactive Collaboration Brief Builder -->
@@ -1024,25 +1192,40 @@
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-[var(--border)] bg-[var(--content)]/70 pb-20 sm:pb-24">
+  <footer class="border-t border-[var(--border)] bg-[var(--content)]/70 pb-24 sm:pb-28">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--muted-foreground)]">
       <div>© 2026 Marlon Jr. Aberte · Bulalacao, Oriental Mindoro, Philippines</div>
       <div class="flex items-center gap-4 font-mono">
-        <span>Press <kbd class="px-1.5 py-0.5 rounded-md bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">⌘K</kbd> to navigate</span>
+        <span>Press <kbd class="px-1.5 py-0.5 rounded-md bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">?</kbd> for shortcuts · <kbd class="px-1.5 py-0.5 rounded-md bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">⌘K</kbd></span>
         <a href="#top" class="text-[var(--link)] hover:underline">Back to top ↑</a>
       </div>
     </div>
   </footer>
 
+  <!-- FLOATING SYSTEM COMPARE BAR (Appears when 1-2 projects selected for comparison) -->
+  <div id="compare-bar" class="compare-hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-40 max-w-[94vw]">
+    <div class="dock-glass rounded-2xl px-3.5 py-2 flex flex-wrap items-center gap-2.5 text-xs">
+      <span class="font-mono font-bold text-[var(--foreground)]">⚖ Compare:</span>
+      <span id="compare-slots" class="font-mono text-[var(--muted-foreground)]">Select 2 systems</span>
+      <button id="compare-open-btn" type="button" disabled
+              class="btn-primary px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer disabled:opacity-50">
+        Compare Side-by-Side
+      </button>
+      <button id="compare-clear-btn" type="button" class="font-mono text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+        Clear
+      </button>
+    </div>
+  </div>
+
   <!-- FLOATING BOTTOM INTERACTIVE COMMAND DOCK + EXPLORER TRACKER -->
   <div id="floating-dock" class="dock-hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-[94vw]">
     <!-- Explorer Popover -->
-    <div id="explorer-popover" class="hidden absolute bottom-14 right-0 w-72 rounded-2xl dock-glass p-4 space-y-2.5 animate-in">
+    <div id="explorer-popover" class="hidden absolute bottom-14 right-0 w-76 sm:w-80 rounded-2xl dock-glass p-4 space-y-2.5 animate-in">
       <div class="flex items-center justify-between">
-        <span class="font-mono text-xs font-bold text-[var(--foreground)]">Interactive Explorer</span>
-        <span id="explorer-popover-count" class="chip-tint px-2 py-0.5 rounded-md font-mono text-xs tabular-nums">0 / 6</span>
+        <span class="font-mono text-xs font-bold text-[var(--foreground)]">Interactive Explorer Quest</span>
+        <span id="explorer-popover-count" class="chip-tint px-2 py-0.5 rounded-md font-mono text-xs tabular-nums">0 / 8</span>
       </div>
-      <p class="text-xs text-[var(--muted-foreground)]">Unlock all 6 interactive moments across Marlon’s portfolio:</p>
+      <p class="text-xs text-[var(--muted-foreground)]">Unlock all 8 interactive moments across Marlon’s portfolio:</p>
       <ul id="explorer-list" class="space-y-1.5 text-xs"></ul>
     </div>
 
@@ -1052,10 +1235,14 @@
       <a href="#background" data-dock-section="background" class="dock-item px-2.5 py-1.5 rounded-xl text-xs font-medium text-[var(--muted-foreground)] shrink-0">Certs</a>
       <a href="#terminal" data-dock-section="terminal" class="dock-item px-2.5 py-1.5 rounded-xl text-xs font-medium text-[var(--muted-foreground)] shrink-0 hidden sm:inline">CLI</a>
       <span class="w-px h-5 bg-[var(--border)] mx-0.5 shrink-0" aria-hidden="true"></span>
-      <button id="dock-accent-btn" type="button" title="Cycle live accent color"
+      <button id="dock-accent-btn" type="button" title="Cycle live accent color (Shortcut: A)"
               class="dock-item px-2.5 py-1.5 rounded-xl text-xs font-mono text-[var(--foreground)] cursor-pointer shrink-0 inline-flex items-center gap-1.5">
         <span class="w-2.5 h-2.5 rounded-full" style="background-color: var(--primary);"></span>
         <span class="hidden sm:inline">Accent</span>
+      </button>
+      <button id="dock-shortcuts-btn" type="button" title="Keyboard shortcuts & Easter eggs (?)"
+              class="dock-item px-2 py-1.5 rounded-xl text-xs font-mono text-[var(--muted-foreground)] cursor-pointer shrink-0">
+        ?
       </button>
       <button id="dock-cmd-btn" type="button" title="Open Command Palette (⌘K)"
               class="dock-item px-2.5 py-1.5 rounded-xl text-xs font-mono text-[var(--muted-foreground)] cursor-pointer shrink-0">
@@ -1063,8 +1250,53 @@
       </button>
       <button id="explorer-btn" type="button" aria-expanded="false" aria-controls="explorer-popover"
               class="dock-item chip-tint px-2.5 py-1.5 rounded-xl text-xs font-mono font-semibold cursor-pointer shrink-0 tabular-nums">
-        ★ <span id="explorer-badge">0/6</span>
+        ★ <span id="explorer-badge">0/8</span>
       </button>
+    </div>
+  </div>
+
+  <!-- SIDE-BY-SIDE SYSTEM COMPARATOR MODAL -->
+  <div id="compare-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title">
+    <div id="compare-backdrop" class="fixed inset-0 overlay-backdrop"></div>
+    <div class="relative z-10 w-full sm:max-w-4xl max-h-[92vh] flex flex-col rounded-t-2xl sm:rounded-2xl bg-[var(--card)] border border-[var(--card-border)] shadow-2xl overflow-hidden animate-in">
+      <div class="px-5 py-4 border-b border-[var(--border)] bg-[var(--content)] flex items-center justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-wider text-[var(--muted-foreground)]">Architecture Comparator</span>
+          <h3 id="compare-modal-title" class="text-base sm:text-lg font-bold tracking-tight text-[var(--foreground)]">Side-by-Side System Matrix</h3>
+        </div>
+        <button id="compare-modal-close" type="button" aria-label="Close system comparison"
+                class="btn-secondary p-2 rounded-xl cursor-pointer shrink-0 focus-ring">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="compare-modal-body" class="p-5 sm:p-6 overflow-y-auto thin-scroll space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- KEYBOARD SHORTCUTS & EASTER EGGS MODAL (?) -->
+  <div id="shortcuts-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title">
+    <div id="shortcuts-backdrop" class="fixed inset-0 overlay-backdrop"></div>
+    <div class="relative z-10 w-full max-w-md rounded-2xl bg-[var(--card)] border border-[var(--card-border)] shadow-2xl overflow-hidden animate-in">
+      <div class="px-5 py-4 border-b border-[var(--border)] bg-[var(--content)] flex items-center justify-between">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-wider text-[var(--muted-foreground)]">Power User Mode</span>
+          <h3 id="shortcuts-title" class="text-base font-bold text-[var(--foreground)]">Instant Keyboard Controls</h3>
+        </div>
+        <button id="shortcuts-close" type="button" aria-label="Close shortcuts" class="btn-secondary p-1.5 rounded-lg cursor-pointer">✕</button>
+      </div>
+      <div class="p-5 space-y-2.5 text-xs">
+        <div class="flex items-center justify-between py-1 border-b border-[var(--border)]/60"><span>Open Command Palette</span><kbd class="font-mono px-2 py-0.5 rounded surface-subtle">⌘K / Ctrl+K</kbd></div>
+        <div class="flex items-center justify-between py-1 border-b border-[var(--border)]/60"><span>Search &amp; Filter Projects</span><kbd class="font-mono px-2 py-0.5 rounded surface-subtle">/</kbd></div>
+        <div class="flex items-center justify-between py-1 border-b border-[var(--border)]/60"><span>Flip 3D Holographic Dev Pass</span><kbd class="font-mono px-2 py-0.5 rounded surface-subtle">F</kbd></div>
+        <div class="flex items-center justify-between py-1 border-b border-[var(--border)]/60"><span>Toggle Light / Dark Theme</span><kbd class="font-mono px-2 py-0.5 rounded surface-subtle">T</kbd></div>
+        <div class="flex items-center justify-between py-1 border-b border-[var(--border)]/60"><span>Cycle 5 Live Accent Colors</span><kbd class="font-mono px-2 py-0.5 rounded surface-subtle">A</kbd></div>
+        <div class="flex items-center justify-between py-1 border-b border-[var(--border)]/60"><span>Cycle Particle Force Field (Magnetic/Repel/Vortex)</span><kbd class="font-mono px-2 py-0.5 rounded surface-subtle">G</kbd></div>
+        <div class="flex items-center justify-between py-1 border-b border-[var(--border)]/60"><span>Toggle Synthesized Audio FX</span><kbd class="font-mono px-2 py-0.5 rounded surface-subtle">S</kbd></div>
+        <div class="flex items-center justify-between py-1 border-b border-[var(--border)]/60"><span>Launch Confetti Burst</span><kbd class="font-mono px-2 py-0.5 rounded surface-subtle">C</kbd></div>
+        <div class="flex items-center justify-between py-1"><span>Open This Shortcuts Cheat Sheet</span><kbd class="font-mono px-2 py-0.5 rounded surface-subtle">?</kbd></div>
+      </div>
     </div>
   </div>
 
@@ -1155,7 +1387,7 @@
         <svg class="w-4 h-4 text-[var(--muted-foreground)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
         </svg>
-        <input id="cmd-input" type="text" autocomplete="off" placeholder="Jump to a project, sandbox, certificate, theme, or action..."
+        <input id="cmd-input" type="text" autocomplete="off" placeholder="Jump to a project, sandbox, arcade, theme, or action..."
                class="w-full bg-transparent text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none" />
         <kbd class="font-mono text-xs px-1.5 py-0.5 rounded-md bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">ESC</kbd>
       </div>

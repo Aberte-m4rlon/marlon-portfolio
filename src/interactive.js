@@ -1,14 +1,36 @@
 // =========================================================================
-// SUPER-INTERACTIVE ENGINE:
-// Web Audio SFX · Ambient Constellation & Confetti · Magnetic Cursor & 3D Tilt
-// Theme/Accent Controller · Live PHT Clock & Counters · Explorer Tracker
+// HYPER-INTERACTIVE ENGINE:
+// Web Audio SFX · 3-Mode Particle Physics (Magnetic / Repel / Vortex) & Confetti
+// Floating Burst FX · Magnetic Cursor & 3D Tilt · Theme/Accent Controller
+// Live PHT Clock & Counters · 8-Milestone Explorer Quest
 // =========================================================================
 
 export const ACCENTS = ['emerald', 'cobalt', 'amber', 'plum', 'ink'];
+export const PARTICLE_MODES = ['magnetic', 'repel', 'vortex'];
 
 export function readCssVar(name, fallback) {
   const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   return val || fallback;
+}
+
+// -------------------------------------------------------------------------
+// 0. FLOATING EMOJI / TEXT SPARKLE BURST (Say Hi, Reactions, Arcade Combos)
+// -------------------------------------------------------------------------
+export function spawnFloatingBurst(x, y, label, count = 1) {
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) return;
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('span');
+    el.className = 'float-burst';
+    el.textContent = label;
+    const jitterX = (Math.random() - 0.5) * (count > 1 ? 42 : 10);
+    const drift = (Math.random() - 0.5) * 48;
+    el.style.left = `${x + jitterX}px`;
+    el.style.top = `${y - 8}px`;
+    el.style.setProperty('--drift', `${drift.toFixed(0)}px`);
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 960);
+  }
 }
 
 // -------------------------------------------------------------------------
@@ -50,12 +72,25 @@ export function createSfxEngine() {
     osc.stop(now + duration + 0.01);
   }
 
-  function play(kind) {
+  function play(kind, param = 1) {
     if (!enabled) return;
     if (kind === 'click') {
       tone(540, 290, 0.036, 'triangle', 0.04);
     } else if (kind === 'switch') {
       tone(680, 920, 0.045, 'sine', 0.035);
+    } else if (kind === 'flip') {
+      tone(340, 620, 0.09, 'sine', 0.038, 0);
+      tone(620, 480, 0.07, 'triangle', 0.025, 0.06);
+    } else if (kind === 'whoosh') {
+      tone(220, 560, 0.12, 'sine', 0.035);
+    } else if (kind === 'combo') {
+      const base = Math.min(1200, 440 + param * 65);
+      tone(base, base * 1.25, 0.075, 'triangle', 0.048);
+    } else if (kind === 'rocket') {
+      tone(587, 880, 0.09, 'sine', 0.045, 0);
+      tone(880, 1175, 0.13, 'triangle', 0.045, 0.06);
+    } else if (kind === 'miss') {
+      tone(210, 130, 0.11, 'sawtooth', 0.03);
     } else if (kind === 'success') {
       tone(523.25, 523.25, 0.11, 'sine', 0.04, 0);
       tone(659.25, 659.25, 0.14, 'sine', 0.04, 0.06);
@@ -102,16 +137,11 @@ export function createSfxEngine() {
 
   syncUi();
 
-  return {
-    play,
-    toggle,
-    setEnabled,
-    isEnabled: () => enabled
-  };
+  return { play, toggle, setEnabled, isEnabled: () => enabled };
 }
 
 // -------------------------------------------------------------------------
-// 2. AMBIENT CONSTELLATION FIELD + CLICK RIPPLES + CONFETTI FX ENGINE
+// 2. 3-MODE INTERACTIVE CONSTELLATION FIELD (Magnetic / Repel / Vortex) + CONFETTI
 // -------------------------------------------------------------------------
 export function initAmbientAndFx() {
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -123,12 +153,13 @@ export function initAmbientAndFx() {
   let w = window.innerWidth;
   let h = window.innerHeight;
   let particlesEnabled = !prefersReducedMotion;
+  let particleMode = 'magnetic'; // 'magnetic' | 'repel' | 'vortex'
   const pointer = { x: -999, y: -999, active: false };
   const ripples = [];
   const confetti = [];
 
   const nodes = [];
-  const NODE_COUNT = 34;
+  const NODE_COUNT = 42;
 
   function resize() {
     w = window.innerWidth;
@@ -152,9 +183,9 @@ export function initAmbientAndFx() {
       nodes.push({
         x: Math.random() * w,
         y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.34,
-        vy: (Math.random() - 0.5) * 0.34,
-        r: 1.4 + Math.random() * 1.4
+        vx: (Math.random() - 0.5) * 0.42,
+        vy: (Math.random() - 0.5) * 0.42,
+        r: 1.5 + Math.random() * 1.5
       });
     }
   }
@@ -175,10 +206,21 @@ export function initAmbientAndFx() {
 
   document.addEventListener('pointerdown', (e) => {
     if (!particlesEnabled || prefersReducedMotion) return;
-    ripples.push({ x: e.clientX, y: e.clientY, r: 4, alpha: 0.36 });
+    ripples.push({ x: e.clientX, y: e.clientY, r: 4, alpha: 0.42 });
+    // Impulse wave pushes nearby nodes outward subtly on every click!
+    nodes.forEach((n) => {
+      const dx = n.x - e.clientX;
+      const dy = n.y - e.clientY;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 170 && dist > 1) {
+        const push = (1 - dist / 170) * 2.2;
+        n.vx += (dx / dist) * push;
+        n.vy += (dy / dist) * push;
+      }
+    });
   }, { passive: true });
 
-  function launchConfetti(originX = w * 0.5, originY = h * 0.35, count = 68) {
+  function launchConfetti(originX = w * 0.5, originY = h * 0.35, count = 72) {
     if (prefersReducedMotion || !fctx) return;
     const palette = [
       readCssVar('--primary', '#115e42'),
@@ -188,13 +230,13 @@ export function initAmbientAndFx() {
       readCssVar('--foreground', '#121715')
     ];
     for (let i = 0; i < count; i++) {
-      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
-      const speed = 3.2 + Math.random() * 7.8;
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.42;
+      const speed = 3.2 + Math.random() * 8.2;
       confetti.push({
         x: originX,
         y: originY,
         vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 3.6,
+        vy: Math.sin(angle) * speed - 3.8,
         size: 4 + Math.random() * 4.5,
         rot: Math.random() * Math.PI * 2,
         vrot: (Math.random() - 0.5) * 0.28,
@@ -204,18 +246,36 @@ export function initAmbientAndFx() {
     }
   }
 
+  function syncModeUi() {
+    document.querySelectorAll('[data-particle-mode]').forEach((b) => {
+      const active = b.dataset.particleMode === particleMode;
+      b.setAttribute('aria-pressed', String(active));
+    });
+  }
+
+  function setParticleMode(next) {
+    particleMode = PARTICLE_MODES.includes(next) ? next : 'magnetic';
+    syncModeUi();
+    return particleMode;
+  }
+
+  function cycleParticleMode() {
+    const next = PARTICLE_MODES[(PARTICLE_MODES.indexOf(particleMode) + 1) % PARTICLE_MODES.length];
+    return setParticleMode(next);
+  }
+
   function frame() {
     if (actx) {
       actx.clearRect(0, 0, w, h);
       if (particlesEnabled && !prefersReducedMotion) {
         const primary = readCssVar('--primary', '#115e42');
+        const chart2 = readCssVar('--chart-2', '#0e7490');
         const border = readCssVar('--border', '#e2dfd7');
 
-        // Draw click ripples
         for (let i = ripples.length - 1; i >= 0; i--) {
           const rp = ripples[i];
-          rp.r += 3.1;
-          rp.alpha *= 0.93;
+          rp.r += 3.4;
+          rp.alpha *= 0.92;
           if (rp.alpha < 0.015) {
             ripples.splice(i, 1);
             continue;
@@ -225,52 +285,74 @@ export function initAmbientAndFx() {
           actx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
           actx.strokeStyle = primary;
           actx.globalAlpha = rp.alpha;
-          actx.lineWidth = 1.4;
+          actx.lineWidth = 1.5;
           actx.stroke();
           actx.restore();
         }
 
-        // Update & draw drifting nodes
         for (let i = 0; i < nodes.length; i++) {
           const n = nodes[i];
-          n.x += n.vx;
-          n.y += n.vy;
-          if (n.x < -10) n.x = w + 10;
-          if (n.x > w + 10) n.x = -10;
-          if (n.y < -10) n.y = h + 10;
-          if (n.y > h + 10) n.y = -10;
 
           if (pointer.active) {
             const dx = pointer.x - n.x;
             const dy = pointer.y - n.y;
             const dist = Math.hypot(dx, dy);
-            if (dist < 150 && dist > 1) {
+            if (dist < 175 && dist > 1) {
+              const factor = 1 - dist / 175;
               actx.save();
               actx.beginPath();
               actx.moveTo(n.x, n.y);
               actx.lineTo(pointer.x, pointer.y);
-              actx.strokeStyle = primary;
-              actx.globalAlpha = (1 - dist / 150) * 0.22;
-              actx.lineWidth = 1;
+              actx.strokeStyle = particleMode === 'vortex' ? chart2 : primary;
+              actx.globalAlpha = factor * 0.28;
+              actx.lineWidth = 1.1;
               actx.stroke();
               actx.restore();
-              // Gentle gravitational nudge
-              n.x += (dx / dist) * 0.14;
-              n.y += (dy / dist) * 0.14;
+
+              if (particleMode === 'magnetic') {
+                n.vx += (dx / dist) * factor * 0.09;
+                n.vy += (dy / dist) * factor * 0.09;
+              } else if (particleMode === 'repel') {
+                n.vx -= (dx / dist) * factor * 0.36;
+                n.vy -= (dy / dist) * factor * 0.36;
+              } else if (particleMode === 'vortex') {
+                // Tangential swirl + gentle pull
+                n.vx += (-dy / dist) * factor * 0.22 + (dx / dist) * factor * 0.04;
+                n.vy += (dx / dist) * factor * 0.22 + (dy / dist) * factor * 0.04;
+              }
             }
           }
+
+          // Gentle velocity damping toward cruise speed
+          n.vx *= 0.986;
+          n.vy *= 0.986;
+          const speed = Math.hypot(n.vx, n.vy);
+          if (speed < 0.16) {
+            n.vx += (Math.random() - 0.5) * 0.04;
+            n.vy += (Math.random() - 0.5) * 0.04;
+          } else if (speed > 4.2) {
+            n.vx = (n.vx / speed) * 4.2;
+            n.vy = (n.vy / speed) * 4.2;
+          }
+
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < -12) n.x = w + 12;
+          if (n.x > w + 12) n.x = -12;
+          if (n.y < -12) n.y = h + 12;
+          if (n.y > h + 12) n.y = -12;
 
           for (let j = i + 1; j < nodes.length; j++) {
             const m = nodes[j];
             const d = Math.hypot(n.x - m.x, n.y - m.y);
-            if (d < 130) {
+            if (d < 135) {
               actx.save();
               actx.beginPath();
               actx.moveTo(n.x, n.y);
               actx.lineTo(m.x, m.y);
               actx.strokeStyle = border;
-              actx.globalAlpha = (1 - d / 130) * 0.35;
-              actx.lineWidth = 0.8;
+              actx.globalAlpha = (1 - d / 135) * 0.36;
+              actx.lineWidth = 0.85;
               actx.stroke();
               actx.restore();
             }
@@ -279,8 +361,8 @@ export function initAmbientAndFx() {
           actx.save();
           actx.beginPath();
           actx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-          actx.fillStyle = primary;
-          actx.globalAlpha = 0.28;
+          actx.fillStyle = particleMode === 'vortex' ? chart2 : primary;
+          actx.globalAlpha = 0.34;
           actx.fill();
           actx.restore();
         }
@@ -315,10 +397,14 @@ export function initAmbientAndFx() {
     requestAnimationFrame(frame);
   }
 
+  syncModeUi();
   requestAnimationFrame(frame);
 
   return {
     launchConfetti,
+    setParticleMode,
+    cycleParticleMode,
+    getParticleMode: () => particleMode,
     setParticlesEnabled(next) {
       particlesEnabled = Boolean(next);
       const btn = document.getElementById('lab-particles-toggle');
@@ -332,7 +418,7 @@ export function initAmbientAndFx() {
 }
 
 // -------------------------------------------------------------------------
-// 3. TACTILE CURSOR FOLLOWER + 3D PERSPECTIVE TILT + MAGNETIC BUTTONS
+// 3. TACTILE CURSOR FOLLOWER + 3D PERSPECTIVE TILT + HOLO FOIL + MAGNETIC BTNS
 // -------------------------------------------------------------------------
 export function initTactilePhysics() {
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -342,8 +428,6 @@ export function initTactilePhysics() {
   }
 
   let tiltScale = 1.0;
-
-  // Custom Cursor Ring
   const ring = document.getElementById('cursor-ring');
   const labelEl = document.getElementById('cursor-label');
   let tx = -100;
@@ -386,11 +470,10 @@ export function initTactilePhysics() {
     requestAnimationFrame(animateCursor);
   }
 
-  // 3D Perspective Tilt + Spotlight Sheen (delegated so dynamically rendered cards work!)
   let activeTiltEl = null;
 
   document.addEventListener('pointermove', (e) => {
-    const spot = e.target.closest('.spotlight-card');
+    const spot = e.target.closest('.spotlight-card, .holo-foil');
     if (spot) {
       const rect = spot.getBoundingClientRect();
       spot.style.setProperty('--mx', `${e.clientX - rect.left}px`);
@@ -572,15 +655,17 @@ export function createThemeController(sfx, onCustomize) {
 }
 
 // -------------------------------------------------------------------------
-// 6. EXPLORER GAMIFICATION TRACKER (6 Interactive Milestones)
+// 6. EXPLORER GAMIFICATION TRACKER (8 Interactive Milestones)
 // -------------------------------------------------------------------------
 const MILESTONES = [
-  { id: 'topology', label: 'Drag or click the Physics Architecture Map' },
-  { id: 'preview', label: 'Inspect a Case Study & Live Website Preview' },
+  { id: 'flip', label: 'Flip the 3D Holographic Dev Pass' },
+  { id: 'topology', label: 'Drag, shake, or filter the Physics Map' },
+  { id: 'preview', label: 'Inspect a Case Study or Compare 2 Systems' },
   { id: 'sandbox', label: 'Run a Live Commute or AI Gate Simulation' },
+  { id: 'arcade', label: 'Play Code Sprint Mini-Game or Drop a Reaction' },
   { id: 'cert', label: 'Inspect a Real Named Certificate / 3D Stack' },
   { id: 'cli', label: 'Run a command in the Interactive CLI' },
-  { id: 'customize', label: 'Customize the Live Theme or Accent Palette' }
+  { id: 'customize', label: 'Customize Theme, Accent, or Particle Physics' }
 ];
 
 export function createExplorerTracker({ sfx, launchConfetti, showToast }) {
@@ -617,8 +702,8 @@ export function createExplorerTracker({ sfx, launchConfetti, showToast }) {
 
     if (unlocked.size === MILESTONES.length && !celebrated) {
       celebrated = true;
-      launchConfetti(window.innerWidth * 0.5, window.innerHeight * 0.45, 95);
-      showToast('★ Full-Stack Explorer Complete (6/6)! You tried every interactive layer.');
+      launchConfetti(window.innerWidth * 0.5, window.innerHeight * 0.45, 110);
+      showToast('★ Master Explorer Complete (8/8)! You unlocked every interactive layer.');
     }
   }
 

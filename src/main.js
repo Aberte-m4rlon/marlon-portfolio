@@ -1,7 +1,9 @@
 import './styles.css';
 import {
   ACCENTS,
+  PARTICLE_MODES,
   readCssVar,
+  spawnFloatingBurst,
   createSfxEngine,
   initAmbientAndFx,
   initTactilePhysics,
@@ -9,6 +11,11 @@ import {
   createThemeController,
   createExplorerTracker
 } from './interactive.js';
+import {
+  initKineticMarquee,
+  renderCapabilityRadar,
+  initCodeSprintArcade
+} from './arcade.js';
 
 (function () {
   'use strict';
@@ -341,7 +348,9 @@ import {
     selectedAnimalId: 'GOAT-014',
     sweepRunning: false,
     farmForecastDays: 60,
-    farmAutoStream: false
+    farmAutoStream: false,
+    compareIds: [],
+    devPassFlipped: false
   };
 
   // =========================================================================
@@ -788,6 +797,63 @@ import {
     }
   });
 
+  // --- 3D FLIPPABLE HOLOGRAPHIC DEV PASS ---
+  const devPassCard = document.getElementById('dev-pass-card');
+  let hiCount = 12;
+  try { hiCount = parseInt(localStorage.getItem('marlon-hi-count') || '12', 10) || 12; } catch (_) {}
+  const hiCountEl = document.getElementById('dev-pass-hi-count');
+  if (hiCountEl) hiCountEl.textContent = String(hiCount);
+
+  function flipDevPass(force) {
+    state.devPassFlipped = typeof force === 'boolean' ? force : !state.devPassFlipped;
+    if (devPassCard) devPassCard.classList.toggle('is-flipped', state.devPassFlipped);
+    sfx.play('flip');
+    if (state.devPassFlipped) explorer.unlock('flip');
+  }
+
+  document.getElementById('dev-pass-flip-btn').addEventListener('click', (e) => { e.stopPropagation(); flipDevPass(true); });
+  document.getElementById('dev-pass-unflip-btn').addEventListener('click', (e) => { e.stopPropagation(); flipDevPass(false); });
+  if (devPassCard) {
+    devPassCard.querySelector('.flip-face').addEventListener('click', (e) => {
+      if (e.target.closest('button, a')) return;
+      flipDevPass(true);
+    });
+  }
+  document.getElementById('dev-pass-hi-btn').addEventListener('click', (e) => {
+    hiCount += 1;
+    try { localStorage.setItem('marlon-hi-count', String(hiCount)); } catch (_) {}
+    if (hiCountEl) hiCountEl.textContent = String(hiCount);
+    const rect = e.currentTarget.getBoundingClientRect();
+    spawnFloatingBurst(rect.left + rect.width / 2, rect.top, '👋 Hi Marlon!', 1);
+    spawnFloatingBurst(rect.left + rect.width / 2, rect.top, '✨', 3);
+    sfx.play('combo', Math.min(8, hiCount - 10));
+    showToast(`Wave #${hiCount} sent to Marlon!`);
+  });
+  document.getElementById('dev-pass-copy-btn').addEventListener('click', () => {
+    copyText('abertemarlonjr@gmail.com', 'Email copied: abertemarlonjr@gmail.com');
+  });
+
+  // --- TOPOLOGY PULSE, SHAKE & RESET ---
+  let topologyPulseBoost = 0;
+
+  document.getElementById('topology-pulse-btn').addEventListener('click', () => {
+    topologyPulseBoost = 1;
+    sfx.play('whoosh');
+    explorer.unlock('topology');
+    showToast('Multi-hop signal burst firing across all architecture edges');
+  });
+
+  document.getElementById('topology-shake-btn').addEventListener('click', () => {
+    TOPOLOGY_NODES.forEach((n) => {
+      const angle = Math.random() * Math.PI * 2;
+      const force = 14 + Math.random() * 14;
+      n.vx += Math.cos(angle) * force;
+      n.vy += Math.sin(angle) * force;
+    });
+    sfx.play('flip');
+    explorer.unlock('topology');
+  });
+
   document.getElementById('topology-reset-btn').addEventListener('click', () => {
     state.layerFilter = '';
     updateTopologyReadout();
@@ -806,7 +872,9 @@ import {
     let lastFrame = 0;
     function tick(ts) {
       if (ts - lastFrame > 24) {
-        pulsePhase = (pulsePhase + 0.007) % 1;
+        const speed = 0.007 + topologyPulseBoost * 0.032;
+        pulsePhase = (pulsePhase + speed) % 1;
+        if (topologyPulseBoost > 0) topologyPulseBoost = Math.max(0, topologyPulseBoost - 0.018);
         stepTopologyPhysics();
         drawTopology();
         lastFrame = ts;
@@ -955,11 +1023,17 @@ import {
             </div>
 
             <div class="pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
-              <button type="button" data-open-project="${p.id}" data-cursor="INSPECT"
-                      class="btn-primary inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer focus-ring">
-                <span>Inspect Architecture</span>
-                <span class="inline-block transition-transform duration-200 group-hover:translate-x-0.5">→</span>
-              </button>
+              <div class="flex items-center gap-2">
+                <button type="button" data-open-project="${p.id}" data-cursor="INSPECT"
+                        class="btn-primary inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer focus-ring">
+                  <span>Inspect Architecture</span>
+                  <span class="inline-block transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+                </button>
+                <button type="button" data-compare-toggle="${p.id}" aria-pressed="${state.compareIds.includes(p.id)}"
+                        class="tab-pill px-2.5 py-2 rounded-xl border border-[var(--border)] font-mono text-xs cursor-pointer focus-ring ${state.compareIds.includes(p.id) ? '' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">
+                  ${state.compareIds.includes(p.id) ? '✓ Compare' : '⚖ Compare'}
+                </button>
+              </div>
 
               <div class="flex items-center gap-3 text-xs font-mono">
                 ${p.sandboxTab ? `<button type="button" data-jump-sandbox="${p.sandboxTab}" class="text-[var(--link)] hover:underline cursor-pointer">Try Demo</button>` : ''}
@@ -974,7 +1048,120 @@ import {
     }
   }
 
+  // --- SIDE-BY-SIDE SYSTEM COMPARATOR ---
+  const compareModal = document.getElementById('compare-modal');
+
+  function syncCompareBar() {
+    const bar = document.getElementById('compare-bar');
+    const slots = document.getElementById('compare-slots');
+    const openBtn = document.getElementById('compare-open-btn');
+    if (!bar) return;
+
+    if (state.compareIds.length === 0) {
+      bar.classList.add('compare-hidden');
+      return;
+    }
+    bar.classList.remove('compare-hidden');
+    const names = state.compareIds.map((id) => {
+      const p = PROJECTS.find((x) => x.id === id);
+      return p ? p.name : id;
+    });
+    slots.textContent = names.length === 2 ? `${names[0]}  vs  ${names[1]}` : `${names[0]} · pick 1 more`;
+    openBtn.disabled = names.length < 2;
+  }
+
+  function toggleCompareProject(projectId) {
+    const idx = state.compareIds.indexOf(projectId);
+    if (idx !== -1) {
+      state.compareIds.splice(idx, 1);
+      sfx.play('click');
+    } else {
+      if (state.compareIds.length >= 2) state.compareIds.shift();
+      state.compareIds.push(projectId);
+      sfx.play('switch');
+    }
+    syncCompareBar();
+    renderProjects();
+  }
+
+  function openCompareModal(idA, idB) {
+    const a = PROJECTS.find((p) => p.id === (idA || state.compareIds[0]));
+    const b = PROJECTS.find((p) => p.id === (idB || state.compareIds[1]));
+    if (!a || !b) return;
+    const shared = a.stack.filter((t) => b.stack.some((u) => u.toLowerCase() === t.toLowerCase()));
+    document.getElementById('compare-modal-title').textContent = `${a.name}  vs  ${b.name}`;
+    document.getElementById('compare-modal-body').innerHTML = `
+      <div class="surface-subtle rounded-xl p-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span class="font-mono text-[var(--muted-foreground)]">SHARED STACK OVERLAP (${shared.length}):</span>
+        <div class="flex flex-wrap gap-1.5">
+          ${shared.length ? shared.map((t) => `<span class="chip-tint px-2 py-0.5 rounded font-mono text-xs">${escapeHtml(t)}</span>`).join('') : '<span class="text-[var(--muted-foreground)]">Distinct specialized stacks</span>'}
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        ${[a, b].map((p) => `
+          <div class="surface-subtle rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="chip-tint px-2 py-0.5 rounded font-mono text-xs">${escapeHtml(p.categories.join(' · '))}</span>
+                <span class="font-mono text-xs text-[var(--muted-foreground)]">${p.year}</span>
+              </div>
+              <h4 class="text-base font-bold text-[var(--foreground)] mt-2">${escapeHtml(p.name)}</h4>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">${escapeHtml(p.tagline)}</p>
+            </div>
+            <div class="space-y-1.5">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-[var(--muted-foreground)]">Architecture Layers</div>
+              ${p.architecture.map((l, i) => `
+                <div class="p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs">
+                  <span class="font-mono font-bold text-[var(--primary)]">L${i + 1}</span>
+                  <span class="font-semibold text-[var(--foreground)]"> ${escapeHtml(l.layer)}:</span>
+                  <span class="text-[var(--muted-foreground)]"> ${escapeHtml(l.detail)}</span>
+                </div>
+              `).join('')}
+            </div>
+            <div class="space-y-1.5">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-[var(--muted-foreground)]">Technology Stack (${p.stack.length})</div>
+              <div class="flex flex-wrap gap-1">
+                ${p.stack.map((t) => {
+                  const isShared = shared.some((s) => s.toLowerCase() === t.toLowerCase());
+                  return `<span class="${isShared ? 'chip-tint' : 'chip-neutral'} px-2 py-0.5 rounded font-mono text-[11px]">${escapeHtml(t)}</span>`;
+                }).join('')}
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2 border-t border-[var(--border)]">
+              ${p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary px-3 py-1.5 rounded-lg text-xs font-semibold">Live ↗</a>` : ''}
+              <a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium">GitHub ↗</a>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    compareModal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    sfx.play('switch');
+    explorer.unlock('preview');
+  }
+
+  function closeCompareModal() {
+    compareModal.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('compare-open-btn').addEventListener('click', () => openCompareModal());
+  document.getElementById('compare-clear-btn').addEventListener('click', () => {
+    state.compareIds = [];
+    syncCompareBar();
+    renderProjects();
+    sfx.play('click');
+  });
+  document.getElementById('compare-modal-close').addEventListener('click', closeCompareModal);
+  document.getElementById('compare-backdrop').addEventListener('click', closeCompareModal);
+
   document.getElementById('projects-container').addEventListener('click', (e) => {
+    const cmpBtn = e.target.closest('[data-compare-toggle]');
+    if (cmpBtn) {
+      toggleCompareProject(cmpBtn.dataset.compareToggle);
+      return;
+    }
     const openBtn = e.target.closest('[data-open-project]');
     if (openBtn) {
       openProjectModal(openBtn.dataset.openProject);
@@ -1281,10 +1468,17 @@ import {
   });
 
   // =========================================================================
-  // 3. INTERACTIVE SANDBOXES (PAMTRACK + ALPASFARM + UI & ACCENT LAB)
+  // 3. INTERACTIVE SANDBOXES (PAMTRACK + ALPASFARM + CODE SPRINT + UI LAB)
   // =========================================================================
+  const arcade = initCodeSprintArcade({
+    sfx,
+    launchConfetti: fx.launchConfetti,
+    showToast,
+    onPlay: () => explorer.unlock('arcade')
+  });
+
   function switchSandbox(tabName) {
-    const panels = ['pamtrack', 'alpasfarm', 'lab'];
+    const panels = ['pamtrack', 'alpasfarm', 'arcade', 'lab'];
     const target = panels.includes(tabName) ? tabName : 'pamtrack';
     panels.forEach((name) => {
       const active = name === target;
@@ -1302,10 +1496,12 @@ import {
       resizeFarmGateCanvas();
       renderWeightForecastChart();
     }
+    if (target === 'arcade') arcade.resize();
   }
 
   document.getElementById('sandbox-tab-pamtrack').addEventListener('click', () => { sfx.play('switch'); switchSandbox('pamtrack'); });
   document.getElementById('sandbox-tab-alpasfarm').addEventListener('click', () => { sfx.play('switch'); switchSandbox('alpasfarm'); });
+  document.getElementById('sandbox-tab-arcade').addEventListener('click', () => { sfx.play('switch'); switchSandbox('arcade'); });
   document.getElementById('sandbox-tab-lab').addEventListener('click', () => { sfx.play('switch'); switchSandbox('lab'); });
 
   // --- PAMTRACK LIVE COMMUTE & SAFETY SIMULATOR ---
@@ -1942,17 +2138,27 @@ import {
     fx.launchConfetti(rect.left + rect.width / 2, rect.top, 80);
     sfx.play('unlock');
   });
+  document.querySelectorAll('[data-particle-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const m = fx.setParticleMode(btn.dataset.particleMode);
+      sfx.play('switch');
+      explorer.unlock('customize');
+      showToast(`Particle force field: ${m}`);
+    });
+  });
+
   document.getElementById('lab-reset-btn').addEventListener('click', () => {
     themeCtrl.setAccent('emerald', true);
     physics.setTiltScale(1);
     document.getElementById('lab-tilt-slider').value = '100';
     document.getElementById('lab-tilt-val').textContent = '100%';
     fx.setParticlesEnabled(true);
-    showToast('UI & Accent Lab reset to defaults');
+    fx.setParticleMode('magnetic');
+    showToast('UI & Physics Lab reset to defaults');
   });
 
   // =========================================================================
-  // 4. CAPABILITIES MATRIX
+  // 4. CAPABILITIES MATRIX + INTERACTIVE ENGINEERING RADAR
   // =========================================================================
   function renderCapabilities() {
     const tabsEl = document.getElementById('capability-tabs');
@@ -2006,6 +2212,19 @@ import {
         </div>
       </div>
     `;
+
+    renderCapabilityRadar(state.activeCapability);
+  }
+
+  const radarSvg = document.getElementById('capability-radar-svg');
+  if (radarSvg) {
+    radarSvg.addEventListener('click', (e) => {
+      const node = e.target.closest('[data-radar-cap]');
+      if (!node) return;
+      state.activeCapability = node.dataset.radarCap;
+      sfx.play('switch');
+      renderCapabilities();
+    });
   }
 
   document.getElementById('capability-tabs').addEventListener('click', (e) => {
@@ -2376,8 +2595,11 @@ import {
   const CLI_COMPLETIONS = [
     'help', 'whoami', 'education', 'certs', 'certs 1', 'certs 5', 'resume',
     'ls projects', 'open alpasfarm', 'open pamtrack', 'open bplo', 'open games',
-    'demo pam', 'demo farm', 'demo lab', 'theme dark', 'theme light',
+    'compare alpasfarm pamtrack', 'play', 'flip',
+    'demo pam', 'demo farm', 'demo arcade', 'demo lab',
+    'theme dark', 'theme light',
     'accent emerald', 'accent cobalt', 'accent amber', 'accent plum', 'accent ink',
+    'mode magnetic', 'mode repel', 'mode vortex',
     'sound on', 'sound off', 'confetti', 'stack', 'contact', 'copy email', 'copy phone', 'clear'
   ];
 
@@ -2416,12 +2638,14 @@ import {
         '  resume                  — Concise resume snapshot with ISO/UTAUT scores',
         '  ls projects             — List all 7 featured repositories',
         '  open <project>          — Open interactive case study (e.g. open alpasfarm)',
-        '  demo <pam|farm|lab>     — Jump to PamTrack, ALPASFARM, or UI Accent Lab',
+        '  compare <a> <b>         — Compare 2 systems side-by-side (e.g. compare alpasfarm pamtrack)',
+        '  play                    — Launch the 20s Code Sprint Bug-Squash Mini-Game',
+        '  flip                    — Flip the 3D Holographic Dev Pass in the Hero',
+        '  demo <pam|farm|arcade|lab> — Jump to any live interactive sandbox',
         '  theme <light|dark>      — Switch portfolio surface theme live',
         '  accent <emerald|cobalt|amber|plum|ink> — Switch live accent palette',
-        '  sound <on|off>          — Toggle synthesized tactile audio FX',
-        '  confetti                — Launch celebratory particle burst',
-        '  stack / contact / copy email / copy phone / clear'
+        '  mode <magnetic|repel|vortex> — Change cursor particle force field physics',
+        '  sound <on|off> / confetti / stack / contact / copy email / clear'
       ]);
       return;
     }
@@ -2514,6 +2738,40 @@ import {
       appendCliLine(trimmed, ['Copied 09566832892 to clipboard.']);
       return;
     }
+    if (lower === 'flip') {
+      flipDevPass();
+      document.getElementById('top').scrollIntoView({ behavior: 'smooth' });
+      appendCliLine(trimmed, ['Flipped 3D Holographic Dev Pass.']);
+      return;
+    }
+    if (lower === 'play' || lower === 'arcade' || lower === 'game') {
+      switchSandbox('arcade');
+      document.getElementById('demos').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => arcade.startSprint(), 350);
+      appendCliLine(trimmed, ['Launching 20s Code Sprint Mini-Game...']);
+      return;
+    }
+    if (lower.startsWith('mode')) {
+      const arg = lower.slice(4).trim();
+      const m = PARTICLE_MODES.includes(arg) ? fx.setParticleMode(arg) : fx.cycleParticleMode();
+      explorer.unlock('customize');
+      appendCliLine(trimmed, [`Cursor particle force field set to "${m}". Valid: ${PARTICLE_MODES.join(', ')}.`]);
+      return;
+    }
+    if (lower.startsWith('compare')) {
+      const parts = lower.split(/\s+/).slice(1);
+      const idA = parts[0] || 'alpasfarm';
+      const idB = parts[1] || 'pamtrack';
+      const a = PROJECTS.find((p) => p.id === idA || p.name.toLowerCase().includes(idA));
+      const b = PROJECTS.find((p) => p.id === idB || p.name.toLowerCase().includes(idB));
+      if (a && b && a.id !== b.id) {
+        appendCliLine(trimmed, [`Comparing ${a.name} vs ${b.name}...`]);
+        openCompareModal(a.id, b.id);
+      } else {
+        appendCliLine(trimmed, ['Usage: compare alpasfarm pamtrack (run "ls projects" for IDs).']);
+      }
+      return;
+    }
     if (lower.startsWith('theme')) {
       const arg = lower.slice(5).trim();
       if (arg === 'dark' || arg === 'light') {
@@ -2563,12 +2821,14 @@ import {
     }
     if (lower.startsWith('demo')) {
       const arg = lower.slice(4).trim();
-      const tab = arg.includes('lab') || arg.includes('ui')
-        ? 'lab'
-        : (arg.includes('farm') || arg.includes('alpas') || arg.includes('gate') ? 'alpasfarm' : 'pamtrack');
+      const tab = arg.includes('arcade') || arg.includes('sprint') || arg.includes('game')
+        ? 'arcade'
+        : (arg.includes('lab') || arg.includes('ui')
+          ? 'lab'
+          : (arg.includes('farm') || arg.includes('alpas') || arg.includes('gate') ? 'alpasfarm' : 'pamtrack'));
       switchSandbox(tab);
       document.getElementById('demos').scrollIntoView({ behavior: 'smooth' });
-      appendCliLine(trimmed, [`Launched ${tab === 'alpasfarm' ? 'ALPASFARM Gate & AI' : (tab === 'lab' ? 'UI & Accent Lab' : 'PamTrack Live Trip')} sandbox.`]);
+      appendCliLine(trimmed, [`Launched ${tab} interactive sandbox.`]);
       return;
     }
 
@@ -2673,12 +2933,61 @@ import {
     copyText(`Subject: ${subject}\n\n${body}`, 'Formatted inquiry brief copied');
   });
 
+  // --- INTERACTIVE QUICK REACTION FOUNTAIN WALL ---
+  const defaultReactions = { fire: 14, ux: 11, stack: 9, hire: 7 };
+  let reactions = { ...defaultReactions };
+  try {
+    const savedR = JSON.parse(localStorage.getItem('marlon-reactions') || 'null');
+    if (savedR && typeof savedR === 'object') reactions = { ...defaultReactions, ...savedR };
+  } catch (_) {}
+
+  function syncReactions() {
+    Object.keys(reactions).forEach((k) => {
+      const el = document.querySelector(`[data-reaction-count="${k}"]`);
+      if (el) el.textContent = String(reactions[k]);
+    });
+  }
+  syncReactions();
+
+  const reactionWall = document.getElementById('reaction-wall');
+  if (reactionWall) {
+    reactionWall.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-reaction]');
+      if (!btn) return;
+      const key = btn.dataset.reaction;
+      const emoji = btn.dataset.emoji || '✨';
+      reactions[key] = (reactions[key] || 0) + 1;
+      try { localStorage.setItem('marlon-reactions', JSON.stringify(reactions)); } catch (_) {}
+      syncReactions();
+      const rect = btn.getBoundingClientRect();
+      spawnFloatingBurst(rect.left + rect.width / 2, rect.top, emoji, 4);
+      sfx.play('combo', Math.min(8, (reactions[key] % 7) + 2));
+      explorer.unlock('arcade');
+      if (key === 'hire') {
+        fx.launchConfetti(rect.left + rect.width / 2, rect.top, 45);
+        showToast('🏆 Appreciate that! Drop a quick role note right next door.');
+      }
+    });
+  }
+
   // =========================================================================
-  // 7. COMMAND PALETTE (⌘K), FLOATING DOCK & KEYBOARD SHORTCUTS
+  // 7. COMMAND PALETTE (⌘K), SHORTCUTS MODAL, FLOATING DOCK & POWER KEYS
   // =========================================================================
   const cmdModal = document.getElementById('cmd-modal');
   const cmdInput = document.getElementById('cmd-input');
   const cmdResults = document.getElementById('cmd-results');
+  const shortcutsModal = document.getElementById('shortcuts-modal');
+
+  function openShortcutsModal() {
+    shortcutsModal.classList.remove('hidden');
+    sfx.play('switch');
+  }
+  function closeShortcutsModal() {
+    shortcutsModal.classList.add('hidden');
+  }
+  document.getElementById('dock-shortcuts-btn').addEventListener('click', openShortcutsModal);
+  document.getElementById('shortcuts-close').addEventListener('click', closeShortcutsModal);
+  document.getElementById('shortcuts-backdrop').addEventListener('click', closeShortcutsModal);
 
   const CMD_ITEMS = [
     ...PROJECTS.map((p) => ({
@@ -2687,6 +2996,30 @@ import {
       tag: 'Case Study',
       action: () => openProjectModal(p.id)
     })),
+    {
+      title: 'Play Code Sprint — 20s Bug-Squash Mini-Game',
+      subtitle: 'Interactive canvas arcade with combos & high scores',
+      tag: 'Arcade',
+      action: () => { switchSandbox('arcade'); document.getElementById('demos').scrollIntoView({ behavior: 'smooth' }); }
+    },
+    {
+      title: 'Compare ALPASFARM vs PamTrack Side-by-Side',
+      subtitle: 'Inspect shared stack overlap & architecture layers',
+      tag: 'Compare',
+      action: () => openCompareModal('alpasfarm', 'pamtrack')
+    },
+    {
+      title: 'Flip 3D Holographic Developer Pass (Shortcut: F)',
+      subtitle: 'Reveal quick actions & live Say Hi 👋 wave counter',
+      tag: 'Interactive',
+      action: () => { flipDevPass(); document.getElementById('top').scrollIntoView({ behavior: 'smooth' }); }
+    },
+    {
+      title: 'Cycle Cursor Particle Force Field (Shortcut: G)',
+      subtitle: 'Switch between Magnetic, Repel Field & Orbital Vortex',
+      tag: 'Physics',
+      action: () => { const m = fx.cycleParticleMode(); explorer.unlock('customize'); showToast(`Particle force field: ${m}`); }
+    },
     {
       title: 'Inspect 3D Certificate Stack (10 Named Certificates)',
       subtitle: 'Switch certificates to interactive 3D swipeable stack',
@@ -2713,38 +3046,38 @@ import {
       action: () => { switchSandbox('alpasfarm'); document.getElementById('demos').scrollIntoView({ behavior: 'smooth' }); }
     },
     {
-      title: 'Open Live UI & Accent Lab',
-      subtitle: 'Customize site accent color, 3D tilt physics, sound FX & confetti',
+      title: 'Open Live UI & Physics Lab',
+      subtitle: 'Customize accent color, 3D tilt, particle force field, audio & confetti',
       tag: 'Sandbox',
       action: () => { switchSandbox('lab'); document.getElementById('demos').scrollIntoView({ behavior: 'smooth' }); }
     },
     {
-      title: 'Cycle Live Accent Color Palette',
+      title: 'Cycle Live Accent Color Palette (Shortcut: A)',
       subtitle: 'Emerald · Cobalt · Amber · Plum · Monochrome Ink',
       tag: 'Theme',
       action: () => { const next = themeCtrl.cycleAccent(); showToast(`Accent switched to ${next}`); }
     },
     {
-      title: 'Toggle Light / Dark Surface Theme',
+      title: 'Toggle Light / Dark Surface Theme (Shortcut: T)',
       subtitle: 'Warm Alabaster Light ↔ Obsidian Forest Dark',
       tag: 'Theme',
       action: () => themeCtrl.toggleTheme()
     },
     {
-      title: 'Toggle Synthesized Tactile Audio FX',
+      title: 'Toggle Synthesized Tactile Audio FX (Shortcut: S)',
       subtitle: 'Subtle mechanical Web Audio clicks & chimes',
       tag: 'Audio',
       action: () => { const on = sfx.toggle(); showToast(on ? 'Audio FX enabled' : 'Audio FX muted'); }
     },
     {
-      title: 'View Education, ISO/UTAUT Validation & Certifications',
-      subtitle: 'BSIT MinSU Bongabong · 10 Named Certs · Cisco NetAcad',
-      tag: 'Background',
-      action: () => document.getElementById('background').scrollIntoView({ behavior: 'smooth' })
+      title: 'Open Keyboard Shortcuts Cheat Sheet (?)',
+      subtitle: 'See all single-key controls & Easter eggs',
+      tag: 'Help',
+      action: openShortcutsModal
     },
     {
       title: 'Focus Interactive CLI Terminal',
-      subtitle: 'Run theme, accent, certs 1, demo lab, confetti, whoami',
+      subtitle: 'Run play, flip, mode vortex, compare, certs 1, confetti',
       tag: 'Tool',
       action: () => { document.getElementById('terminal').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => cliInput.focus(), 250); }
     },
@@ -2852,6 +3185,8 @@ import {
     }
     if (e.key === 'Escape') {
       if (!cmdModal.classList.contains('hidden')) closeCmdPalette();
+      else if (!shortcutsModal.classList.contains('hidden')) closeShortcutsModal();
+      else if (!compareModal.classList.contains('hidden')) closeCompareModal();
       else if (!certModal.classList.contains('hidden')) closeCertModal();
       else if (!projectModal.classList.contains('hidden')) closeProjectModal();
       else if (!explorerPop.classList.contains('hidden')) {
@@ -2868,6 +3203,41 @@ import {
     if (!projectModal.classList.contains('hidden')) {
       if (e.key === 'ArrowLeft') document.getElementById('modal-prev-btn').click();
       if (e.key === 'ArrowRight') document.getElementById('modal-next-btn').click();
+      return;
+    }
+
+    // Power single-key shortcuts (only when NOT typing in an input/textarea/select)
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.metaKey || e.ctrlKey || e.altKey) return;
+
+    const k = e.key.toLowerCase();
+    if (e.key === '?') {
+      e.preventDefault();
+      if (shortcutsModal.classList.contains('hidden')) openShortcutsModal();
+      else closeShortcutsModal();
+    } else if (e.key === '/') {
+      e.preventDefault();
+      document.getElementById('work').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => searchInput.focus(), 200);
+    } else if (k === 't') {
+      themeCtrl.toggleTheme();
+      showToast(`Theme switched to ${themeCtrl.getTheme()}`);
+    } else if (k === 'a') {
+      const next = themeCtrl.cycleAccent();
+      showToast(`Live accent: ${next}`);
+    } else if (k === 'g') {
+      const m = fx.cycleParticleMode();
+      explorer.unlock('customize');
+      sfx.play('switch');
+      showToast(`Particle force field: ${m}`);
+    } else if (k === 's') {
+      const on = sfx.toggle();
+      showToast(on ? 'Tactile audio FX ON' : 'Tactile audio FX muted');
+    } else if (k === 'f') {
+      flipDevPass();
+    } else if (k === 'c') {
+      fx.launchConfetti(window.innerWidth * 0.5, window.innerHeight * 0.4, 80);
+      sfx.play('unlock');
     }
   });
 
@@ -2913,6 +3283,7 @@ import {
     drawTopology();
     renderMindoroMap();
     renderWeightForecastChart();
+    renderCapabilityRadar(state.activeCapability);
   });
 
   const revealEls = document.querySelectorAll('.reveal');
@@ -2933,6 +3304,16 @@ import {
   // =========================================================================
   // INITIALIZE
   // =========================================================================
+  initKineticMarquee({
+    sfx,
+    onPickTech: (tech) => {
+      state.tagFilter = tech;
+      state.category = 'all';
+      renderProjects();
+      document.getElementById('work').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Filtered systems using ${tech}`);
+    }
+  });
   renderProjects();
   renderCapabilities();
   renderCredentials();
