@@ -451,12 +451,17 @@ import {
     }
   };
 
+  let heroActiveLens = 'all';
+  const HERO_PHRASE_ROTATION = ['real communities', 'smart livestock farms', 'Mindoro LGUs', 'scalable web apps'];
+  let heroPhraseIdx = 0;
+
   document.getElementById('hero-lens-group').addEventListener('click', (e) => {
     const btn = e.target.closest('[data-lens]');
     if (!btn) return;
     const key = btn.dataset.lens;
     const lens = HERO_LENSES[key];
     if (!lens) return;
+    heroActiveLens = key;
     sfx.play('switch');
 
     document.querySelectorAll('#hero-lens-group [data-lens]').forEach((b) => {
@@ -479,6 +484,16 @@ import {
     renderProjects();
     drawTopology();
   });
+
+  setInterval(() => {
+    if (heroActiveLens !== 'all' || document.hidden) return;
+    const el = document.getElementById('hero-dynamic-phrase');
+    if (!el) return;
+    heroPhraseIdx = (heroPhraseIdx + 1) % HERO_PHRASE_ROTATION.length;
+    el.style.transform = 'translateY(-2px) scale(1.03)';
+    scrambleText(el, HERO_PHRASE_ROTATION[heroPhraseIdx]);
+    setTimeout(() => { el.style.transform = ''; }, 280);
+  }, 4200);
 
   // =========================================================================
   // 1. DRAGGABLE SPRING-PHYSICS SYSTEMS TOPOLOGY CANVAS
@@ -3661,6 +3676,11 @@ import {
     const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
     if (scrollBar) scrollBar.style.width = `${pct.toFixed(1)}%`;
 
+    if (!prefersReducedMotion) {
+      const washShift = Math.max(-96, -window.scrollY * 0.08);
+      document.documentElement.style.setProperty('--scroll-wash-y', `${washShift.toFixed(1)}px`);
+    }
+
     if (floatingDock) {
       floatingDock.classList.toggle('dock-hidden', window.scrollY < 320);
     }
@@ -3690,6 +3710,14 @@ import {
   });
 
   const revealEls = document.querySelectorAll('.reveal');
+  revealEls.forEach((sec) => {
+    const targets = sec.querySelectorAll(':scope > div, :scope > article, :scope > form');
+    targets.forEach((child, idx) => {
+      child.classList.add('reveal-child');
+      child.style.setProperty('--child-i', String(Math.min(idx, 6)));
+    });
+  });
+
   if ('IntersectionObserver' in window && !prefersReducedMotion) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -3698,7 +3726,7 @@ import {
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+    }, { threshold: 0.06, rootMargin: '0px 0px -28px 0px' });
     revealEls.forEach((el) => io.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add('is-visible'));

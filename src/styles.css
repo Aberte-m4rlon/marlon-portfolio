@@ -149,19 +149,31 @@ body {
   z-index: 70;
 }
 
-/* Soft ambient atmospheric wash behind hero */
+/* Soft ambient atmospheric wash behind hero with gentle motion */
+@keyframes ambientDrift {
+  0%, 100% {
+    transform: translate3d(0, var(--scroll-wash-y, 0px), 0) scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate3d(0, calc(var(--scroll-wash-y, 0px) + 14px), 0) scale(1.06);
+    opacity: 1;
+  }
+}
 .ambient-hero-wash {
   position: fixed;
   inset: 0 0 auto 0;
   height: 580px;
   pointer-events: none;
   z-index: 0;
+  will-change: transform, opacity;
   background: radial-gradient(
     ellipse 78% 58% at 50% -12%,
-    color-mix(in srgb, var(--primary) 16%, transparent) 0%,
+    color-mix(in srgb, var(--primary) 18%, transparent) 0%,
     transparent 74%
   );
   transition: background 320ms ease;
+  animation: ambientDrift 11s ease-in-out infinite;
 }
 
 /* Whisper-soft tactile paper/film micro-grain */
@@ -413,20 +425,34 @@ header, main, footer {
 }
 
 .btn-primary {
+  position: relative;
+  overflow: hidden;
   background-color: var(--primary);
   color: var(--primary-foreground);
   box-shadow: 0 1px 0 color-mix(in srgb, #ffffff 20%, transparent) inset,
               0 6px 18px -8px color-mix(in srgb, var(--primary) 58%, transparent);
-  transition: opacity 160ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
+  transition: opacity 160ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+}
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.24) 50%, transparent 70%);
+  transform: translateX(-125%);
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-primary:hover::after {
+  transform: translateX(125%);
 }
 .btn-primary:hover {
-  opacity: 0.94;
-  transform: translateY(-1px);
+  opacity: 0.95;
+  transform: translateY(-2px);
   box-shadow: 0 1px 0 color-mix(in srgb, #ffffff 24%, transparent) inset,
-              0 10px 24px -8px color-mix(in srgb, var(--primary) 68%, transparent);
+              0 12px 26px -8px color-mix(in srgb, var(--primary) 68%, transparent);
 }
 .btn-primary:active {
-  transform: translateY(0);
+  transform: scale(0.97);
 }
 
 .btn-secondary {
@@ -434,19 +460,22 @@ header, main, footer {
   color: var(--foreground);
   border: 1px solid var(--border);
   box-shadow: 0 1px 2px color-mix(in srgb, var(--foreground) 4%, transparent);
-  transition: background-color 160ms ease, border-color 160ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 160ms ease, border-color 160ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
 }
 .btn-secondary:hover {
   background-color: color-mix(in srgb, var(--accent) 55%, var(--card));
   border-color: color-mix(in srgb, var(--primary) 34%, var(--border));
-  transform: translateY(-1px);
+  transform: translateY(-1.5px);
 }
 .btn-secondary:active {
-  transform: translateY(0);
+  transform: scale(0.97);
 }
 
 .tab-pill {
-  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tab-pill:active {
+  transform: scale(0.95);
 }
 .tab-pill[aria-pressed="true"],
 .tab-pill[aria-selected="true"] {
@@ -570,37 +599,114 @@ header, main, footer {
   scrollbar-width: none;
 }
 
+/* Hero entrance stagger choreography */
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+.hero-stagger {
+  opacity: 0;
+  animation: heroEnter 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(var(--stagger, 0) * 85ms);
+}
+
+/* Gentle continuous hover levitation on Hero visual showcase card (pauses on hover) */
+@keyframes heroFloatSoft {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+.hero-float {
+  animation: heroFloatSoft 6.4s ease-in-out infinite;
+}
+.hero-float:hover {
+  animation-play-state: paused;
+}
+
 /* Smooth staggered scroll reveals */
 .reveal {
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
-              transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 20px, 0);
+  transition: opacity 640ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 640ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
+}
+.reveal .reveal-child {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0) scale(0.985);
+  transition: opacity 560ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--child-i, 0) * 75ms);
+}
+.reveal.is-visible .reveal-child {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Animated Empirical Validation Progress Bars */
+.metric-bar-fill {
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 950ms cubic-bezier(0.16, 1, 0.3, 1) 180ms;
+}
+.reveal.is-visible .metric-bar-fill {
+  transform: scaleX(1);
+}
+
+/* Animated gradient pulse on italic hero phrase */
+#hero-dynamic-phrase {
+  display: inline-block;
+  color: var(--primary);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), color 240ms ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
+  .ambient-hero-wash,
+  .hero-stagger,
+  .hero-float,
+  .holo-foil::before,
   .live-dot::after,
   .svg-pulse-ring,
   .siren-active {
     animation: none !important;
   }
+  .hero-stagger,
+  .reveal,
+  .reveal .reveal-child,
+  .metric-bar-fill {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
 }
 
 @keyframes fadeSlideUp {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.968);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
 .animate-in {
-  animation: fadeSlideUp 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: fadeSlideUp 340ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes ringPulse {
@@ -612,7 +718,7 @@ header, main, footer {
 }
 
 #toast-banner {
-  transition: opacity 200ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 220ms ease, transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 input[type="range"] {
@@ -660,10 +766,29 @@ input[type="range"] {
   transform: rotateY(180deg);
 }
 
-/* Holographic iridescent foil shimmer synced to cursor --mx / --my */
+/* Holographic iridescent foil shimmer synced to cursor --mx / --my + periodic prism glint */
+@keyframes holoSweep {
+  0%, 62% { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+  74% { opacity: 0.38; }
+  100% { transform: translateX(180%) skewX(-18deg); opacity: 0; }
+}
 .holo-foil {
   --mx: 50%;
   --my: 50%;
+}
+.holo-foil::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 48%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--primary) 20%, rgba(255, 255, 255, 0.32)),
+    transparent
+  );
+  animation: holoSweep 5.8s ease-in-out infinite;
 }
 .holo-foil::after {
   content: "";
