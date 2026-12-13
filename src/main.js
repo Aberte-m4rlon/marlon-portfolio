@@ -1330,6 +1330,62 @@ import {
     syncCompareButtonsInDom();
   }
 
+  const modalCloseTimers = new WeakMap();
+
+  function replayAnim(el, cls = 'animate-in') {
+    if (!el || prefersReducedMotion) return;
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+  }
+
+  function openModalAnimated(modal, onReadyFocus) {
+    if (!modal) return;
+    const prevTimer = modalCloseTimers.get(modal);
+    if (prevTimer) {
+      clearTimeout(prevTimer);
+      modalCloseTimers.delete(modal);
+    }
+    modal.classList.remove('hidden');
+    if (prefersReducedMotion) {
+      modal.classList.add('is-open');
+    } else {
+      modal.classList.remove('is-open');
+      void modal.offsetWidth;
+      requestAnimationFrame(() => {
+        if (!modal.classList.contains('hidden')) {
+          modal.classList.add('is-open');
+        }
+      });
+    }
+    document.body.style.overflow = 'hidden';
+    if (typeof onReadyFocus === 'function') {
+      setTimeout(onReadyFocus, 40);
+    }
+  }
+
+  function closeModalAnimated(modal, onAfterClose) {
+    if (!modal || modal.classList.contains('hidden')) return;
+    const prevTimer = modalCloseTimers.get(modal);
+    if (prevTimer) clearTimeout(prevTimer);
+    modal.classList.remove('is-open');
+
+    const finish = () => {
+      modalCloseTimers.delete(modal);
+      modal.classList.add('hidden');
+      const stillOpen = document.querySelector('.modal-root.is-open:not(.hidden)');
+      if (!stillOpen) document.body.style.overflow = '';
+      if (typeof onAfterClose === 'function') onAfterClose();
+    };
+
+    if (prefersReducedMotion) {
+      finish();
+    } else {
+      const tid = setTimeout(finish, 260);
+      modalCloseTimers.set(modal, tid);
+    }
+  }
+
   function openCompareModal(idA, idB) {
     const a = PROJECTS.find((p) => p.id === (idA || state.compareIds[0]));
     const b = PROJECTS.find((p) => p.id === (idB || state.compareIds[1]));
@@ -1381,15 +1437,13 @@ import {
         `).join('')}
       </div>
     `;
-    compareModal.classList.remove('hidden');
-    document.body.style.overflow = 'hidden';
+    openModalAnimated(compareModal, () => document.getElementById('compare-modal-close')?.focus());
     sfx.play('switch');
     explorer.unlock('preview');
   }
 
   function closeCompareModal() {
-    compareModal.classList.add('hidden');
-    document.body.style.overflow = '';
+    closeModalAnimated(compareModal);
   }
 
   document.getElementById('compare-open-btn').addEventListener('click', () => openCompareModal());
@@ -1497,17 +1551,15 @@ import {
     if (idx === -1) return;
     state.activeModalIndex = idx;
     renderModalContent(PROJECTS[idx]);
-    projectModal.classList.remove('hidden');
-    document.body.style.overflow = 'hidden';
-    document.getElementById('modal-close-btn').focus();
+    openModalAnimated(projectModal, () => document.getElementById('modal-close-btn')?.focus());
     sfx.play('switch');
     explorer.unlock('preview');
   }
 
   function closeProjectModal() {
-    projectModal.classList.add('hidden');
-    document.body.style.overflow = '';
-    state.activeModalIndex = -1;
+    closeModalAnimated(projectModal, () => {
+      state.activeModalIndex = -1;
+    });
   }
 
   function renderModalContent(p) {
@@ -1708,6 +1760,9 @@ import {
     const prev = (state.activeModalIndex - 1 + PROJECTS.length) % PROJECTS.length;
     state.activeModalIndex = prev;
     renderModalContent(PROJECTS[prev]);
+    const bodyEl = document.getElementById('modal-body');
+    if (bodyEl) bodyEl.scrollTop = 0;
+    replayAnim(bodyEl, 'content-swap');
   });
   document.getElementById('modal-next-btn').addEventListener('click', () => {
     if (state.activeModalIndex < 0) return;
@@ -1715,6 +1770,9 @@ import {
     const next = (state.activeModalIndex + 1) % PROJECTS.length;
     state.activeModalIndex = next;
     renderModalContent(PROJECTS[next]);
+    const bodyEl = document.getElementById('modal-body');
+    if (bodyEl) bodyEl.scrollTop = 0;
+    replayAnim(bodyEl, 'content-swap');
   });
 
   // =========================================================================
@@ -1734,7 +1792,10 @@ import {
       const active = name === target;
       const panel = document.getElementById(`sandbox-panel-${name}`);
       const tab = document.getElementById(`sandbox-tab-${name}`);
-      if (panel) panel.classList.toggle('hidden', !active);
+      if (panel) {
+        panel.classList.toggle('hidden', !active);
+        if (active) replayAnim(panel, 'animate-in');
+      }
       if (tab) {
         tab.setAttribute('aria-selected', String(active));
         tab.classList.toggle('text-[var(--muted-foreground)]', !active);
@@ -2410,6 +2471,8 @@ import {
   // =========================================================================
   // 4. CAPABILITIES MATRIX + INTERACTIVE ENGINEERING RADAR
   // =========================================================================
+  let lastRenderedCapability = null;
+
   function renderCapabilities() {
     const tabsEl = document.getElementById('capability-tabs');
     const detailEl = document.getElementById('capability-detail');
@@ -2462,6 +2525,11 @@ import {
         </div>
       </div>
     `;
+
+    if (lastRenderedCapability !== null && lastRenderedCapability !== state.activeCapability) {
+      replayAnim(detailEl, 'content-swap');
+    }
+    lastRenderedCapability = state.activeCapability;
 
     renderCapabilityRadar(state.activeCapability);
   }
@@ -2541,21 +2609,19 @@ import {
     if (idx === -1) return;
     state.activeCertIndex = idx;
     renderCertModalContent(VISUAL_CERTS[idx], idx);
-    certModal.classList.remove('hidden');
-    document.body.style.overflow = 'hidden';
-    document.getElementById('cert-modal-close').focus();
+    openModalAnimated(certModal, () => document.getElementById('cert-modal-close')?.focus());
     sfx.play('switch');
     explorer.unlock('cert');
   }
 
   function closeCertModal() {
-    certModal.classList.add('hidden');
-    document.body.style.overflow = '';
-    state.activeCertIndex = -1;
-    resetCertZoom();
+    closeModalAnimated(certModal, () => {
+      state.activeCertIndex = -1;
+      resetCertZoom();
+    });
   }
 
-  function renderCertModalContent(c, idx) {
+  function renderCertModalContent(c, idx, { animateSwap = false } = {}) {
     resetCertZoom();
     document.getElementById('cert-modal-counter').textContent = `${idx + 1} / ${VISUAL_CERTS.length}`;
     document.getElementById('cert-modal-category').textContent = c.category;
@@ -2565,6 +2631,7 @@ import {
     certModalImg.src = c.image;
     certModalImg.alt = c.title;
     document.getElementById('cert-modal-open-full').href = c.image;
+    if (animateSwap) replayAnim(certModalImg, 'content-swap');
   }
 
   document.getElementById('cert-zoom-in').addEventListener('click', () => {
@@ -2618,18 +2685,42 @@ import {
     sfx.play('click');
     const prev = (state.activeCertIndex - 1 + VISUAL_CERTS.length) % VISUAL_CERTS.length;
     state.activeCertIndex = prev;
-    renderCertModalContent(VISUAL_CERTS[prev], prev);
+    renderCertModalContent(VISUAL_CERTS[prev], prev, { animateSwap: true });
   });
   document.getElementById('cert-modal-next').addEventListener('click', () => {
     if (state.activeCertIndex < 0) return;
     sfx.play('click');
     const next = (state.activeCertIndex + 1) % VISUAL_CERTS.length;
     state.activeCertIndex = next;
-    renderCertModalContent(VISUAL_CERTS[next], next);
+    renderCertModalContent(VISUAL_CERTS[next], next, { animateSwap: true });
   });
 
   // 3D Interactive Certificate Deck Renderer
   let currentDeckCerts = [];
+  let renderedDeckKey = '';
+
+  function getDeckCardLayout(idx, total, activeIdx) {
+    let rel = idx - activeIdx;
+    const half = Math.floor(total / 2);
+    if (rel > half) rel -= total;
+    if (rel < -half) rel += total;
+    const absRel = Math.abs(rel);
+    const visible = absRel <= 2;
+    const tx = rel * 44;
+    const ty = absRel * 10;
+    const scale = Math.max(0.76, 1 - absRel * 0.08);
+    const rotZ = rel * 4.5;
+    const rotY = -rel * 10;
+    const zIndex = 20 - absRel;
+    const opacity = visible ? Math.max(0.28, 1 - absRel * 0.28) : 0;
+    return {
+      rel,
+      visible,
+      zIndex,
+      opacity,
+      transform: `translate(-50%, -50%) translate3d(${tx}px, ${ty}px, 0) rotateY(${rotY}deg) rotateZ(${rotZ}deg) scale(${scale})`
+    };
+  }
 
   function renderCertDeck(withPreview) {
     currentDeckCerts = withPreview;
@@ -2638,26 +2729,11 @@ import {
     const active = withPreview[state.deckIndex];
 
     const cardsHtml = withPreview.map((c, idx) => {
-      let rel = idx - state.deckIndex;
-      const half = Math.floor(withPreview.length / 2);
-      if (rel > half) rel -= withPreview.length;
-      if (rel < -half) rel += withPreview.length;
-
-      const absRel = Math.abs(rel);
-      const visible = absRel <= 2;
-      const tx = rel * 44;
-      const ty = absRel * 10;
-      const scale = Math.max(0.76, 1 - absRel * 0.08);
-      const rotZ = rel * 4.5;
-      const rotY = -rel * 10;
-      const zIndex = 20 - absRel;
-      const opacity = visible ? Math.max(0.28, 1 - absRel * 0.28) : 0;
-
+      const layout = getDeckCardLayout(idx, withPreview.length, state.deckIndex);
       return `
-        <div class="cert-deck-card surface-elevated rounded-2xl overflow-hidden cursor-pointer ${rel === 0 ? 'shadow-2xl' : ''}"
-             data-deck-idx="${idx}" data-deck-id="${c.id}" data-cursor="${rel === 0 ? 'ZOOM' : 'SELECT'}"
-             style="z-index:${zIndex}; opacity:${opacity}; pointer-events:${visible ? 'auto' : 'none'};
-                    transform: translate(-50%, -50%) translate3d(${tx}px, ${ty}px, 0) rotateY(${rotY}deg) rotateZ(${rotZ}deg) scale(${scale});">
+        <div class="cert-deck-card surface-elevated rounded-2xl overflow-hidden cursor-pointer ${layout.rel === 0 ? 'shadow-2xl' : ''}"
+             data-deck-idx="${idx}" data-deck-id="${c.id}" data-cursor="${layout.rel === 0 ? 'ZOOM' : 'SELECT'}"
+             style="z-index:${layout.zIndex}; opacity:${layout.opacity}; pointer-events:${layout.visible ? 'auto' : 'none'}; transform: ${layout.transform};">
           <div class="aspect-[1.41/1] w-full bg-white border-b border-[var(--border)] flex items-center justify-center overflow-hidden">
             <img src="${c.image}" alt="${escapeHtml(c.title)}" draggable="false" class="w-full h-full object-contain" />
           </div>
@@ -2676,17 +2752,46 @@ import {
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2 px-1">
           <div class="min-w-0">
-            <div class="text-xs font-bold text-[var(--foreground)] truncate">${escapeHtml(active.title)}</div>
-            <div class="text-xs text-[var(--muted-foreground)] truncate">${escapeHtml(active.issuer)} · ${escapeHtml(active.date)}</div>
+            <div id="cert-deck-active-title" class="text-xs font-bold text-[var(--foreground)] truncate">${escapeHtml(active.title)}</div>
+            <div id="cert-deck-active-meta" class="text-xs text-[var(--muted-foreground)] truncate">${escapeHtml(active.issuer)} · ${escapeHtml(active.date)}</div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button type="button" data-deck-nav="-1" class="btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer">← Prev</button>
             <button type="button" data-deck-nav="1" class="btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer">Next →</button>
-            <button type="button" data-open-cert="${active.id}" class="btn-primary px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">Inspect Full ↗</button>
+            <button id="cert-deck-active-open" type="button" data-open-cert="${active.id}" class="btn-primary px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">Inspect Full ↗</button>
           </div>
         </div>
       </div>
     `;
+  }
+
+  function updateCertDeckInPlace(withPreview) {
+    currentDeckCerts = withPreview;
+    if (state.deckIndex >= withPreview.length) state.deckIndex = 0;
+    const active = withPreview[state.deckIndex];
+    const stage = document.getElementById('cert-deck-stage');
+    if (!stage) return false;
+
+    const cards = stage.querySelectorAll('.cert-deck-card');
+    if (cards.length !== withPreview.length) return false;
+
+    cards.forEach((card, idx) => {
+      const layout = getDeckCardLayout(idx, withPreview.length, state.deckIndex);
+      card.style.zIndex = String(layout.zIndex);
+      card.style.opacity = String(layout.opacity);
+      card.style.pointerEvents = layout.visible ? 'auto' : 'none';
+      card.style.transform = layout.transform;
+      card.classList.toggle('shadow-2xl', layout.rel === 0);
+      card.setAttribute('data-cursor', layout.rel === 0 ? 'ZOOM' : 'SELECT');
+    });
+
+    const titleEl = document.getElementById('cert-deck-active-title');
+    const metaEl = document.getElementById('cert-deck-active-meta');
+    const openBtn = document.getElementById('cert-deck-active-open');
+    if (titleEl) titleEl.textContent = active.title;
+    if (metaEl) metaEl.textContent = `${active.issuer} · ${active.date}`;
+    if (openBtn) openBtn.dataset.openCert = active.id;
+    return true;
   }
 
   function renderCredentials() {
@@ -2702,10 +2807,15 @@ import {
 
     const withPreview = items.filter((c) => Boolean(c.image));
     const verifiedOnly = items.filter((c) => !c.image);
+    const deckKey = `${filter}:${withPreview.map((c) => c.id).join(',')}`;
 
     countEl.textContent = filter === 'gallery'
       ? `Showing all ${withPreview.length} named certificates (Marlon Jr. Aberte) · Drag or click stack cards`
       : `Showing ${items.length} credentials (${withPreview.length} named certificate ${withPreview.length === 1 ? 'preview' : 'previews'})`;
+
+    if (withPreview.length && deckKey === renderedDeckKey && updateCertDeckInPlace(withPreview)) {
+      return;
+    }
 
     let html = '';
 
@@ -2731,6 +2841,7 @@ import {
       html += renderCertDeck(withPreview);
     }
 
+    renderedDeckKey = deckKey;
     listEl.innerHTML = html;
   }
 
@@ -2861,13 +2972,13 @@ import {
   function openResumeModal() {
     if (!resumeModal || !resumeModalBody) return;
     resumeModalBody.innerHTML = buildResumeSheetHtml({ isModal: true });
-    resumeModal.classList.remove('hidden');
+    openModalAnimated(resumeModal, () => document.getElementById('resume-modal-close')?.focus());
     sfx.play('switch');
   }
 
   function closeResumeModal() {
     if (!resumeModal) return;
-    resumeModal.classList.add('hidden');
+    closeModalAnimated(resumeModal);
   }
 
   function printResumePdf() {
@@ -3434,11 +3545,11 @@ import {
   const shortcutsModal = document.getElementById('shortcuts-modal');
 
   function openShortcutsModal() {
-    shortcutsModal.classList.remove('hidden');
+    openModalAnimated(shortcutsModal, () => document.getElementById('shortcuts-close')?.focus());
     sfx.play('switch');
   }
   function closeShortcutsModal() {
-    shortcutsModal.classList.add('hidden');
+    closeModalAnimated(shortcutsModal);
   }
   document.getElementById('dock-shortcuts-btn').addEventListener('click', openShortcutsModal);
   document.getElementById('shortcuts-close').addEventListener('click', closeShortcutsModal);
@@ -3594,15 +3705,14 @@ import {
   }
 
   function openCmdPalette() {
-    cmdModal.classList.remove('hidden');
     cmdInput.value = '';
     renderCmdResults('');
-    setTimeout(() => cmdInput.focus(), 20);
+    openModalAnimated(cmdModal, () => cmdInput.focus());
     sfx.play('switch');
   }
 
   function closeCmdPalette() {
-    cmdModal.classList.add('hidden');
+    closeModalAnimated(cmdModal);
   }
 
   document.getElementById('cmd-palette-trigger').addEventListener('click', openCmdPalette);
@@ -3621,6 +3731,7 @@ import {
     e.stopPropagation();
     const isOpen = !explorerPop.classList.contains('hidden');
     explorerPop.classList.toggle('hidden', isOpen);
+    if (!isOpen) replayAnim(explorerPop, 'animate-in');
     explorerBtn.setAttribute('aria-expanded', String(!isOpen));
     sfx.play('click');
   });
@@ -3636,6 +3747,7 @@ import {
   mobileMenuBtn.addEventListener('click', () => {
     const isOpen = !mobileDrawer.classList.contains('hidden');
     mobileDrawer.classList.toggle('hidden', isOpen);
+    if (!isOpen) replayAnim(mobileDrawer, 'animate-in');
     mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
   });
   document.querySelectorAll('.mobile-nav-link').forEach((link) => {
@@ -3645,32 +3757,36 @@ import {
     });
   });
 
+  function isModalActive(m) {
+    return Boolean(m && !m.classList.contains('hidden') && m.classList.contains('is-open'));
+  }
+
   document.addEventListener('keydown', (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
-      if (cmdModal.classList.contains('hidden')) openCmdPalette();
+      if (!isModalActive(cmdModal)) openCmdPalette();
       else closeCmdPalette();
       return;
     }
     if (e.key === 'Escape') {
-      if (!cmdModal.classList.contains('hidden')) closeCmdPalette();
-      else if (!shortcutsModal.classList.contains('hidden')) closeShortcutsModal();
-      else if (resumeModal && !resumeModal.classList.contains('hidden')) closeResumeModal();
-      else if (!compareModal.classList.contains('hidden')) closeCompareModal();
-      else if (!certModal.classList.contains('hidden')) closeCertModal();
-      else if (!projectModal.classList.contains('hidden')) closeProjectModal();
+      if (isModalActive(cmdModal)) closeCmdPalette();
+      else if (isModalActive(shortcutsModal)) closeShortcutsModal();
+      else if (isModalActive(resumeModal)) closeResumeModal();
+      else if (isModalActive(compareModal)) closeCompareModal();
+      else if (isModalActive(certModal)) closeCertModal();
+      else if (isModalActive(projectModal)) closeProjectModal();
       else if (!explorerPop.classList.contains('hidden')) {
         explorerPop.classList.add('hidden');
         explorerBtn.setAttribute('aria-expanded', 'false');
       }
       return;
     }
-    if (!certModal.classList.contains('hidden')) {
+    if (isModalActive(certModal)) {
       if (e.key === 'ArrowLeft') document.getElementById('cert-modal-prev').click();
       if (e.key === 'ArrowRight') document.getElementById('cert-modal-next').click();
       return;
     }
-    if (!projectModal.classList.contains('hidden')) {
+    if (isModalActive(projectModal)) {
       if (e.key === 'ArrowLeft') document.getElementById('modal-prev-btn').click();
       if (e.key === 'ArrowRight') document.getElementById('modal-next-btn').click();
       return;
@@ -3683,7 +3799,7 @@ import {
     const k = e.key.toLowerCase();
     if (e.key === '?') {
       e.preventDefault();
-      if (shortcutsModal.classList.contains('hidden')) openShortcutsModal();
+      if (!isModalActive(shortcutsModal)) openShortcutsModal();
       else closeShortcutsModal();
     } else if (e.key === '/') {
       e.preventDefault();
@@ -3783,7 +3899,7 @@ import {
     const targets = sec.querySelectorAll(':scope > div, :scope > article, :scope > form');
     targets.forEach((child, idx) => {
       child.classList.add('reveal-child');
-      child.style.setProperty('--child-i', String(Math.min(idx, 6)));
+      child.style.setProperty('--child-i', String(Math.min(idx, 4)));
     });
   });
 
@@ -3795,8 +3911,14 @@ import {
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.06, rootMargin: '0px 0px -28px 0px' });
-    revealEls.forEach((el) => io.observe(el));
+    }, { threshold: 0.015, rootMargin: '0px 0px -10px 0px' });
+    revealEls.forEach((el) => {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.96) {
+        el.classList.add('is-visible');
+      } else {
+        io.observe(el);
+      }
+    });
   } else {
     revealEls.forEach((el) => el.classList.add('is-visible'));
   }

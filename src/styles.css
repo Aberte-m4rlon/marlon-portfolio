@@ -587,24 +587,73 @@ header, main, footer {
 /* Smooth staggered scroll reveals */
 .reveal {
   opacity: 0;
-  transform: translate3d(0, 18px, 0);
-  transition: opacity 580ms cubic-bezier(0.16, 1, 0.3, 1),
-              transform 580ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translate3d(0, 16px, 0);
+  will-change: transform, opacity;
+  transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .reveal.is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0);
+  will-change: auto;
 }
 .reveal .reveal-child {
   opacity: 0;
-  transform: translate3d(0, 12px, 0) scale(0.988);
-  transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1),
-              transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: calc(var(--child-i, 0) * 65ms);
+  transform: translate3d(0, 12px, 0) scale(0.99);
+  transition: opacity 480ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--child-i, 0) * 55ms);
 }
 .reveal.is-visible .reveal-child {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Unified GPU Modal Entry & Exit Choreography */
+.modal-root {
+  pointer-events: none;
+}
+.modal-root.is-open {
+  pointer-events: auto;
+}
+.modal-root .overlay-backdrop {
+  opacity: 0;
+  transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity;
+}
+.modal-root.is-open .overlay-backdrop {
+  opacity: 1;
+}
+.modal-root .modal-panel {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.968);
+  transition: opacity 230ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+.modal-root.is-open .modal-panel {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.modal-root[data-modal-motion="top"] .modal-panel {
+  transform: translate3d(0, -14px, 0) scale(0.975);
+}
+.modal-root.is-open[data-modal-motion="top"] .modal-panel {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@keyframes contentSwap {
+  from {
+    opacity: 0.35;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+.content-swap {
+  animation: contentSwap 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* Animated Empirical Validation Progress Bars */
@@ -632,13 +681,17 @@ header, main, footer {
   .holo-foil::before,
   .live-dot::after,
   .svg-pulse-ring,
-  .siren-active {
+  .siren-active,
+  .animate-in,
+  .content-swap {
     animation: none !important;
   }
   .hero-stagger,
   .reveal,
   .reveal .reveal-child,
-  .metric-bar-fill {
+  .metric-bar-fill,
+  .modal-root .overlay-backdrop,
+  .modal-root .modal-panel {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
@@ -648,7 +701,7 @@ header, main, footer {
 @keyframes fadeSlideUp {
   0% {
     opacity: 0;
-    transform: translate3d(0, 14px, 0) scale(0.968);
+    transform: translate3d(0, 14px, 0) scale(0.972);
   }
   100% {
     opacity: 1;
@@ -656,7 +709,7 @@ header, main, footer {
   }
 }
 .animate-in {
-  animation: fadeSlideUp 340ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeSlideUp 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes ringPulse {
