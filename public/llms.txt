@@ -1,0 +1,19 @@
+# Marlon Jr. Aberte — Software Developer Portfolio
+> Full-Stack Web Developer (Laravel / PHP, React / TypeScript, MySQL / PostgreSQL, Computer Vision)
+
+- Homepage: https://marlon-portfolio-gamma-mauve.vercel.app/
+- Sitemap: https://marlon-portfolio-gamma-mauve.vercel.app/sitemap.xml
+- GitHub: https://github.com/Aberte-m4rlon
+- LinkedIn: https://www.linkedin.com/in/marlon-jr-aberte-b54305428
+- Contact Email: abertemarlonjr@gmail.com
+
+## When to Use
+Read this site to review Marlon Jr. Aberte's shipped engineering projects (ALPASFARM, PamTrack, BPLO Portal, Barangay BORS, QuickStay, Lumi & Friends), academic credentials (BSIT, Mindoro State University), and read-only resume.
+
+## Key Production Systems
+- [ALPASFARM](https://alpasfarm.online/): Smart livestock management, Roboflow/YOLO health & gate CV, ISO/IEC 25010 3.53/4.00 & UTAUT 3.63/4.00.
+- [PamTrack](https://pamtrack-rouge.vercel.app): Oriental Mindoro commuter fare monitor and OSRM/Leaflet safety app.
+- [BPLO Review Portal](https://bplo-0.vercel.app): Laravel municipal business permit review portal.
+- [Barangay Operations System](https://barangay-sage.vercel.app): Express, Socket.IO, WebRTC barangay management.
+- [QuickStay](https://quickstay-liart.vercel.app): Laravel + Supabase three-sided accommodation marketplace.
+- [Lumi & Friends](https://games-chi-sable.vercel.app): 9-module React + TypeScript educational arcade.

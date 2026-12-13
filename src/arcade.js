@@ -6,6 +6,7 @@
 // =========================================================================
 
 import { readCssVar, spawnFloatingBurst } from './interactive.js';
+import { svgIcon } from './icons.js';
 
 // -------------------------------------------------------------------------
 // 1. SCROLL-VELOCITY KINETIC TECH MARQUEE
@@ -173,7 +174,7 @@ export function renderCapabilityRadar(activeCapId) {
 // 3. PLAYABLE 20-SECOND "CODE SPRINT" BUG-SQUASH & DEPLOY MINI-GAME
 // -------------------------------------------------------------------------
 const BUG_LABELS = ['500 ERR', 'N+1 SQL', 'CORS', 'NULL REF', 'RACE COND', '404 API'];
-const SHIP_LABELS = ['SHIP 🚀', 'PR MERGED', 'DEPLOY ✓', '200 OK'];
+const SHIP_LABELS = ['SHIP OK', 'PR MERGED', 'DEPLOY OK', '200 OK'];
 
 export function initCodeSprintArcade({ sfx, launchConfetti, showToast, onPlay }) {
   const canvas = document.getElementById('arcade-canvas');
@@ -259,7 +260,7 @@ export function initCodeSprintArcade({ sfx, launchConfetti, showToast, onPlay })
     spawnTarget();
     spawnTarget();
     syncHud();
-    if (startBtn) startBtn.textContent = '↻ Restart Sprint';
+    if (startBtn) startBtn.innerHTML = `${svgIcon('rotateCcw')}<span>Restart Sprint</span>`;
     if (statusEl) statusEl.textContent = 'SPRINT LIVE — Click crimson Bugs (+10) & emerald Deploys (+25) fast for streak multipliers!';
     sfx.play('whoosh');
     if (onPlay) onPlay();
@@ -274,7 +275,7 @@ export function initCodeSprintArcade({ sfx, launchConfetti, showToast, onPlay })
       try { localStorage.setItem('marlon-arcade-best', String(bestScore)); } catch (_) {}
     }
     syncHud();
-    if (startBtn) startBtn.textContent = '▶ Play Again';
+    if (startBtn) startBtn.innerHTML = `${svgIcon('play')}<span>Play Again</span>`;
     if (statusEl) {
       statusEl.textContent = isRecord && score > 0
         ? `NEW RECORD: ${score} pts! Ready for another 20s production sprint?`
@@ -284,7 +285,7 @@ export function initCodeSprintArcade({ sfx, launchConfetti, showToast, onPlay })
       const rect = canvas.getBoundingClientRect();
       launchConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 70);
       sfx.play('unlock');
-      showToast(`🚀 Code Sprint complete! Score: ${score} pts`);
+      showToast(`Code Sprint complete! Score: ${score} pts`);
     } else {
       sfx.play('success');
     }
@@ -406,7 +407,7 @@ export function initCodeSprintArcade({ sfx, launchConfetti, showToast, onPlay })
         ctx.fillStyle = '#f2f6f4';
         ctx.font = '700 16px "Plus Jakarta Sans", sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('⚡ 20-Second Production Code Sprint', w / 2, h / 2 - 14);
+        ctx.fillText('20-Second Production Code Sprint', w / 2, h / 2 - 14);
         ctx.fillStyle = '#96aaa0';
         ctx.font = '500 12px "JetBrains Mono", monospace';
         ctx.fillText('Click anywhere here or hit Start Sprint to squash Bugs & ship Deploys!', w / 2, h / 2 + 12);

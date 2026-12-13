@@ -13,6 +13,58 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="canonical" href="https://marlon-portfolio-gamma-mauve.vercel.app/" />
+  <meta name="keywords" content="Marlon Jr. Aberte, Full-Stack Web Developer, Laravel, PHP, React, TypeScript, ALPASFARM, PamTrack, Oriental Mindoro" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://marlon-portfolio-gamma-mauve.vercel.app/#person",
+        "name": "Marlon Jr. Aberte",
+        "url": "https://marlon-portfolio-gamma-mauve.vercel.app/",
+        "email": "mailto:abertemarlonjr@gmail.com",
+        "jobTitle": "Junior Software Developer · Full-Stack Web Developer",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bulalacao",
+          "addressRegion": "Oriental Mindoro",
+          "addressCountry": "PH"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Mindoro State University – Bongabong Campus"
+        },
+        "knowsAbout": [
+          "Laravel",
+          "PHP",
+          "React",
+          "TypeScript",
+          "MySQL",
+          "PostgreSQL",
+          "Computer Vision",
+          "ALPASFARM",
+          "PamTrack"
+        ],
+        "sameAs": [
+          "https://github.com/Aberte-m4rlon",
+          "https://www.linkedin.com/in/marlon-jr-aberte-b54305428",
+          "https://alpasfarm.online/"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://marlon-portfolio-gamma-mauve.vercel.app/#website",
+        "url": "https://marlon-portfolio-gamma-mauve.vercel.app/",
+        "name": "Marlon Jr. Aberte — Software Developer Portfolio",
+        "author": {
+          "@id": "https://marlon-portfolio-gamma-mauve.vercel.app/#person"
+        }
+      }
+    ]
+  }
+  </script>
   <script>
     (function () {
       try {
@@ -188,7 +240,8 @@
             </a>
             <a href="#demos" id="hero-cta-sandbox" data-cursor="PLAY"
                class="btn-secondary magnetic-btn focus-ring inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium">
-              Launch Sandboxes ⚡
+              <svg class="w-3.5 h-3.5 shrink-0 text-[var(--primary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span>Launch Sandboxes</span>
             </a>
             <a href="https://alpasfarm.online/" target="_blank" rel="noopener noreferrer" id="hero-alpasfarm-link" data-cursor="OPEN ↗"
                class="btn-secondary magnetic-btn focus-ring inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium">
@@ -250,7 +303,7 @@
                       </div>
                       <button id="dev-pass-flip-btn" type="button" title="Flip 3D Holographic Dev Pass (Shortcut: F)"
                               class="btn-secondary shrink-0 px-2 py-1 rounded-lg font-mono text-[11px] cursor-pointer focus-ring">
-                        Flip ↻
+                        Flip
                       </button>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 mt-2">
@@ -269,13 +322,14 @@
                     </div>
                     <button id="dev-pass-unflip-btn" type="button"
                             class="btn-secondary shrink-0 px-2 py-1 rounded-lg font-mono text-[11px] cursor-pointer focus-ring">
-                      Front ↺
+                      Front
                     </button>
                   </div>
                   <div class="flex flex-wrap items-center gap-2">
-                    <button id="dev-pass-hi-btn" type="button" data-cursor="WAVE 👋"
+                    <button id="dev-pass-hi-btn" type="button" data-cursor="SAY HI"
                             class="btn-primary px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer focus-ring inline-flex items-center gap-1.5">
-                      <span>Say Hi 👋</span>
+                      <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+                      <span>Say Hi</span>
                       <span id="dev-pass-hi-count" class="font-mono text-[11px] opacity-90 tabular-nums">12</span>
                     </button>
                     <button id="dev-pass-copy-btn" type="button" data-cursor="COPY"
@@ -301,12 +355,14 @@
                 </div>
                 <div class="flex items-center gap-1 shrink-0">
                   <button id="topology-pulse-btn" type="button" title="Fire multi-hop signal wave"
-                          class="btn-secondary px-2 py-1 rounded-lg font-mono text-[11px] cursor-pointer focus-ring">
-                    ⚡ Pulse
+                          class="btn-secondary inline-flex items-center gap-1 px-2 py-1 rounded-lg font-mono text-[11px] cursor-pointer focus-ring">
+                    <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    <span>Pulse</span>
                   </button>
-                  <button id="topology-shake-btn" type="button" title="Explode & spring-bounce nodes"
-                          class="btn-secondary px-2 py-1 rounded-lg font-mono text-[11px] cursor-pointer focus-ring">
-                    🌀 Shake
+                  <button id="topology-shake-btn" type="button" title="Explode &amp; spring-bounce nodes"
+                          class="btn-secondary inline-flex items-center gap-1 px-2 py-1 rounded-lg font-mono text-[11px] cursor-pointer focus-ring">
+                    <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    <span>Shake</span>
                   </button>
                   <button id="topology-reset-btn" type="button"
                           class="hidden text-xs font-mono text-[var(--link)] hover:underline cursor-pointer focus-ring rounded px-1.5 py-0.5">
@@ -362,7 +418,10 @@
             <button id="work-stream-prev" type="button" title="Nudge stream left" aria-label="Scroll projects left"
                     class="px-2 py-1 rounded-lg text-xs font-mono text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">←</button>
             <button id="work-stream-toggle" type="button" aria-pressed="true" title="Pause or resume automatic movement"
-                    class="px-2.5 py-1 rounded-lg text-xs font-mono text-[var(--foreground)] hover:bg-[var(--card)] cursor-pointer focus-ring">⏸ Auto</button>
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-mono text-[var(--foreground)] hover:bg-[var(--card)] cursor-pointer focus-ring">
+              <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+              <span>Auto</span>
+            </button>
             <button id="work-stream-next" type="button" title="Nudge stream right" aria-label="Scroll projects right"
                     class="px-2 py-1 rounded-lg text-xs font-mono text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">→</button>
           </div>
@@ -453,8 +512,9 @@
             ALPASFARM AI
           </button>
           <button id="sandbox-tab-arcade" type="button" role="tab" aria-selected="false"
-                  class="tab-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">
-            ⚡ Code Sprint
+                  class="tab-pill shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>Code Sprint</span>
           </button>
           <button id="sandbox-tab-lab" type="button" role="tab" aria-selected="false"
                   class="tab-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">
@@ -529,12 +589,14 @@
             <!-- Interactive Live Trip & Safety Controls -->
             <div class="flex flex-wrap gap-2">
               <button id="pam-sim-btn" type="button" data-cursor="PLAY"
-                      class="btn-primary flex-1 px-4 py-2.5 rounded-xl text-xs font-semibold cursor-pointer focus-ring">
-                ▶ Simulate Live Commute
+                      class="btn-primary flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold cursor-pointer focus-ring">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                <span>Simulate Live Commute</span>
               </button>
               <button id="pam-siren-btn" type="button" aria-pressed="false"
-                      class="btn-secondary px-3.5 py-2.5 rounded-xl text-xs font-medium cursor-pointer focus-ring">
-                🔔 Safety Alert
+                      class="btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium cursor-pointer focus-ring">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                <span>Safety Alert</span>
               </button>
             </div>
           </div>
@@ -746,8 +808,14 @@
               <div class="surface-subtle rounded-xl p-4 space-y-2.5">
                 <div class="font-mono text-xs uppercase tracking-wider text-[var(--muted-foreground)]">Surface Polarity</div>
                 <div class="grid grid-cols-2 gap-2">
-                  <button id="lab-theme-light" type="button" class="tab-pill px-3 py-2 rounded-lg border border-[var(--border)] text-xs font-medium cursor-pointer focus-ring">☀ Alabaster Light</button>
-                  <button id="lab-theme-dark" type="button" class="tab-pill px-3 py-2 rounded-lg border border-[var(--border)] text-xs font-medium cursor-pointer focus-ring">☾ Obsidian Dark</button>
+                  <button id="lab-theme-light" type="button" class="tab-pill inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-[var(--border)] text-xs font-medium cursor-pointer focus-ring">
+                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                    <span>Alabaster Light</span>
+                  </button>
+                  <button id="lab-theme-dark" type="button" class="tab-pill inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-[var(--border)] text-xs font-medium cursor-pointer focus-ring">
+                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    <span>Obsidian Dark</span>
+                  </button>
                 </div>
               </div>
 
@@ -769,32 +837,38 @@
               </div>
               <div class="grid grid-cols-3 gap-2">
                 <button type="button" data-particle-mode="magnetic" aria-pressed="true"
-                        class="tab-pill px-3 py-2 rounded-lg border border-[var(--border)] text-xs font-medium cursor-pointer focus-ring">
-                  🧲 Magnetic
+                        class="tab-pill inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-[var(--border)] text-xs font-medium cursor-pointer focus-ring">
+                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15-4-4 6.75-6.77a7.79 7.79 0 0 1 11 11L13 22l-4-4 6.39-6.36a2.14 2.14 0 0 0-3-3L6 15"/><path d="m5 8 4 4"/><path d="m12 15 4 4"/></svg>
+                  <span>Magnetic</span>
                 </button>
                 <button type="button" data-particle-mode="repel" aria-pressed="false"
-                        class="tab-pill px-3 py-2 rounded-lg border border-[var(--border)] text-xs font-medium cursor-pointer focus-ring">
-                  💥 Repel Field
+                        class="tab-pill inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-[var(--border)] text-xs font-medium cursor-pointer focus-ring">
+                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                  <span>Repel Field</span>
                 </button>
                 <button type="button" data-particle-mode="vortex" aria-pressed="false"
-                        class="tab-pill px-3 py-2 rounded-lg border border-[var(--border)] text-xs font-medium cursor-pointer focus-ring">
-                  🌀 Orbital Vortex
+                        class="tab-pill inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-[var(--border)] text-xs font-medium cursor-pointer focus-ring">
+                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"/><circle cx="12" cy="12" r="3"/></svg>
+                  <span>Orbital Vortex</span>
                 </button>
               </div>
             </div>
 
             <div class="flex flex-wrap items-center gap-2.5">
               <button id="lab-sound-toggle" type="button" aria-pressed="false"
-                      class="btn-secondary px-4 py-2 rounded-xl text-xs font-medium cursor-pointer focus-ring">
-                🔇 Tactile Audio FX: OFF
+                      class="btn-secondary inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium cursor-pointer focus-ring">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+                <span>Tactile Audio FX: OFF</span>
               </button>
               <button id="lab-particles-toggle" type="button" aria-pressed="true"
-                      class="btn-secondary px-4 py-2 rounded-xl text-xs font-medium cursor-pointer focus-ring">
-                ✦ Constellation Field: ON
+                      class="btn-secondary inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium cursor-pointer focus-ring">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+                <span>Constellation Field: ON</span>
               </button>
               <button id="lab-confetti-btn" type="button" data-cursor="BOOM"
-                      class="btn-primary px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer focus-ring">
-                🎉 Launch Confetti Burst
+                      class="btn-primary inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer focus-ring">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/></svg>
+                <span>Launch Confetti Burst</span>
               </button>
             </div>
           </div>
@@ -844,8 +918,9 @@
             </p>
           </div>
           <button id="arcade-start-btn" type="button" data-cursor="PLAY"
-                  class="btn-primary shrink-0 px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer focus-ring">
-            ▶ Start 20s Sprint
+                  class="btn-primary shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer focus-ring">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            <span>Start 20s Sprint</span>
           </button>
         </div>
 
@@ -1012,48 +1087,43 @@
       </div>
     </section>
 
-    <!-- OFFICIAL GOOGLE DRIVE RESUME SECTION -->
+    <!-- PROTECTED VIEW-ONLY RESUME SECTION -->
     <section id="resume" aria-labelledby="resume-heading" class="py-14 sm:py-20 border-b border-[var(--border)] scroll-mt-16 reveal">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7 resume-chrome">
         <div class="space-y-1.5">
-          <p class="font-mono text-xs uppercase tracking-widest text-[var(--muted-foreground)]">05 / Curriculum Vitae · Google Drive PDF</p>
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--muted-foreground)]">05 / Curriculum Vitae · Protected View</p>
           <h2 id="resume-heading" class="section-title text-2xl sm:text-4xl font-extrabold text-[var(--foreground)]">
             Official <span class="editorial-italic font-normal">Resume</span>
           </h2>
           <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-2xl">
-            Original <span class="font-mono text-[var(--foreground)]">Marlon_Jr_Aberte_Software_Developer_Resume.pdf</span> sourced directly from Google Drive—preview the real document live, zoom fullscreen, or download the PDF.
+            View-only curriculum vitae of <span class="font-mono text-[var(--foreground)]">Marlon Jr. Aberte</span> — inspect the formatted resume page or structured overview directly in browser. Downloads and raw file exports are disabled.
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2 shrink-0">
           <div class="inline-flex rounded-xl border border-[var(--border)] p-0.5 bg-[var(--content)]" role="tablist" aria-label="Resume viewer mode">
             <button id="resume-mode-sheet" type="button" data-resume-mode="sheet" role="tab" aria-selected="true"
-                    class="tab-pill px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer focus-ring">
-              📄 Page Preview
+                    class="tab-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer focus-ring">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+              <span>Page View</span>
             </button>
-            <button id="resume-mode-embed" type="button" data-resume-mode="embed" role="tab" aria-selected="false"
-                    class="tab-pill px-3 py-1.5 rounded-lg text-xs font-medium text-[var(--muted-foreground)] cursor-pointer focus-ring">
-              📑 Interactive PDF
+            <button id="resume-mode-structured" type="button" data-resume-mode="structured" role="tab" aria-selected="false"
+                    class="tab-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-[var(--muted-foreground)] cursor-pointer focus-ring">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              <span>Structured View</span>
             </button>
           </div>
 
-          <button id="resume-fullscreen-btn" type="button" data-cursor="ZOOM ⤢"
-                  class="btn-secondary px-3.5 py-2 rounded-xl text-xs font-medium cursor-pointer focus-ring inline-flex items-center gap-1.5">
-            ⤢ Fullscreen
+          <button id="resume-fullscreen-btn" type="button" data-cursor="ZOOM"
+                  class="btn-primary magnetic-btn px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer focus-ring inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            <span>Fullscreen Reader</span>
           </button>
-          <a id="resume-open-pdf-btn" href="/resume/Marlon_Jr_Aberte_Software_Developer_Resume.pdf" target="_blank" rel="noopener noreferrer" data-cursor="OPEN ↗"
-             class="btn-secondary px-3.5 py-2 rounded-xl text-xs font-medium focus-ring inline-flex items-center gap-1.5">
-            Open PDF ↗
-          </a>
-          <a id="resume-download-btn" href="/resume/Marlon_Jr_Aberte_Software_Developer_Resume.pdf" download="Marlon_Jr_Aberte_Software_Developer_Resume.pdf" data-cursor="DOWNLOAD"
-             class="btn-primary magnetic-btn px-4 py-2 rounded-xl text-xs font-semibold focus-ring inline-flex items-center gap-1.5">
-            ⬇ Download PDF
-          </a>
         </div>
       </div>
 
-      <!-- Rendered Real Google Drive PDF Preview / Reader -->
-      <div id="resume-sheet-container" aria-live="polite"></div>
+      <!-- Protected View-Only Resume Display -->
+      <div id="resume-sheet-container" class="protected-media" aria-live="polite"></div>
     </section>
 
     <!-- INTERACTIVE DEVELOPER CLI SECTION -->
@@ -1171,24 +1241,28 @@
               <span>Tap to cheer · sparks live</span>
             </div>
             <div id="reaction-wall" class="flex flex-wrap gap-2">
-              <button type="button" data-reaction="fire" data-emoji="🔥" data-cursor="CHEER"
+              <button type="button" data-reaction="fire" data-burst="+1 Impressive" data-cursor="CHEER"
                       class="reaction-chip surface-subtle px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer focus-ring inline-flex items-center gap-1.5">
-                <span>🔥 Impressive</span>
+                <svg class="w-3.5 h-3.5 shrink-0 text-[var(--primary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+                <span>Impressive</span>
                 <span class="font-mono text-[11px] text-[var(--muted-foreground)] tabular-nums" data-reaction-count="fire">14</span>
               </button>
-              <button type="button" data-reaction="ux" data-emoji="⚡" data-cursor="CHEER"
+              <button type="button" data-reaction="ux" data-burst="+1 Great UX" data-cursor="CHEER"
                       class="reaction-chip surface-subtle px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer focus-ring inline-flex items-center gap-1.5">
-                <span>⚡ Great UX</span>
+                <svg class="w-3.5 h-3.5 shrink-0 text-[var(--primary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                <span>Great UX</span>
                 <span class="font-mono text-[11px] text-[var(--muted-foreground)] tabular-nums" data-reaction-count="ux">11</span>
               </button>
-              <button type="button" data-reaction="stack" data-emoji="🚀" data-cursor="CHEER"
+              <button type="button" data-reaction="stack" data-burst="+1 Clean Stack" data-cursor="CHEER"
                       class="reaction-chip surface-subtle px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer focus-ring inline-flex items-center gap-1.5">
-                <span>🚀 Clean Stack</span>
+                <svg class="w-3.5 h-3.5 shrink-0 text-[var(--primary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+                <span>Clean Stack</span>
                 <span class="font-mono text-[11px] text-[var(--muted-foreground)] tabular-nums" data-reaction-count="stack">9</span>
               </button>
-              <button type="button" data-reaction="hire" data-emoji="🏆" data-cursor="CHEER"
+              <button type="button" data-reaction="hire" data-burst="+1 Hire Marlon" data-cursor="CHEER"
                       class="reaction-chip surface-subtle px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer focus-ring inline-flex items-center gap-1.5">
-                <span>🏆 Hire Marlon</span>
+                <svg class="w-3.5 h-3.5 shrink-0 text-[var(--primary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                <span>Hire Marlon</span>
                 <span class="font-mono text-[11px] text-[var(--muted-foreground)] tabular-nums" data-reaction-count="hire">7</span>
               </button>
             </div>
@@ -1242,8 +1316,9 @@
             <div id="inquiry-status" role="status" aria-live="polite" class="hidden rounded-xl border px-3.5 py-2.5 text-xs leading-relaxed"></div>
 
             <div class="flex flex-wrap items-center gap-3 pt-1">
-              <button type="submit" id="inquiry-send-btn" class="btn-primary magnetic-btn px-5 py-2.5 rounded-xl text-xs font-semibold cursor-pointer focus-ring">
-                Send Message ✉
+              <button type="submit" id="inquiry-send-btn" class="btn-primary magnetic-btn inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-xs font-semibold cursor-pointer focus-ring">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <span>Send Message</span>
               </button>
               <button type="button" id="inquiry-mailto-btn" class="btn-secondary px-4 py-2.5 rounded-xl text-xs font-medium cursor-pointer focus-ring">
                 Open Mail App ↗
@@ -1273,7 +1348,10 @@
   <!-- FLOATING SYSTEM COMPARE BAR (Appears when 1-2 projects selected for comparison) -->
   <div id="compare-bar" class="compare-hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-40 max-w-[94vw]">
     <div class="dock-glass rounded-2xl px-3.5 py-2 flex flex-wrap items-center gap-2.5 text-xs">
-      <span class="font-mono font-bold text-[var(--foreground)]">⚖ Compare:</span>
+      <span class="font-mono font-bold text-[var(--foreground)] inline-flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5 shrink-0 text-[var(--primary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+        <span>Compare:</span>
+      </span>
       <span id="compare-slots" class="font-mono text-[var(--muted-foreground)]">Select 2 systems</span>
       <button id="compare-open-btn" type="button" disabled
               class="btn-primary px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer disabled:opacity-50">
@@ -1309,7 +1387,7 @@
         <span class="w-2.5 h-2.5 rounded-full" style="background-color: var(--primary);"></span>
         <span class="hidden sm:inline">Accent</span>
       </button>
-      <button id="dock-shortcuts-btn" type="button" title="Keyboard shortcuts & Easter eggs (?)"
+      <button id="dock-shortcuts-btn" type="button" title="Keyboard shortcuts &amp; controls (?)"
               class="dock-item hidden sm:inline-flex px-2 py-1.5 rounded-xl text-xs font-mono text-[var(--muted-foreground)] cursor-pointer shrink-0">
         ?
       </button>
@@ -1318,13 +1396,14 @@
         ⌘K
       </button>
       <button id="explorer-btn" type="button" aria-expanded="false" aria-controls="explorer-popover"
-              class="dock-item chip-tint px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-mono font-semibold cursor-pointer shrink-0 tabular-nums">
-        ★ <span id="explorer-badge">0/8</span>
+              class="dock-item chip-tint inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-mono font-semibold cursor-pointer shrink-0 tabular-nums">
+        <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span id="explorer-badge">0/8</span>
       </button>
     </div>
   </div>
 
-  <!-- FULLSCREEN INTERACTIVE RESUME MODAL -->
+  <!-- FULLSCREEN PROTECTED VIEW-ONLY RESUME MODAL -->
   <div id="resume-modal" class="hidden modal-root fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
     <div id="resume-modal-backdrop" class="fixed inset-0 overlay-backdrop"></div>
     <div class="modal-panel relative z-10 w-full sm:max-w-4xl max-h-[94vh] flex flex-col rounded-t-2xl sm:rounded-2xl bg-[var(--card)] border border-[var(--card-border)] shadow-2xl overflow-hidden">
@@ -1340,15 +1419,13 @@
           </svg>
         </button>
         <div class="order-3 sm:order-2 w-full sm:w-auto flex flex-wrap items-center gap-2 shrink-0">
-          <a href="/resume/Marlon_Jr_Aberte_Software_Developer_Resume.pdf" target="_blank" rel="noopener noreferrer"
-             class="btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium focus-ring">Open PDF ↗</a>
-          <button id="resume-modal-print" type="button"
-                  class="btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer focus-ring">🖨 Print</button>
-          <a href="/resume/Marlon_Jr_Aberte_Software_Developer_Resume.pdf" download="Marlon_Jr_Aberte_Software_Developer_Resume.pdf"
-             class="btn-primary px-3.5 py-1.5 rounded-xl text-xs font-semibold focus-ring">⬇ Download PDF</a>
+          <span class="chip-tint inline-flex items-center gap-1.5 px-3 py-1 rounded-xl font-mono text-[11px]">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>View-Only · Downloads Disabled</span>
+          </span>
         </div>
       </div>
-      <div id="resume-modal-body" class="p-3 sm:p-6 overflow-y-auto thin-scroll bg-[var(--content)]/45"></div>
+      <div id="resume-modal-body" class="protected-media p-3 sm:p-6 overflow-y-auto thin-scroll bg-[var(--content)]/45"></div>
     </div>
   </div>
 
@@ -1457,7 +1534,7 @@
         </button>
       </div>
 
-      <div id="cert-zoom-stage" class="p-4 sm:p-6 bg-[var(--content)]/60 flex items-center justify-center relative min-h-[220px] sm:min-h-[360px] max-h-[66vh]">
+      <div id="cert-zoom-stage" class="protected-media p-4 sm:p-6 bg-[var(--content)]/60 flex items-center justify-center relative min-h-[220px] sm:min-h-[360px] max-h-[66vh]">
         <img id="cert-modal-img" alt="Official named certificate full preview" draggable="false"
              class="w-full max-h-[60vh] object-contain rounded-xl border border-[var(--border)] shadow-lg bg-white" />
       </div>
@@ -1472,10 +1549,10 @@
           <button id="cert-zoom-reset" type="button" class="btn-secondary px-2.5 py-1 rounded-lg cursor-pointer tabular-nums" title="Reset zoom">100%</button>
           <button id="cert-zoom-in" type="button" class="btn-secondary px-2.5 py-1 rounded-lg cursor-pointer" aria-label="Zoom in">+</button>
         </div>
-        <a id="cert-modal-open-full" href="#" target="_blank" rel="noopener noreferrer"
-           class="btn-primary px-3.5 py-1.5 rounded-xl text-xs font-semibold">
-          Open Full Resolution ↗
-        </a>
+        <span class="chip-tint inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-mono text-[11px]">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>View-Only Protected</span>
+        </span>
       </div>
     </div>
   </div>

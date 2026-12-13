@@ -1187,4 +1187,17 @@ input[type="range"] {
   }
 }
 
+/* Protected View-Only Media (No Dragging / Context Save Callouts) */
+.protected-media,
+.protected-media img,
+#resume-sheet-container img,
+#resume-modal-body img,
+#cert-zoom-stage img,
+#cert-deck-stage img {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}
+
 

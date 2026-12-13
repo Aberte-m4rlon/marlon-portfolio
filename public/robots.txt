@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://marlon-portfolio-gamma-mauve.vercel.app/sitemap.xml

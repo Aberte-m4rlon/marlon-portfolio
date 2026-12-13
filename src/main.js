@@ -16,6 +16,7 @@ import {
   renderCapabilityRadar,
   initCodeSprintArcade
 } from './arcade.js';
+import { svgIcon } from './icons.js';
 
 (function () {
   'use strict';
@@ -852,8 +853,8 @@ import {
     try { localStorage.setItem('marlon-hi-count', String(hiCount)); } catch (_) {}
     if (hiCountEl) hiCountEl.textContent = String(hiCount);
     const rect = e.currentTarget.getBoundingClientRect();
-    spawnFloatingBurst(rect.left + rect.width / 2, rect.top, '👋 Hi Marlon!', 1);
-    spawnFloatingBurst(rect.left + rect.width / 2, rect.top, '✨', 3);
+    spawnFloatingBurst(rect.left + rect.width / 2, rect.top, 'Hi Marlon!', 1);
+    spawnFloatingBurst(rect.left + rect.width / 2, rect.top, '+1', 3);
     sfx.play('combo', Math.min(8, hiCount - 10));
     showToast(`Wave #${hiCount} sent to Marlon!`);
   });
@@ -1028,7 +1029,7 @@ import {
               </button>
               <button type="button" data-compare-toggle="${p.id}" aria-pressed="${isCompared}"
                       class="tab-pill px-2.5 py-1.5 rounded-xl border border-[var(--border)] font-mono text-[11px] cursor-pointer focus-ring ${isCompared ? '' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">
-                ${isCompared ? '✓ Compare' : '⚖ Compare'}
+                <span class="inline-flex items-center gap-1">${isCompared ? svgIcon('check', 'w-3 h-3') : svgIcon('scale', 'w-3 h-3')}<span>Compare</span></span>
               </button>
             </div>
 
@@ -1140,7 +1141,9 @@ import {
       btn.setAttribute('aria-pressed', String(active));
       btn.classList.toggle('text-[var(--muted-foreground)]', !active);
       btn.classList.toggle('hover:text-[var(--foreground)]', !active);
-      btn.textContent = active ? '✓ Compare' : '⚖ Compare';
+      btn.innerHTML = active
+        ? `<span class="inline-flex items-center gap-1">${svgIcon('check', 'w-3 h-3')}<span>Compare</span></span>`
+        : `<span class="inline-flex items-center gap-1">${svgIcon('scale', 'w-3 h-3')}<span>Compare</span></span>`;
     });
   }
 
@@ -1212,7 +1215,9 @@ import {
       autoBtn.addEventListener('click', () => {
         streamState.auto = !streamState.auto;
         autoBtn.setAttribute('aria-pressed', String(streamState.auto));
-        autoBtn.textContent = streamState.auto ? '⏸ Auto' : '▶ Auto';
+        autoBtn.innerHTML = streamState.auto
+          ? `<span class="inline-flex items-center gap-1">${svgIcon('pause', 'w-3 h-3')}<span>Auto</span></span>`
+          : `<span class="inline-flex items-center gap-1">${svgIcon('play', 'w-3 h-3')}<span>Auto</span></span>`;
         sfx.play('click');
       });
     }
@@ -1888,7 +1893,7 @@ import {
     if (pamSimRaf) cancelAnimationFrame(pamSimRaf);
     pamSimRaf = null;
     const btn = document.getElementById('pam-sim-btn');
-    if (btn) btn.textContent = '▶ Simulate Live Commute';
+    if (btn) btn.innerHTML = `<span class="inline-flex items-center gap-1.5">${svgIcon('play', 'w-3.5 h-3.5')}<span>Simulate Live Commute</span></span>`;
     if (resetBar) {
       state.pamSimProgress = 0;
       const bar = document.getElementById('pam-trip-bar');
@@ -1914,7 +1919,7 @@ import {
 
     state.pamSimRunning = true;
     state.pamSimProgress = 0;
-    document.getElementById('pam-sim-btn').textContent = '⏹ Stop Live Trip';
+    document.getElementById('pam-sim-btn').innerHTML = `<span class="inline-flex items-center gap-1.5">${svgIcon('square', 'w-3.5 h-3.5')}<span>Stop Live Trip</span></span>`;
     sfx.play('switch');
     explorer.unlock('sandbox');
 
@@ -1936,7 +1941,7 @@ import {
         : `Arrived safely in ${state.pamDest} · Breadcrumb log archived`;
       document.getElementById('pam-trip-metrics').textContent = t < 1
         ? `${speed} km/h · ${covered}/${dist} km · ETA ${remMins}m`
-        : `0 km/h · ${dist}/${dist} km · Arrived ✓`;
+        : `0 km/h · ${dist}/${dist} km · Arrived`;
 
       renderMindoroMap();
 
@@ -2071,7 +2076,9 @@ import {
     const btn = document.getElementById('pam-siren-btn');
     btn.setAttribute('aria-pressed', String(state.pamSirenActive));
     btn.classList.toggle('siren-active', state.pamSirenActive);
-    btn.textContent = state.pamSirenActive ? '🚨 Alert Active (Stop)' : '🔔 Safety Alert';
+    btn.innerHTML = state.pamSirenActive
+      ? `<span class="inline-flex items-center gap-1.5">${svgIcon('alert', 'w-3.5 h-3.5')}<span>Alert Active (Stop)</span></span>`
+      : `<span class="inline-flex items-center gap-1.5">${svgIcon('bell', 'w-3.5 h-3.5')}<span>Safety Alert</span></span>`;
     if (state.pamSirenActive) {
       explorer.unlock('sandbox');
       sfx.play('siren');
@@ -2346,7 +2353,7 @@ import {
       return `
         <div class="px-2.5 py-2 rounded-lg border text-xs font-mono flex items-center justify-between gap-1 transition-colors ${done ? 'status-live' : 'bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)]'}">
           <span class="truncate">${label}</span>
-          <span>${done ? '✓' : '·'}</span>
+          ${done ? svgIcon('check', 'w-3.5 h-3.5') : svgIcon('circle', 'w-3 h-3 opacity-50')}
         </div>
       `;
     }).join('');
@@ -2630,7 +2637,6 @@ import {
     document.getElementById('cert-modal-issuer').textContent = c.issuer;
     certModalImg.src = c.image;
     certModalImg.alt = c.title;
-    document.getElementById('cert-modal-open-full').href = c.image;
     if (animateSwap) replayAnim(certModalImg, 'content-swap');
   }
 
@@ -2909,51 +2915,86 @@ import {
   });
 
   // =========================================================================
-  // 4C. OFFICIAL GOOGLE DRIVE PDF RESUME VIEWER (PAGE PREVIEW + PDF READER + MODAL)
+  // 4C. PROTECTED VIEW-ONLY RESUME VIEWER (PAGE PREVIEW + STRUCTURED VIEW)
   // =========================================================================
-  const RESUME_PDF_URL = '/resume/Marlon_Jr_Aberte_Software_Developer_Resume.pdf';
   const RESUME_IMG_URL = '/resume/resume-page-1.png';
   const resumeContainer = document.getElementById('resume-sheet-container');
   const resumeModal = document.getElementById('resume-modal');
   const resumeModalBody = document.getElementById('resume-modal-body');
 
   function buildResumeSheetHtml({ isModal = false } = {}) {
-    if (state.resumeMode === 'embed' && !isModal) {
+    if (state.resumeMode === 'structured') {
       return `
-        <div id="resume-sheet" class="resume-paper max-w-4xl mx-auto rounded-2xl overflow-hidden">
-          <div class="px-4 sm:px-6 py-3 border-b border-[var(--border)] bg-[var(--content)] flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[var(--muted-foreground)] resume-no-print">
-            <span>Marlon_Jr_Aberte_Software_Developer_Resume.pdf · Google Drive Source</span>
-            <a href="${RESUME_PDF_URL}" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">Open native PDF tab ↗</a>
+        <div id="${isModal ? 'resume-sheet-modal' : 'resume-sheet'}" class="resume-paper protected-media max-w-4xl mx-auto rounded-2xl overflow-hidden">
+          <div class="px-4 sm:px-6 py-3 border-b border-[var(--border)] bg-[var(--content)] flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[var(--muted-foreground)] resume-chrome">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="status-live inline-flex items-center gap-1 px-2 py-0.5 rounded font-mono text-[11px] shrink-0">${svgIcon('shieldCheck', 'w-3 h-3')}<span>PROTECTED VIEW-ONLY</span></span>
+              <span class="truncate">Marlon Jr. Aberte — Structured Curriculum Vitae</span>
+            </div>
+            ${!isModal ? `<button type="button" data-resume-open-modal="1" class="inline-flex items-center gap-1 text-[var(--link)] hover:underline cursor-pointer shrink-0">${svgIcon('maximize', 'w-3.5 h-3.5')}<span>Fullscreen zoom</span></button>` : ''}
           </div>
-          <div class="bg-[var(--content)]/40">
-            <object data="${RESUME_PDF_URL}#view=FitH" type="application/pdf" class="w-full h-[78vh] min-h-[620px] block" aria-label="Official PDF Resume of Marlon Jr. Aberte">
-              <div class="p-8 text-center space-y-3">
-                <p class="text-xs text-[var(--muted-foreground)]">Inline PDF rendering is disabled on this browser—previewing the exact page image below or download the PDF directly.</p>
-                <img src="${RESUME_IMG_URL}" alt="Official Resume of Marlon Jr. Aberte (Google Drive PDF)" class="max-w-3xl mx-auto w-full rounded-xl border border-[var(--border)] shadow-lg bg-white" />
+          <div class="p-6 sm:p-8 bg-[var(--content)]/45 space-y-6 text-sm text-[var(--foreground)]">
+            <div class="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border)] pb-5">
+              <div>
+                <h3 class="font-display text-2xl font-bold tracking-tight">Marlon Jr. Aberte</h3>
+                <p class="font-mono text-xs text-[var(--muted-foreground)] mt-1">Junior Software Developer · Full-Stack Web &amp; Applied AI Systems</p>
               </div>
-            </object>
+              <div class="text-xs font-mono text-[var(--muted-foreground)] space-y-0.5 sm:text-right">
+                <div>Bulalacao, Oriental Mindoro, Philippines</div>
+                <div>abertemarlonjr@gmail.com</div>
+                <div>github.com/Aberte-m4rlon</div>
+              </div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="space-y-2">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-[var(--muted-foreground)]">Education</div>
+                <div class="font-semibold">BS in Information Technology</div>
+                <div class="text-xs text-[var(--muted-foreground)]">Mindoro State University — Bongabong Campus (Aug 2023 – Present)</div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed pt-1">Relevant Coursework: Software Development, Database Design &amp; Management, Web Technologies, Networking, System Analysis, UI/UX Design.</p>
+              </div>
+              <div class="space-y-2">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-[var(--muted-foreground)]">Technical Stack</div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed"><strong class="text-[var(--foreground)]">Backend &amp; Data:</strong> PHP, Laravel 10, MySQL, PostgreSQL, Supabase, REST APIs, RBAC</p>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed"><strong class="text-[var(--foreground)]">Frontend &amp; Mobile:</strong> JavaScript, TypeScript, React, Vite, Tailwind CSS, Capacitor</p>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed"><strong class="text-[var(--foreground)]">Applied AI &amp; Ops:</strong> Python Computer Vision, Gemini/OpenAI/Groq APIs, Vercel, Git/GitHub</p>
+              </div>
+            </div>
+            <div class="space-y-2.5 border-t border-[var(--border)] pt-5">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-[var(--muted-foreground)]">Production &amp; Academic Systems</div>
+              <ul class="grid sm:grid-cols-2 gap-3 text-xs text-[var(--muted-foreground)]">
+                <li class="p-3 rounded-xl border border-[var(--border)] bg-[var(--card)]"><strong class="text-[var(--foreground)] block mb-0.5">ALPASFARM (alpasfarm.online)</strong>Capstone Farm ERP + Guided 8-View Livestock CV Weight Estimation. ISO/IEC 25010: 3.53/4.00.</li>
+                <li class="p-3 rounded-xl border border-[var(--border)] bg-[var(--card)]"><strong class="text-[var(--foreground)] block mb-0.5">PamTrack Safety Telemetry</strong>Real-time Mindoro commuting tracker with trip breadcrumbs, geofencing &amp; emergency alert tools.</li>
+                <li class="p-3 rounded-xl border border-[var(--border)] bg-[var(--card)]"><strong class="text-[var(--foreground)] block mb-0.5">BPLO Digital Permit System</strong>End-to-end LGU licensing workflow with treasury verification, permit issuance &amp; audit logs.</li>
+                <li class="p-3 rounded-xl border border-[var(--border)] bg-[var(--card)]"><strong class="text-[var(--foreground)] block mb-0.5">QuickStay &amp; Barangay E-Services</strong>Booking &amp; resident e-governance portals engineered for fast mobile operations and clear UX.</li>
+              </ul>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-4 text-xs font-mono text-[var(--muted-foreground)]">
+              <span>10 Verified Named Certificates + Cisco NetAcad Cyber Threat Management</span>
+              <span>Reference: Glenda C. Binay (ITS Instructor)</span>
+            </div>
           </div>
         </div>
       `;
     }
 
     return `
-      <div id="${isModal ? 'resume-sheet-modal' : 'resume-sheet'}" class="resume-paper max-w-4xl mx-auto rounded-2xl overflow-hidden">
+      <div id="${isModal ? 'resume-sheet-modal' : 'resume-sheet'}" class="resume-paper protected-media max-w-4xl mx-auto rounded-2xl overflow-hidden">
         ${!isModal ? `
           <div class="px-4 sm:px-6 py-3 border-b border-[var(--border)] bg-[var(--content)] flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[var(--muted-foreground)] resume-chrome">
             <div class="flex items-center gap-2 min-w-0">
-              <span class="status-live px-2 py-0.5 rounded font-mono text-[11px] shrink-0">GOOGLE DRIVE PDF</span>
-              <span class="truncate">Marlon_Jr_Aberte_Software_Developer_Resume.pdf (1 page · 128 KB)</span>
+              <span class="status-live inline-flex items-center gap-1 px-2 py-0.5 rounded font-mono text-[11px] shrink-0">${svgIcon('shieldCheck', 'w-3 h-3')}<span>PROTECTED VIEW-ONLY</span></span>
+              <span class="truncate">Marlon Jr. Aberte — Curriculum Vitae (View-Only)</span>
             </div>
-            <button type="button" data-resume-open-modal="1" class="text-[var(--link)] hover:underline cursor-pointer shrink-0">Click page to zoom ⤢</button>
+            <button type="button" data-resume-open-modal="1" class="inline-flex items-center gap-1 text-[var(--link)] hover:underline cursor-pointer shrink-0">${svgIcon('maximize', 'w-3.5 h-3.5')}<span>Click page to zoom</span></button>
           </div>
         ` : ''}
         <div class="p-3 sm:p-6 bg-[var(--content)]/45">
-          <div ${!isModal ? 'data-resume-open-modal="1" data-cursor="ZOOM ⤢"' : ''}
-               class="max-w-3xl mx-auto rounded-xl overflow-hidden border border-[var(--card-border)] shadow-xl bg-white ${!isModal ? 'cursor-zoom-in transition-transform duration-200 hover:scale-[1.005]' : ''}">
+          <div ${!isModal ? 'data-resume-open-modal="1" data-cursor="ZOOM"' : ''}
+               class="relative max-w-3xl mx-auto rounded-xl overflow-hidden border border-[var(--card-border)] shadow-xl bg-white ${!isModal ? 'cursor-zoom-in transition-transform duration-200 hover:scale-[1.005]' : ''}">
             <img src="${RESUME_IMG_URL}"
-                 alt="Official Resume PDF of Marlon Jr. Aberte from Google Drive"
-                 class="w-full h-auto block select-none"
+                 alt="Official Resume of Marlon Jr. Aberte (View-Only)"
+                 class="w-full h-auto block select-none pointer-events-none"
+                 draggable="false"
                  loading="eager" />
           </div>
         </div>
@@ -2981,23 +3022,6 @@ import {
     closeModalAnimated(resumeModal);
   }
 
-  function printResumePdf() {
-    if (state.resumeMode !== 'sheet') {
-      state.resumeMode = 'sheet';
-      document.querySelectorAll('[data-resume-mode]').forEach((b) => {
-        const active = b.dataset.resumeMode === 'sheet';
-        b.setAttribute('aria-selected', String(active));
-        b.classList.toggle('text-[var(--muted-foreground)]', !active);
-      });
-      renderResume();
-    }
-    if (resumeModal && !resumeModal.classList.contains('hidden')) {
-      closeResumeModal();
-    }
-    sfx.play('click');
-    setTimeout(() => window.print(), 60);
-  }
-
   resumeContainer?.addEventListener('click', (e) => {
     if (e.target.closest('[data-resume-open-modal]')) {
       openResumeModal();
@@ -3020,7 +3044,6 @@ import {
   document.getElementById('resume-fullscreen-btn')?.addEventListener('click', openResumeModal);
   document.getElementById('resume-modal-close')?.addEventListener('click', closeResumeModal);
   document.getElementById('resume-modal-backdrop')?.addEventListener('click', closeResumeModal);
-  document.getElementById('resume-modal-print')?.addEventListener('click', printResumePdf);
 
   // =========================================================================
   // 5. INTERACTIVE DEVELOPER CLI (LIVE UI CONTROL + TAB AUTOCOMPLETE)
@@ -3029,7 +3052,7 @@ import {
   const cliInput = document.getElementById('cli-input');
   const CLI_COMPLETIONS = [
     'help', 'whoami', 'education', 'certs', 'certs 1', 'certs 5',
-    'resume', 'resume open', 'resume pdf', 'resume print',
+    'resume', 'resume open', 'resume structured', 'resume sheet',
     'ls projects', 'open alpasfarm', 'open pamtrack', 'open bplo', 'open games',
     'compare alpasfarm pamtrack', 'play', 'flip',
     'demo pam', 'demo farm', 'demo arcade', 'demo lab',
@@ -3071,7 +3094,7 @@ import {
         '  whoami                  — Developer profile, location & summary',
         '  education               — Degree, university & academic reference',
         '  certs / certs <1-10>    — List credentials or open named certificate #N',
-        '  resume [open|pdf|print] — Scroll to Google Drive PDF resume, fullscreen zoom, or open PDF',
+        '  resume [open|structured|sheet] — View-only resume preview or fullscreen zoom',
         '  ls projects             — List all 6 featured repositories',
         '  open <project>          — Open interactive case study (e.g. open alpasfarm)',
         '  compare <a> <b>         — Compare 2 systems side-by-side (e.g. compare alpasfarm pamtrack)',
@@ -3128,25 +3151,30 @@ import {
     if (lower === 'resume' || lower === 'cv') {
       document.getElementById('resume')?.scrollIntoView({ behavior: 'smooth' });
       appendCliLine(trimmed, [
-        'Scrolled to Official Google Drive Resume (#resume):',
-        'File: Marlon_Jr_Aberte_Software_Developer_Resume.pdf (1 page · PDF)',
-        'Tip: Run "resume open" for fullscreen zoom or "resume pdf" to open the raw PDF tab.'
+        'Scrolled to Protected View-Only Resume (#resume).',
+        'Tip: Run "resume open" for fullscreen zoom or "resume structured" for structured view.'
       ]);
       return;
     }
     if (lower === 'resume open' || lower === 'resume modal') {
       openResumeModal();
-      appendCliLine(trimmed, ['Opened Fullscreen Google Drive Resume viewer.']);
+      appendCliLine(trimmed, ['Opened Fullscreen Protected Resume viewer.']);
       return;
     }
-    if (lower === 'resume pdf' || lower === 'resume download') {
-      window.open(RESUME_PDF_URL, '_blank', 'noopener,noreferrer');
-      appendCliLine(trimmed, ['Opened Marlon_Jr_Aberte_Software_Developer_Resume.pdf in new tab.']);
+    if (lower === 'resume structured' || lower === 'resume sheet') {
+      state.resumeMode = lower.endsWith('structured') ? 'structured' : 'sheet';
+      document.querySelectorAll('[data-resume-mode]').forEach((b) => {
+        const active = b.dataset.resumeMode === state.resumeMode;
+        b.setAttribute('aria-selected', String(active));
+        b.classList.toggle('text-[var(--muted-foreground)]', !active);
+      });
+      renderResume();
+      document.getElementById('resume')?.scrollIntoView({ behavior: 'smooth' });
+      appendCliLine(trimmed, [`Switched Resume viewer to ${state.resumeMode} mode.`]);
       return;
     }
-    if (lower === 'resume print') {
-      appendCliLine(trimmed, ['Launching print dialog for Official Google Drive Resume...']);
-      printResumePdf();
+    if (lower === 'resume pdf' || lower === 'resume download' || lower === 'resume print') {
+      appendCliLine(trimmed, ['Downloads and PDF exports are disabled on this portfolio (View-Only mode). Use "resume open" instead.']);
       return;
     }
     if (lower === 'ls projects' || lower === 'projects' || lower === 'ls') {
@@ -3466,7 +3494,7 @@ import {
         sfx.play('success');
         setInquiryStatus(
           'success',
-          `<strong>✓ Message sent to abertemarlonjr@gmail.com!</strong> Thanks, ${escapeHtml(brief.name)} — Marlon will reply to <span class="font-mono">${escapeHtml(brief.email)}</span>.`
+          `<strong class="inline-flex items-center gap-1.5">${svgIcon('check', 'w-4 h-4')}<span>Message sent to abertemarlonjr@gmail.com!</span></strong> Thanks, ${escapeHtml(brief.name)} — Marlon will reply to <span class="font-mono">${escapeHtml(brief.email)}</span>.`
         );
         document.getElementById('inquiry-form').reset();
         const rect = sendBtn.getBoundingClientRect();
@@ -3521,17 +3549,17 @@ import {
       const btn = e.target.closest('[data-reaction]');
       if (!btn) return;
       const key = btn.dataset.reaction;
-      const emoji = btn.dataset.emoji || '✨';
+      const burstLabel = btn.dataset.burst || '+1';
       reactions[key] = (reactions[key] || 0) + 1;
       try { localStorage.setItem('marlon-reactions', JSON.stringify(reactions)); } catch (_) {}
       syncReactions();
       const rect = btn.getBoundingClientRect();
-      spawnFloatingBurst(rect.left + rect.width / 2, rect.top, emoji, 4);
+      spawnFloatingBurst(rect.left + rect.width / 2, rect.top, burstLabel, 3);
       sfx.play('combo', Math.min(8, (reactions[key] % 7) + 2));
       explorer.unlock('arcade');
       if (key === 'hire') {
         fx.launchConfetti(rect.left + rect.width / 2, rect.top, 45);
-        showToast('🏆 Appreciate that! Drop a quick role note right next door.');
+        showToast('Appreciate that! Drop a quick role note right next door.');
       }
     });
   }
@@ -3563,22 +3591,16 @@ import {
       action: () => openProjectModal(p.id)
     })),
     {
-      title: 'View Official Resume (Google Drive PDF)',
-      subtitle: 'Preview Marlon_Jr_Aberte_Software_Developer_Resume.pdf or switch to PDF reader',
+      title: 'View Official Resume (View-Only)',
+      subtitle: 'Inspect Marlon Jr. Aberte Curriculum Vitae or Structured Sheet',
       tag: 'Resume',
       action: () => { document.getElementById('resume')?.scrollIntoView({ behavior: 'smooth' }); }
     },
     {
-      title: 'Open Fullscreen Resume PDF Preview',
-      subtitle: 'Inspect Marlon Jr. Aberte Google Drive PDF in fullscreen lightbox',
+      title: 'Open Fullscreen Resume Preview',
+      subtitle: 'Inspect Marlon Jr. Aberte Resume in fullscreen protected lightbox',
       tag: 'Resume',
       action: openResumeModal
-    },
-    {
-      title: 'Open / Download Resume PDF File',
-      subtitle: 'Open Marlon_Jr_Aberte_Software_Developer_Resume.pdf directly',
-      tag: 'PDF',
-      action: () => window.open(RESUME_PDF_URL, '_blank', 'noopener,noreferrer')
     },
     {
       title: 'Play Code Sprint — 20s Bug-Squash Mini-Game',
@@ -3594,7 +3616,7 @@ import {
     },
     {
       title: 'Flip 3D Holographic Developer Pass (Shortcut: F)',
-      subtitle: 'Reveal quick actions & live Say Hi 👋 wave counter',
+      subtitle: 'Reveal quick actions & live Say Hi wave counter',
       tag: 'Interactive',
       action: () => { flipDevPass(); document.getElementById('top').scrollIntoView({ behavior: 'smooth' }); }
     },
@@ -3946,4 +3968,16 @@ import {
   renderSweepViews(0);
   resizeTopologyCanvas();
   updateScrollUI();
+
+  // Protect view-only resume, certificates, and previews from right-click / drag saving
+  document.addEventListener('contextmenu', (e) => {
+    if (e.target.closest('.protected-media, #resume-sheet-container img, #resume-modal-body img, #cert-zoom-stage img, #cert-deck-stage img')) {
+      e.preventDefault();
+    }
+  });
+  document.addEventListener('dragstart', (e) => {
+    if (e.target.closest('.protected-media, img')) {
+      e.preventDefault();
+    }
+  });
 })();

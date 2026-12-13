@@ -5,6 +5,8 @@
 // Live PHT Clock & Counters · 8-Milestone Explorer Quest
 // =========================================================================
 
+import { svgIcon } from './icons.js';
+
 export const ACCENTS = ['emerald', 'cobalt', 'amber', 'plum', 'ink'];
 export const PARTICLE_MODES = ['magnetic', 'repel', 'vortex'];
 
@@ -119,7 +121,7 @@ export function createSfxEngine() {
     if (iconOn) iconOn.classList.toggle('hidden', !enabled);
     if (labBtn) {
       labBtn.setAttribute('aria-pressed', String(enabled));
-      labBtn.textContent = enabled ? '🔊 Tactile Audio FX: ON' : '🔇 Tactile Audio FX: OFF';
+      labBtn.innerHTML = `${svgIcon(enabled ? 'volume2' : 'volumeX')}<span>Tactile Audio FX: ${enabled ? 'ON' : 'OFF'}</span>`;
     }
     if (labToken) labToken.textContent = enabled ? 'active' : 'muted';
   }
@@ -460,7 +462,7 @@ export function initAmbientAndFx() {
       const btn = document.getElementById('lab-particles-toggle');
       if (btn) {
         btn.setAttribute('aria-pressed', String(particlesEnabled));
-        btn.textContent = particlesEnabled ? '✦ Constellation Field: ON' : '✦ Constellation Field: OFF';
+        btn.innerHTML = `${svgIcon('sparkles')}<span>Constellation Field: ${particlesEnabled ? 'ON' : 'OFF'}</span>`;
       }
       if (particlesEnabled) ensureLoop();
     },
@@ -705,7 +707,7 @@ export function createExplorerTracker({ sfx, launchConfetti, showToast }) {
         const done = unlocked.has(m.id);
         return `
           <li class="flex items-start gap-2 ${done ? 'text-[var(--foreground)] font-medium' : 'text-[var(--muted-foreground)]'}">
-            <span class="font-mono font-bold shrink-0" style="color: ${done ? 'var(--primary)' : 'var(--muted-foreground)'};">${done ? '✓' : '○'}</span>
+            <span class="shrink-0 mt-0.5" style="color: ${done ? 'var(--primary)' : 'var(--muted-foreground)'};">${svgIcon(done ? 'check' : 'circle', 'w-3.5 h-3.5')}</span>
             <span>${m.label}</span>
           </li>
         `;
@@ -724,7 +726,7 @@ export function createExplorerTracker({ sfx, launchConfetti, showToast }) {
     if (unlocked.size === MILESTONES.length && !celebrated) {
       celebrated = true;
       launchConfetti(window.innerWidth * 0.5, window.innerHeight * 0.45, 110);
-      showToast('★ Master Explorer Complete (8/8)! You unlocked every interactive layer.');
+      showToast('Master Explorer Complete (8/8)! You unlocked every interactive layer.');
     }
   }
 
