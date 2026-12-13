@@ -2962,7 +2962,7 @@ import {
         );
         document.getElementById('inquiry-form').reset();
         const rect = sendBtn.getBoundingClientRect();
-        fx.confetti({ x: rect.left + rect.width / 2, y: rect.top });
+        fx.launchConfetti?.(rect.left + rect.width / 2, rect.top, 80);
         showToast('Message delivered to abertemarlonjr@gmail.com!');
       }
     } catch (err) {
