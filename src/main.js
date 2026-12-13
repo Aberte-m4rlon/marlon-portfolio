@@ -2842,6 +2842,7 @@ import {
 
   function buildInquiryBrief() {
     const name = document.getElementById('inquiry-name').value.trim() || 'Prospective Collaborator';
+    const email = document.getElementById('inquiry-email')?.value.trim() || '';
     const org = document.getElementById('inquiry-org').value.trim();
     const msg = document.getElementById('inquiry-message').value.trim();
     const subject = `[${state.activeScope}] Inquiry from ${name}${org ? ' (' + org + ')' : ''}`;
@@ -2849,21 +2850,139 @@ import {
       `Hi Marlon,`,
       ``,
       `Track: ${state.activeScope}`,
-      `From: ${name}${org ? ' — ' + org : ''}`,
+      `From: ${name}${email ? ' <' + email + '>' : ''}${org ? ' — ' + org : ''}`,
       ``,
       msg || '(Add project or role details here)',
       ``,
       `Sent via your interactive portfolio.`
     ].join('\n');
-    return { subject, body };
+    return { name, email, org, msg, subject, body };
   }
 
-  document.getElementById('inquiry-form').addEventListener('submit', (e) => {
+  function setInquiryStatus(kind, htmlMsg) {
+    const box = document.getElementById('inquiry-status');
+    if (!box) return;
+    box.className = 'rounded-xl border px-3.5 py-2.5 text-xs leading-relaxed';
+    if (kind === 'success') {
+      box.classList.add('border-emerald-500/40', 'bg-emerald-500/10', 'text-[var(--foreground)]');
+    } else if (kind === 'warn') {
+      box.classList.add('border-amber-500/40', 'bg-amber-500/10', 'text-[var(--foreground)]');
+    } else {
+      box.classList.add('border-rose-500/40', 'bg-rose-500/10', 'text-[var(--foreground)]');
+    }
+    box.innerHTML = htmlMsg;
+    box.classList.remove('hidden');
+  }
+
+  async function sendViaDirectFormSubmit({ name, email, org, msg, subject }) {
+    const res = await fetch('https://formsubmit.co/ajax/abertemarlonjr@gmail.com', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      },
+      body: JSON.stringify({
+        name,
+        email,
+        organization: org || '—',
+        track: state.activeScope,
+        message: msg,
+        _replyto: email,
+        _subject: subject,
+        _template: 'table',
+        _captcha: 'false'
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    const okFlag = data.success === true || data.success === 'true';
+    const msgLower = String(data.message || '').toLowerCase();
+    if (okFlag) return { ok: true };
+    if (msgLower.includes('activation') || msgLower.includes('confirm')) {
+      return { ok: true, needsActivation: true, message: data.message };
+    }
+    throw new Error(data.message || 'Direct email service error');
+  }
+
+  document.getElementById('inquiry-form').addEventListener('submit', async (e) => {
     e.preventDefault();
+    const sendBtn = document.getElementById('inquiry-send-btn');
+    const honey = document.getElementById('inquiry-honey')?.value.trim() || '';
+    const brief = buildInquiryBrief();
+
+    if (!brief.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(brief.email)) {
+      setInquiryStatus('error', 'Please enter a valid email address so Marlon can reply to you.');
+      return;
+    }
+
+    const origLabel = sendBtn.innerHTML;
+    sendBtn.disabled = true;
+    sendBtn.innerHTML = 'Sending…';
+    sfx.play('click');
+
+    try {
+      let result = null;
+      try {
+        const apiRes = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            name: brief.name,
+            email: brief.email,
+            organization: brief.org,
+            track: state.activeScope,
+            message: brief.msg,
+            _honey: honey
+          })
+        });
+        const apiData = await apiRes.json().catch(() => ({}));
+        if (apiRes.ok && apiData.ok) {
+          result = apiData;
+        } else if (apiData.fallbackBrowser || apiRes.status >= 500 || apiRes.status === 404) {
+          result = await sendViaDirectFormSubmit(brief);
+        } else {
+          throw new Error(apiData.error || 'Could not send message');
+        }
+      } catch (err) {
+        if (String(err.message || '').includes('Please provide')) throw err;
+        result = await sendViaDirectFormSubmit(brief);
+      }
+
+      if (result.needsActivation) {
+        sfx.play('switch');
+        setInquiryStatus(
+          'warn',
+          '<strong>One-time inbox activation sent!</strong> Open <code>abertemarlonjr@gmail.com</code> and click the <strong>Activate Form</strong> link from FormSubmit once so all future messages land directly in your inbox.'
+        );
+        showToast('Check abertemarlonjr@gmail.com once to click Activate Form');
+      } else {
+        sfx.play('success');
+        setInquiryStatus(
+          'success',
+          `<strong>✓ Message sent to abertemarlonjr@gmail.com!</strong> Thanks, ${escapeHtml(brief.name)} — Marlon will reply to <span class="font-mono">${escapeHtml(brief.email)}</span>.`
+        );
+        document.getElementById('inquiry-form').reset();
+        const rect = sendBtn.getBoundingClientRect();
+        fx.confetti({ x: rect.left + rect.width / 2, y: rect.top });
+        showToast('Message delivered to abertemarlonjr@gmail.com!');
+      }
+    } catch (err) {
+      sfx.play('miss');
+      setInquiryStatus(
+        'error',
+        `Automatic send could not reach the mail relay (${escapeHtml(err.message)}). Click <strong>Open Mail App ↗</strong> or <strong>Copy Brief</strong> below.`
+      );
+      showToast('Relay unavailable — try Open Mail App ↗ or Copy Brief');
+    } finally {
+      sendBtn.disabled = false;
+      sendBtn.innerHTML = origLabel;
+    }
+  });
+
+  document.getElementById('inquiry-mailto-btn').addEventListener('click', () => {
     const { subject, body } = buildInquiryBrief();
     const url = `mailto:abertemarlonjr@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     window.open(url, '_blank');
-    sfx.play('success');
+    sfx.play('click');
     showToast('Opening your email client with the pre-filled brief');
   });
 

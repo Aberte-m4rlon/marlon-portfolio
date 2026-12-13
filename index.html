@@ -1138,8 +1138,8 @@
         <div class="lg:col-span-7 min-w-0">
           <form id="inquiry-form" class="surface-elevated spotlight-card rounded-2xl p-6 sm:p-7 space-y-5">
             <div>
-              <h3 class="text-base font-bold tracking-tight text-[var(--foreground)]">Quick Project / Role Inquiry</h3>
-              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Select a track and compose a structured message you can launch via email or copy instantly.</p>
+              <h3 class="text-base font-bold tracking-tight text-[var(--foreground)]">Send a Direct Email</h3>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Select a track and send your message straight to <span class="font-mono text-[var(--foreground)]">abertemarlonjr@gmail.com</span> — or launch in your mail app.</p>
             </div>
 
             <div>
@@ -1155,28 +1155,40 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
                 <label for="inquiry-name" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1.5">Your Name</label>
-                <input id="inquiry-name" type="text" required placeholder="Alex Rivera"
+                <input id="inquiry-name" name="name" type="text" required placeholder="Alex Rivera"
                        class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus-ring" />
               </div>
               <div>
-                <label for="inquiry-org" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1.5">Company / Organization (optional)</label>
-                <input id="inquiry-org" type="text" placeholder="Tech Company, Studio, or LGU"
+                <label for="inquiry-email" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1.5">Your Email (for reply)</label>
+                <input id="inquiry-email" name="email" type="email" required placeholder="you@company.com"
                        class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus-ring" />
               </div>
             </div>
 
             <div>
+              <label for="inquiry-org" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1.5">Company / Organization (optional)</label>
+              <input id="inquiry-org" name="organization" type="text" placeholder="Tech Company, Studio, or LGU"
+                     class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus-ring" />
+              <input id="inquiry-honey" name="_honey" type="text" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+            </div>
+
+            <div>
               <label for="inquiry-message" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1.5">What are we building or hiring for?</label>
-              <textarea id="inquiry-message" rows="3" required placeholder="Share your role details, timeline, or tech stack..."
+              <textarea id="inquiry-message" name="message" rows="3" required placeholder="Share your role details, timeline, or tech stack..."
                         class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus-ring resize-y"></textarea>
             </div>
 
+            <div id="inquiry-status" role="status" aria-live="polite" class="hidden rounded-xl border px-3.5 py-2.5 text-xs leading-relaxed"></div>
+
             <div class="flex flex-wrap items-center gap-3 pt-1">
-              <button type="submit" id="inquiry-mailto-btn" class="btn-primary magnetic-btn px-5 py-2.5 rounded-xl text-xs font-semibold cursor-pointer focus-ring">
-                Open in Email Client
+              <button type="submit" id="inquiry-send-btn" class="btn-primary magnetic-btn px-5 py-2.5 rounded-xl text-xs font-semibold cursor-pointer focus-ring">
+                Send Message ✉
+              </button>
+              <button type="button" id="inquiry-mailto-btn" class="btn-secondary px-4 py-2.5 rounded-xl text-xs font-medium cursor-pointer focus-ring">
+                Open Mail App ↗
               </button>
               <button type="button" id="inquiry-copy-btn" class="btn-secondary px-4 py-2.5 rounded-xl text-xs font-medium cursor-pointer focus-ring">
-                Copy Formatted Brief
+                Copy Brief
               </button>
             </div>
           </form>
