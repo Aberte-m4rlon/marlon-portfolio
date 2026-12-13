@@ -1012,67 +1012,47 @@
       </div>
     </section>
 
-    <!-- INTERACTIVE RESUME / CURRICULUM VITAE SECTION -->
+    <!-- OFFICIAL GOOGLE DRIVE RESUME SECTION -->
     <section id="resume" aria-labelledby="resume-heading" class="py-14 sm:py-20 border-b border-[var(--border)] scroll-mt-16 reveal">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7 resume-chrome">
         <div class="space-y-1.5">
-          <p class="font-mono text-xs uppercase tracking-widest text-[var(--muted-foreground)]">05 / Curriculum Vitae</p>
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--muted-foreground)]">05 / Curriculum Vitae · Google Drive PDF</p>
           <h2 id="resume-heading" class="section-title text-2xl sm:text-4xl font-extrabold text-[var(--foreground)]">
-            Interactive <span class="editorial-italic font-normal">Resume</span>
+            Official <span class="editorial-italic font-normal">Resume</span>
           </h2>
           <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-2xl">
-            Click any project row or credential inside the sheet to inspect its live preview, filter by role track, switch to ATS plain text, or print cleanly to PDF.
+            Original <span class="font-mono text-[var(--foreground)]">Marlon_Jr_Aberte_Software_Developer_Resume.pdf</span> sourced directly from Google Drive—preview the real document live, zoom fullscreen, or download the PDF.
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <div class="inline-flex rounded-xl border border-[var(--border)] p-0.5 bg-[var(--content)]" role="tablist" aria-label="Resume view format">
+          <div class="inline-flex rounded-xl border border-[var(--border)] p-0.5 bg-[var(--content)]" role="tablist" aria-label="Resume viewer mode">
             <button id="resume-mode-sheet" type="button" data-resume-mode="sheet" role="tab" aria-selected="true"
                     class="tab-pill px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer focus-ring">
-              Formatted Sheet
+              📄 Page Preview
             </button>
-            <button id="resume-mode-ats" type="button" data-resume-mode="ats" role="tab" aria-selected="false"
+            <button id="resume-mode-embed" type="button" data-resume-mode="embed" role="tab" aria-selected="false"
                     class="tab-pill px-3 py-1.5 rounded-lg text-xs font-medium text-[var(--muted-foreground)] cursor-pointer focus-ring">
-              ATS Plain Text
+              📑 Interactive PDF
             </button>
           </div>
 
-          <button id="resume-copy-btn" type="button" data-cursor="COPY"
-                  class="btn-secondary px-3.5 py-2 rounded-xl text-xs font-medium cursor-pointer focus-ring inline-flex items-center gap-1.5">
-            ⎘ Copy Text
-          </button>
-          <button id="resume-fullscreen-btn" type="button" data-cursor="EXPAND"
+          <button id="resume-fullscreen-btn" type="button" data-cursor="ZOOM ⤢"
                   class="btn-secondary px-3.5 py-2 rounded-xl text-xs font-medium cursor-pointer focus-ring inline-flex items-center gap-1.5">
             ⤢ Fullscreen
           </button>
-          <button id="resume-print-btn" type="button" data-cursor="PDF"
-                  class="btn-primary magnetic-btn px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer focus-ring inline-flex items-center gap-1.5">
-            🖨 Print / Save PDF
-          </button>
+          <a id="resume-open-pdf-btn" href="/resume/Marlon_Jr_Aberte_Software_Developer_Resume.pdf" target="_blank" rel="noopener noreferrer" data-cursor="OPEN ↗"
+             class="btn-secondary px-3.5 py-2 rounded-xl text-xs font-medium focus-ring inline-flex items-center gap-1.5">
+            Open PDF ↗
+          </a>
+          <a id="resume-download-btn" href="/resume/Marlon_Jr_Aberte_Software_Developer_Resume.pdf" download="Marlon_Jr_Aberte_Software_Developer_Resume.pdf" data-cursor="DOWNLOAD"
+             class="btn-primary magnetic-btn px-4 py-2 rounded-xl text-xs font-semibold focus-ring inline-flex items-center gap-1.5">
+            ⬇ Download PDF
+          </a>
         </div>
       </div>
 
-      <!-- Role Focus Highlighter -->
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-5 resume-chrome">
-        <div id="resume-focus-bar" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Tailor resume highlight focus">
-          <span class="font-mono text-xs text-[var(--muted-foreground)] mr-1">Highlight Focus:</span>
-          <button type="button" data-resume-focus="all" role="tab" aria-selected="true"
-                  class="tab-pill px-3 py-1.5 rounded-xl border border-[var(--border)] text-xs font-medium cursor-pointer focus-ring">
-            Full-Stack Overview
-          </button>
-          <button type="button" data-resume-focus="civic" role="tab" aria-selected="false"
-                  class="tab-pill px-3 py-1.5 rounded-xl border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">
-            PHP / Laravel &amp; Civic Tech
-          </button>
-          <button type="button" data-resume-focus="ai" role="tab" aria-selected="false"
-                  class="tab-pill px-3 py-1.5 rounded-xl border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">
-            AI, Vision &amp; React/TS
-          </button>
-        </div>
-        <span class="font-mono text-xs text-[var(--muted-foreground)]">100% Verified Portfolio Data · Letter / A4 Print Ready</span>
-      </div>
-
-      <!-- Rendered Resume Document -->
+      <!-- Rendered Real Google Drive PDF Preview / Reader -->
       <div id="resume-sheet-container" aria-live="polite"></div>
     </section>
 
@@ -1353,9 +1333,13 @@
           <span class="font-mono text-xs uppercase tracking-wider text-[var(--muted-foreground)]">Curriculum Vitae · Reader Mode</span>
           <h3 id="resume-modal-title" class="text-base sm:text-lg font-bold tracking-tight text-[var(--foreground)]">Marlon Jr. Aberte — Software Developer Resume</h3>
         </div>
-        <div class="flex items-center gap-2">
-          <button id="resume-modal-copy" type="button" class="btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer focus-ring">⎘ Copy Text</button>
-          <button id="resume-modal-print" type="button" class="btn-primary px-3.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer focus-ring">🖨 Print / PDF</button>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="/resume/Marlon_Jr_Aberte_Software_Developer_Resume.pdf" target="_blank" rel="noopener noreferrer"
+             class="btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium focus-ring">Open PDF ↗</a>
+          <button id="resume-modal-print" type="button"
+                  class="btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer focus-ring">🖨 Print</button>
+          <a href="/resume/Marlon_Jr_Aberte_Software_Developer_Resume.pdf" download="Marlon_Jr_Aberte_Software_Developer_Resume.pdf"
+             class="btn-primary px-3.5 py-1.5 rounded-xl text-xs font-semibold focus-ring">⬇ Download PDF</a>
           <button id="resume-modal-close" type="button" aria-label="Close fullscreen resume"
                   class="btn-secondary p-2 rounded-xl cursor-pointer shrink-0 focus-ring">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
