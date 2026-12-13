@@ -316,7 +316,6 @@ import {
     activeCertIndex: -1,
     activeCapability: 'frontend',
     certFilter: 'gallery',
-    certView: 'grid', // 'grid' | 'deck'
     deckIndex: 0,
     activeScope: 'Junior Developer Role',
     pamOrigin: 'Bongabong',
@@ -2434,7 +2433,7 @@ import {
     const verifiedOnly = items.filter((c) => !c.image);
 
     countEl.textContent = filter === 'gallery'
-      ? `Showing all ${withPreview.length} named certificates (Marlon Jr. Aberte) · ${state.certView === 'deck' ? 'Drag or click stack cards' : 'Click any card to inspect full-screen'}`
+      ? `Showing all ${withPreview.length} named certificates (Marlon Jr. Aberte) · Drag or click stack cards`
       : `Showing ${items.length} credentials (${withPreview.length} named certificate ${withPreview.length === 1 ? 'preview' : 'previews'})`;
 
     let html = '';
@@ -2458,29 +2457,7 @@ import {
     }
 
     if (withPreview.length) {
-      if (state.certView === 'deck') {
-        html += renderCertDeck(withPreview);
-      } else {
-        html += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">` + withPreview.map((c) => `
-          <button type="button" data-open-cert="${c.id}" data-cursor="ZOOM"
-                  class="surface-subtle spotlight-card tilt-card interactive-card rounded-xl overflow-hidden text-left cursor-pointer focus-ring group flex flex-col">
-            <div class="relative aspect-[1.41/1] w-full overflow-hidden bg-white border-b border-[var(--border)] flex items-center justify-center">
-              <img src="${c.image}" alt="${escapeHtml(c.title)}" loading="lazy"
-                   class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.03]" />
-              <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-black/65 backdrop-blur-sm text-white font-mono text-xs opacity-90 group-hover:opacity-100">
-                Inspect ↗
-              </span>
-            </div>
-            <div class="p-3 space-y-1 flex-1 flex flex-col justify-between">
-              <div class="text-xs font-semibold text-[var(--foreground)] leading-snug line-clamp-2">${escapeHtml(c.title)}</div>
-              <div class="flex items-center justify-between gap-2 pt-1 text-xs font-mono text-[var(--muted-foreground)]">
-                <span class="truncate">${escapeHtml(c.category)}</span>
-                <span class="shrink-0">${escapeHtml(c.date)}</span>
-              </div>
-            </div>
-          </button>
-        `).join('') + `</div>`;
-      }
+      html += renderCertDeck(withPreview);
     }
 
     listEl.innerHTML = html;
@@ -2490,14 +2467,13 @@ import {
   let deckDragStartX = null;
 
   document.getElementById('certs-list').addEventListener('pointerdown', (e) => {
-    if (state.certView !== 'deck') return;
     if (e.target.closest('#cert-deck-stage')) {
       deckDragStartX = e.clientX;
     }
   });
 
   document.getElementById('certs-list').addEventListener('pointerup', (e) => {
-    if (state.certView !== 'deck' || deckDragStartX === null) return;
+    if (deckDragStartX === null) return;
     const dx = e.clientX - deckDragStartX;
     deckDragStartX = null;
     if (Math.abs(dx) > 42 && currentDeckCerts.length > 1) {
@@ -2534,23 +2510,6 @@ import {
     const card = e.target.closest('[data-open-cert]');
     if (!card) return;
     openCertModal(card.dataset.openCert);
-  });
-
-  document.getElementById('cert-view-grid').addEventListener('click', () => {
-    state.certView = 'grid';
-    document.getElementById('cert-view-grid').setAttribute('aria-pressed', 'true');
-    document.getElementById('cert-view-deck').setAttribute('aria-pressed', 'false');
-    sfx.play('click');
-    renderCredentials();
-  });
-  document.getElementById('cert-view-deck').addEventListener('click', () => {
-    state.certView = 'deck';
-    state.deckIndex = 0;
-    document.getElementById('cert-view-grid').setAttribute('aria-pressed', 'false');
-    document.getElementById('cert-view-deck').setAttribute('aria-pressed', 'true');
-    sfx.play('switch');
-    explorer.unlock('cert');
-    renderCredentials();
   });
 
   document.getElementById('cert-filters').addEventListener('click', (e) => {
@@ -3002,13 +2961,9 @@ import {
     },
     {
       title: 'Inspect 3D Certificate Stack (10 Named Certificates)',
-      subtitle: 'Switch certificates to interactive 3D swipeable stack',
+      subtitle: 'Jump to the interactive 3D swipeable certificate stack',
       tag: 'Interactive',
       action: () => {
-        state.certView = 'deck';
-        document.getElementById('cert-view-grid').setAttribute('aria-pressed', 'false');
-        document.getElementById('cert-view-deck').setAttribute('aria-pressed', 'true');
-        renderCredentials();
         explorer.unlock('cert');
         document.getElementById('background').scrollIntoView({ behavior: 'smooth' });
       }

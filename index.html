@@ -957,19 +957,14 @@
           </div>
         </div>
 
-        <!-- Right Column: Visual Real Certificate Gallery (Grid + 3D Interactive Stack!) -->
+        <!-- Right Column: Visual Real Certificate Gallery (3D Interactive Stack) -->
         <div class="lg:col-span-7 surface-elevated rounded-2xl p-5 sm:p-6 space-y-4 min-w-0">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 class="text-base font-bold tracking-tight text-[var(--foreground)]">Official Certificates &amp; Credentials</h3>
-              <p id="certs-count-label" class="text-xs text-[var(--muted-foreground)] mt-0.5">Showing all 10 named certificates (Marlon Jr. Aberte) · Click any card to inspect full-screen</p>
+              <p id="certs-count-label" class="text-xs text-[var(--muted-foreground)] mt-0.5">Showing all 10 named certificates (Marlon Jr. Aberte) · Drag or click stack cards</p>
             </div>
-            <div class="inline-flex rounded-xl border border-[var(--border)] p-0.5 bg-[var(--content)] shrink-0" role="group" aria-label="Certificate layout">
-              <button id="cert-view-grid" type="button" aria-pressed="true"
-                      class="tab-pill px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer focus-ring">Grid</button>
-              <button id="cert-view-deck" type="button" aria-pressed="false"
-                      class="tab-pill px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer focus-ring">3D Stack</button>
-            </div>
+            <span class="chip-tint px-2.5 py-1 rounded-xl font-mono text-xs shrink-0">3D Stack</span>
           </div>
 
           <div id="cert-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Filter certifications">
