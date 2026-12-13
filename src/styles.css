@@ -116,6 +116,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
   font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
@@ -124,7 +125,7 @@ body {
   color: var(--foreground);
   font-size: 14px;
   line-height: 1.65;
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
   transition: background-color 260ms ease, color 260ms ease;
 }
@@ -149,14 +150,14 @@ body {
   z-index: 70;
 }
 
-/* Soft ambient atmospheric wash behind hero with gentle motion */
+/* Soft ambient atmospheric wash behind hero with gentle GPU motion */
 @keyframes ambientDrift {
   0%, 100% {
-    transform: translate3d(0, var(--scroll-wash-y, 0px), 0) scale(1);
+    transform: translate3d(0, 0, 0) scaleY(1);
     opacity: 0.92;
   }
   50% {
-    transform: translate3d(0, calc(var(--scroll-wash-y, 0px) + 14px), 0) scale(1.06);
+    transform: translate3d(0, 14px, 0) scaleY(1.06);
     opacity: 1;
   }
 }
@@ -164,26 +165,35 @@ body {
   position: fixed;
   inset: 0 0 auto 0;
   height: 580px;
+  overflow: hidden;
   pointer-events: none;
   z-index: 0;
-  will-change: transform, opacity;
+  will-change: transform;
+}
+.ambient-hero-wash::before {
+  content: "";
+  position: absolute;
+  inset: 0;
   background: radial-gradient(
     ellipse 78% 58% at 50% -12%,
     color-mix(in srgb, var(--primary) 18%, transparent) 0%,
     transparent 74%
   );
-  transition: background 320ms ease;
+  will-change: transform, opacity;
   animation: ambientDrift 11s ease-in-out infinite;
 }
 
-/* Whisper-soft tactile paper/film micro-grain */
+/* Whisper-soft tactile micro-grain (composited without SVG feTurbulence overhead) */
 .grain-overlay {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 1;
-  opacity: 0.028;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  contain: strict;
+  will-change: transform;
+  opacity: 0.025;
+  background-image: radial-gradient(currentColor 0.55px, transparent 0.55px);
+  background-size: 4px 4px;
 }
 
 header, main, footer {
@@ -191,76 +201,17 @@ header, main, footer {
   z-index: 2;
 }
 
-/* Tactile Magnetic Cursor Ring (Desktop fine pointer only) */
-#cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 28px;
-  height: 28px;
-  border-radius: 999px;
-  border: 1.5px solid color-mix(in srgb, var(--primary) 55%, transparent);
-  background-color: color-mix(in srgb, var(--primary) 6%, transparent);
-  pointer-events: none;
-  z-index: 65;
-  opacity: 0;
-  transform: translate3d(-100px, -100px, 0);
-  transition: width 200ms cubic-bezier(0.22, 1, 0.36, 1),
-              height 200ms cubic-bezier(0.22, 1, 0.36, 1),
-              opacity 220ms ease,
-              background-color 200ms ease,
-              border-color 200ms ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-#cursor-ring.is-visible {
-  opacity: 1;
-}
-#cursor-ring.is-active {
-  width: 46px;
-  height: 46px;
-  border-color: var(--primary);
-  background-color: color-mix(in srgb, var(--primary) 13%, transparent);
-}
-#cursor-ring.has-label {
-  width: auto;
-  min-width: 72px;
-  height: 28px;
-  padding: 0 11px;
-  background-color: var(--primary);
-  border-color: var(--primary);
-  box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--primary) 65%, transparent);
-}
-#cursor-label {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--primary-foreground);
-  white-space: nowrap;
-  display: none;
-}
-#cursor-ring.has-label #cursor-label {
-  display: inline;
-}
-
-@media (max-width: 767px), (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-  #cursor-ring {
-    display: none !important;
-  }
-}
-
-/* Reading scroll progress hairline */
+/* Reading scroll progress hairline (pure GPU transform) */
 #scroll-progress {
   position: absolute;
   left: 0;
   bottom: -1px;
   height: 2px;
-  width: 0%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
   background: linear-gradient(90deg, var(--primary), color-mix(in srgb, var(--primary) 60%, var(--chart-2)));
-  transition: width 70ms linear;
 }
 
 /* Tactile layered surfaces */
@@ -285,17 +236,17 @@ header, main, footer {
 }
 
 .nav-glass {
-  background-color: color-mix(in srgb, var(--background) 80%, transparent);
-  backdrop-filter: blur(18px) saturate(145%);
-  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  background-color: color-mix(in srgb, var(--background) 84%, transparent);
+  backdrop-filter: blur(12px) saturate(135%);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
   border-bottom: 1px solid var(--border);
 }
 
 /* Floating Bottom Interactive Dock */
 .dock-glass {
-  background-color: color-mix(in srgb, var(--card) 84%, transparent);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  background-color: color-mix(in srgb, var(--card) 86%, transparent);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
   border: 1px solid color-mix(in srgb, var(--card-border) 88%, var(--primary) 12%);
   box-shadow:
     0 1px 0 color-mix(in srgb, #ffffff 18%, transparent) inset,
@@ -603,19 +554,17 @@ header, main, footer {
 @keyframes heroEnter {
   from {
     opacity: 0;
-    transform: translate3d(0, 18px, 0);
-    filter: blur(4px);
+    transform: translate3d(0, 16px, 0);
   }
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
-    filter: blur(0);
   }
 }
 .hero-stagger {
   opacity: 0;
-  animation: heroEnter 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  animation-delay: calc(var(--stagger, 0) * 85ms);
+  animation: heroEnter 640ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(var(--stagger, 0) * 75ms);
 }
 
 /* Gentle continuous hover levitation on Hero visual showcase card (pauses on hover) */
@@ -628,6 +577,7 @@ header, main, footer {
   }
 }
 .hero-float {
+  will-change: transform;
   animation: heroFloatSoft 6.4s ease-in-out infinite;
 }
 .hero-float:hover {
@@ -637,9 +587,9 @@ header, main, footer {
 /* Smooth staggered scroll reveals */
 .reveal {
   opacity: 0;
-  transform: translate3d(0, 20px, 0);
-  transition: opacity 640ms cubic-bezier(0.16, 1, 0.3, 1),
-              transform 640ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 580ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 580ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .reveal.is-visible {
   opacity: 1;
@@ -647,10 +597,10 @@ header, main, footer {
 }
 .reveal .reveal-child {
   opacity: 0;
-  transform: translate3d(0, 14px, 0) scale(0.985);
-  transition: opacity 560ms cubic-bezier(0.16, 1, 0.3, 1),
-              transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: calc(var(--child-i, 0) * 75ms);
+  transform: translate3d(0, 12px, 0) scale(0.988);
+  transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--child-i, 0) * 65ms);
 }
 .reveal.is-visible .reveal-child {
   opacity: 1;
@@ -676,6 +626,7 @@ header, main, footer {
 
 @media (prefers-reduced-motion: reduce) {
   .ambient-hero-wash,
+  .ambient-hero-wash::before,
   .hero-stagger,
   .hero-float,
   .holo-foil::before,
@@ -690,7 +641,6 @@ header, main, footer {
   .metric-bar-fill {
     opacity: 1 !important;
     transform: none !important;
-    filter: none !important;
     transition: none !important;
   }
 }
@@ -944,10 +894,6 @@ input[type="range"] {
   width: clamp(300px, 34vw, 372px);
   flex: 0 0 auto;
   will-change: transform;
-  transform: translate3d(var(--lag-x, 0px), var(--lag-y, 0px), 0)
-             skewX(var(--lag-skew, 0deg))
-             rotate(var(--lag-rot, 0deg))
-             scale(var(--lag-scale, 1));
   transition: border-color 220ms ease, box-shadow 260ms ease;
 }
 .project-stream-card.is-entering {
@@ -961,13 +907,16 @@ input[type="range"] {
     0 1px 0 color-mix(in srgb, var(--foreground) 8%, transparent) inset,
     0 24px 48px -22px color-mix(in srgb, var(--primary) 34%, transparent);
 }
+.project-stream-card .stream-preview-zoom {
+  will-change: transform;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.project-stream-card:hover .stream-preview-zoom {
+  transform: scale(1.045);
+}
 .project-stream-card .stream-preview-img {
   will-change: transform;
-  transform: translate3d(var(--img-lag, 0px), 0, 0) scale(1.04);
-  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.project-stream-card:hover .stream-preview-img {
-  transform: translate3d(var(--img-lag, 0px), 0, 0) scale(1.08);
+  transform: translate3d(0, 0, 0) scale(1.06);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1025,7 +974,6 @@ input[type="range"] {
   }
   #ambient-canvas,
   #fx-canvas,
-  #cursor-ring,
   .ambient-hero-wash,
   .grain-overlay,
   header,
@@ -1161,20 +1109,15 @@ input[type="range"] {
 
 .hero-orbital-aura {
   position: absolute;
-  inset: 4px;
-  border-radius: 1.75rem;
+  inset: 0;
+  border-radius: 2rem;
   z-index: 0;
   background:
-    radial-gradient(65% 55% at 22% 18%, color-mix(in srgb, var(--primary) 26%, transparent), transparent 70%),
-    radial-gradient(60% 60% at 84% 82%, color-mix(in srgb, #14b8a6 22%, transparent), transparent 72%);
-  filter: blur(26px);
-  opacity: 0.78;
+    radial-gradient(62% 54% at 24% 20%, color-mix(in srgb, var(--primary) 22%, transparent), transparent 74%),
+    radial-gradient(58% 58% at 82% 80%, color-mix(in srgb, #14b8a6 18%, transparent), transparent 76%);
+  opacity: 0.85;
   will-change: transform;
   animation: heroOrbitalDrift 9s ease-in-out infinite;
-}
-
-.project-stream-card {
-  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {

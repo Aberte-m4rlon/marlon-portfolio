@@ -73,16 +73,18 @@ export function initKineticMarquee({ onPickTech, sfx }) {
   }, { passive: true });
 
   let lastTs = performance.now();
+  let curBaseSpeed = 0.68;
   function animate(ts = performance.now()) {
-    const dt = Math.min(2.2, Math.max(0.4, (ts - lastTs) / 16.67));
+    const dt = Math.min(2.2, Math.max(0.25, (ts - lastTs) / 16.67));
     lastTs = ts;
     if (visible && !document.hidden) {
-      const baseSpeed = hovered ? 0.16 : 0.68;
+      const targetSpeed = hovered ? 0.14 : 0.68;
+      curBaseSpeed += (targetSpeed - curBaseSpeed) * Math.min(1, 0.14 * dt);
       scrollBoost *= Math.pow(0.92, dt);
-      offset += direction * (baseSpeed + scrollBoost) * dt;
+      offset += direction * (curBaseSpeed + scrollBoost) * dt;
       if (offset <= -halfWidth) offset += halfWidth;
       if (offset > 0) offset -= halfWidth;
-      track.style.transform = `translate3d(${offset.toFixed(1)}px, 0, 0)`;
+      track.style.transform = `translate3d(${offset.toFixed(2)}px, 0, 0)`;
     }
     requestAnimationFrame(animate);
   }

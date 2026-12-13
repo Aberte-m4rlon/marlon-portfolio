@@ -963,11 +963,13 @@ import {
               class="relative block w-full overflow-hidden border-b border-[var(--border)] bg-[var(--content)] text-left cursor-pointer focus-ring group/preview"
               aria-label="Inspect live preview for ${escapeHtml(p.name)}">
         <div class="aspect-[16/10] w-full overflow-hidden">
-          <img src="${p.previewImg}" alt="Real website preview of ${escapeHtml(p.name)}" loading="eager" draggable="false"
-               class="stream-preview-img w-full h-full object-cover object-top" />
+          <div class="stream-preview-zoom w-full h-full">
+            <img src="${p.previewImg}" alt="Real website preview of ${escapeHtml(p.name)}" loading="eager" draggable="false"
+                 class="stream-preview-img w-full h-full object-cover object-top" />
+          </div>
         </div>
         <div class="absolute inset-x-0 bottom-0 p-2.5 flex items-center justify-between gap-2 bg-gradient-to-t from-black/75 via-black/30 to-transparent">
-          <span class="px-2 py-0.5 rounded-lg bg-black/65 backdrop-blur-md text-white font-mono text-[11px] border border-white/15">
+          <span class="px-2 py-0.5 rounded-lg bg-black/80 text-white font-mono text-[11px] border border-white/15">
             ${p.iframeAllowed ? 'Live Capture + Embed' : 'Real Live Capture'}
           </span>
           <span class="px-2.5 py-0.5 rounded-lg bg-white/95 text-neutral-900 font-semibold text-[11px] shadow-sm transition-transform duration-200 group-hover/preview:translate-x-0.5">
@@ -1243,7 +1245,7 @@ import {
 
     let lastTs = performance.now();
     function tickProjectStream(ts) {
-      const dt = Math.min(2.2, Math.max(0.35, (ts - lastTs) / 16.67));
+      const dt = Math.min(2.2, Math.max(0.25, (ts - lastTs) / 16.67));
       lastTs = ts;
 
       if (!document.hidden && streamState.visible && state.viewMode !== 'list' && streamState.trackEl && streamState.cards.length) {
@@ -1253,7 +1255,7 @@ import {
 
         if (half > 0) {
           const target = (streamState.auto && !streamState.hovered && !streamState.dragging) ? -0.68 : 0;
-          streamState.velocity += (target - streamState.velocity) * 0.065 * dt;
+          streamState.velocity += (target - streamState.velocity) * Math.min(1, 0.065 * dt);
           streamState.impulse *= Math.pow(0.91, dt);
           if (Math.abs(streamState.impulse) < 0.01) streamState.impulse = 0;
 
@@ -1272,7 +1274,7 @@ import {
             if (card.classList.contains('is-entering')) continue;
             const prevLag = streamState.cardLagVels[i] || 0;
             const followRate = Math.max(0.045, 0.16 - (i % 6) * 0.018);
-            const lagVel = prevLag + (totalVel - prevLag) * followRate * dt;
+            const lagVel = prevLag + (totalVel - prevLag) * Math.min(1, followRate * dt);
             streamState.cardLagVels[i] = lagVel;
 
             const waveY = Math.sin(ts * 0.0021 - i * 0.65) * 4.5;
@@ -1283,7 +1285,7 @@ import {
 
             card.style.transform = `translate3d(${lagX.toFixed(2)}px, ${waveY.toFixed(2)}px, 0) skewX(${lagSkew.toFixed(2)}deg) rotate(${lagRot.toFixed(2)}deg)`;
             const img = streamState.cardImgs?.[i];
-            if (img) img.style.setProperty('--img-lag', `${imgLag.toFixed(2)}px`);
+            if (img) img.style.transform = `translate3d(${imgLag.toFixed(2)}px, 0, 0) scale(1.06)`;
           }
         }
       }
@@ -3714,43 +3716,60 @@ import {
   // =========================================================================
   const scrollBar = document.getElementById('scroll-progress');
   const floatingDock = document.getElementById('floating-dock');
+  const heroWashEl = document.querySelector('.ambient-hero-wash');
   const navLinks = Array.from(document.querySelectorAll('[data-nav-section]'));
   const dockLinks = Array.from(document.querySelectorAll('[data-dock-section]'));
   const trackedSections = navLinks
     .map((el) => ({ el, section: document.getElementById(el.dataset.navSection) }))
     .filter((x) => x.section);
 
+  let lastDockHidden = null;
+  let lastActiveId = null;
+  let scrollRaf = 0;
+
   function updateScrollUI() {
+    scrollRaf = 0;
+    const sy = window.scrollY;
     const doc = document.documentElement;
     const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
-    const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
-    if (scrollBar) scrollBar.style.width = `${pct.toFixed(1)}%`;
+    const ratio = Math.min(1, Math.max(0, sy / maxScroll));
+    if (scrollBar) scrollBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
 
-    if (!prefersReducedMotion) {
-      const washShift = Math.max(-96, -window.scrollY * 0.08);
-      document.documentElement.style.setProperty('--scroll-wash-y', `${washShift.toFixed(1)}px`);
+    if (!prefersReducedMotion && heroWashEl) {
+      const washShift = Math.max(-96, -sy * 0.08);
+      heroWashEl.style.transform = `translate3d(0, ${washShift.toFixed(1)}px, 0)`;
     }
 
-    if (floatingDock) {
-      floatingDock.classList.toggle('dock-hidden', window.scrollY < 320);
+    const dockHidden = sy < 320;
+    if (floatingDock && dockHidden !== lastDockHidden) {
+      lastDockHidden = dockHidden;
+      floatingDock.classList.toggle('dock-hidden', dockHidden);
     }
 
     let currentId = '';
     const offset = 150;
-    for (const item of trackedSections) {
+    for (let i = 0; i < trackedSections.length; i++) {
+      const item = trackedSections[i];
       if (item.section.getBoundingClientRect().top <= offset) {
         currentId = item.section.id;
       }
     }
-    navLinks.forEach((link) => {
-      link.setAttribute('data-active', String(link.dataset.navSection === currentId));
-    });
-    dockLinks.forEach((link) => {
-      link.setAttribute('data-active', String(link.dataset.dockSection === currentId));
-    });
+    if (currentId !== lastActiveId) {
+      lastActiveId = currentId;
+      navLinks.forEach((link) => {
+        link.setAttribute('data-active', String(link.dataset.navSection === currentId));
+      });
+      dockLinks.forEach((link) => {
+        link.setAttribute('data-active', String(link.dataset.dockSection === currentId));
+      });
+    }
   }
 
-  window.addEventListener('scroll', updateScrollUI, { passive: true });
+  function scheduleScrollUI() {
+    if (!scrollRaf) scrollRaf = requestAnimationFrame(updateScrollUI);
+  }
+
+  window.addEventListener('scroll', scheduleScrollUI, { passive: true });
 
   window.addEventListener('themechange', () => {
     drawTopology();

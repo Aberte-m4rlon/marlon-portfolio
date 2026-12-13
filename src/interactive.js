@@ -159,21 +159,25 @@ export function initAmbientAndFx() {
   const confetti = [];
 
   const nodes = [];
-  const NODE_COUNT = 42;
+  const NODE_COUNT = 30;
+  const LINK_DIST = 135;
+  const LINK_DIST_SQ = LINK_DIST * LINK_DIST;
 
   function resize() {
     w = window.innerWidth;
     h = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rawDpr = window.devicePixelRatio || 1;
+    const ambientDpr = Math.min(rawDpr, 1.5);
+    const fxDpr = Math.min(rawDpr, 2);
     if (ambientCanvas && actx) {
-      ambientCanvas.width = Math.floor(w * dpr);
-      ambientCanvas.height = Math.floor(h * dpr);
-      actx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ambientCanvas.width = Math.floor(w * ambientDpr);
+      ambientCanvas.height = Math.floor(h * ambientDpr);
+      actx.setTransform(ambientDpr, 0, 0, ambientDpr, 0, 0);
     }
     if (fxCanvas && fctx) {
-      fxCanvas.width = Math.floor(w * dpr);
-      fxCanvas.height = Math.floor(h * dpr);
-      fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      fxCanvas.width = Math.floor(w * fxDpr);
+      fxCanvas.height = Math.floor(h * fxDpr);
+      fctx.setTransform(fxDpr, 0, 0, fxDpr, 0, 0);
     }
   }
 
@@ -192,7 +196,22 @@ export function initAmbientAndFx() {
 
   resize();
   seedNodes();
-  window.addEventListener('resize', resize);
+  window.addEventListener('resize', resize, { passive: true });
+
+  let loopRunning = false;
+  let lastFrameTs = performance.now();
+
+  function ensureLoop() {
+    if (loopRunning || document.hidden) return;
+    if (!particlesEnabled && !confetti.length && !ripples.length) return;
+    loopRunning = true;
+    lastFrameTs = performance.now();
+    requestAnimationFrame(frame);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) ensureLoop();
+  });
 
   window.addEventListener('pointermove', (e) => {
     pointer.x = e.clientX;
@@ -207,27 +226,43 @@ export function initAmbientAndFx() {
   document.addEventListener('pointerdown', (e) => {
     if (!particlesEnabled || prefersReducedMotion) return;
     ripples.push({ x: e.clientX, y: e.clientY, r: 4, alpha: 0.42 });
-    // Impulse wave pushes nearby nodes outward subtly on every click!
-    nodes.forEach((n) => {
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
       const dx = n.x - e.clientX;
       const dy = n.y - e.clientY;
-      const dist = Math.hypot(dx, dy);
-      if (dist < 170 && dist > 1) {
+      const dSq = dx * dx + dy * dy;
+      if (dSq < 28900 && dSq > 1) {
+        const dist = Math.sqrt(dSq);
         const push = (1 - dist / 170) * 2.2;
         n.vx += (dx / dist) * push;
         n.vy += (dy / dist) * push;
       }
-    });
+    }
+    ensureLoop();
   }, { passive: true });
+
+  let cachedColors = null;
+  function refreshColors() {
+    cachedColors = {
+      primary: readCssVar('--primary', '#115e42'),
+      chart2: readCssVar('--chart-2', '#0e7490'),
+      chart3: readCssVar('--chart-3', '#b45309'),
+      border: readCssVar('--border', '#e2dfd7'),
+      success: readCssVar('--success', '#34d399'),
+      foreground: readCssVar('--foreground', '#121715')
+    };
+  }
+  refreshColors();
+  window.addEventListener('themechange', refreshColors);
 
   function launchConfetti(originX = w * 0.5, originY = h * 0.35, count = 72) {
     if (prefersReducedMotion || !fctx) return;
     const palette = [
-      readCssVar('--primary', '#115e42'),
-      readCssVar('--chart-2', '#0e7490'),
-      readCssVar('--chart-3', '#b45309'),
-      readCssVar('--success', '#34d399'),
-      readCssVar('--foreground', '#121715')
+      cachedColors.primary,
+      cachedColors.chart2,
+      cachedColors.chart3,
+      cachedColors.success,
+      cachedColors.foreground
     ];
     for (let i = 0; i < count; i++) {
       const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.42;
@@ -244,6 +279,7 @@ export function initAmbientAndFx() {
         life: 1
       });
     }
+    ensureLoop();
   }
 
   function syncModeUi() {
@@ -264,62 +300,57 @@ export function initAmbientAndFx() {
     return setParticleMode(next);
   }
 
-  let cachedColors = null;
-  function refreshColors() {
-    cachedColors = {
-      primary: readCssVar('--primary', '#115e42'),
-      chart2: readCssVar('--chart-2', '#0e7490'),
-      chart3: readCssVar('--chart-3', '#b45309'),
-      border: readCssVar('--border', '#e2dfd7'),
-      success: readCssVar('--success', '#34d399'),
-      foreground: readCssVar('--foreground', '#121715')
-    };
-  }
-  refreshColors();
-  window.addEventListener('themechange', refreshColors);
-
-  let lastFrameTs = performance.now();
-
   function frame(ts = performance.now()) {
-    const dt = Math.min(2.4, Math.max(0.4, (ts - lastFrameTs) / 16.67));
+    if (document.hidden) {
+      loopRunning = false;
+      return;
+    }
+
+    const dt = Math.min(2.2, Math.max(0.25, (ts - lastFrameTs) / 16.67));
     lastFrameTs = ts;
 
     if (actx) {
       actx.clearRect(0, 0, w, h);
       if (particlesEnabled && !prefersReducedMotion) {
         const { primary, chart2, border } = cachedColors;
+        const nodeColor = particleMode === 'vortex' ? chart2 : primary;
 
-        for (let i = ripples.length - 1; i >= 0; i--) {
-          const rp = ripples[i];
-          rp.r += 3.2 * dt;
-          rp.alpha *= Math.pow(0.92, dt);
-          if (rp.alpha < 0.015) {
-            ripples.splice(i, 1);
-            continue;
-          }
-          actx.save();
-          actx.beginPath();
-          actx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        if (ripples.length) {
           actx.strokeStyle = primary;
-          actx.globalAlpha = rp.alpha;
           actx.lineWidth = 1.5;
-          actx.stroke();
-          actx.restore();
+          for (let i = ripples.length - 1; i >= 0; i--) {
+            const rp = ripples[i];
+            rp.r += 3.2 * dt;
+            rp.alpha *= Math.pow(0.92, dt);
+            if (rp.alpha < 0.015) {
+              ripples.splice(i, 1);
+              continue;
+            }
+            actx.beginPath();
+            actx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+            actx.globalAlpha = rp.alpha;
+            actx.stroke();
+          }
         }
+
+        const ptrActive = pointer.active;
+        const ptrX = pointer.x;
+        const ptrY = pointer.y;
 
         for (let i = 0; i < nodes.length; i++) {
           const n = nodes[i];
 
-          if (pointer.active) {
-            const dx = pointer.x - n.x;
-            const dy = pointer.y - n.y;
-            const dist = Math.hypot(dx, dy);
-            if (dist < 175 && dist > 1) {
+          if (ptrActive) {
+            const dx = ptrX - n.x;
+            const dy = ptrY - n.y;
+            const dSq = dx * dx + dy * dy;
+            if (dSq < 30625 && dSq > 1) {
+              const dist = Math.sqrt(dSq);
               const factor = 1 - dist / 175;
               actx.beginPath();
               actx.moveTo(n.x, n.y);
-              actx.lineTo(pointer.x, pointer.y);
-              actx.strokeStyle = particleMode === 'vortex' ? chart2 : primary;
+              actx.lineTo(ptrX, ptrY);
+              actx.strokeStyle = nodeColor;
               actx.globalAlpha = factor * 0.28;
               actx.lineWidth = 1.1;
               actx.stroke();
@@ -339,11 +370,12 @@ export function initAmbientAndFx() {
 
           n.vx *= Math.pow(0.986, dt);
           n.vy *= Math.pow(0.986, dt);
-          const speed = Math.hypot(n.vx, n.vy);
-          if (speed < 0.16) {
-            n.vx += (Math.random() - 0.5) * 0.035;
-            n.vy += (Math.random() - 0.5) * 0.035;
-          } else if (speed > 4.2) {
+          const spSq = n.vx * n.vx + n.vy * n.vy;
+          if (spSq < 0.0256) {
+            n.vx += (Math.random() - 0.5) * 0.032 * dt;
+            n.vy += (Math.random() - 0.5) * 0.032 * dt;
+          } else if (spSq > 17.64) {
+            const speed = Math.sqrt(spSq);
             n.vx = (n.vx / speed) * 4.2;
             n.vy = (n.vy / speed) * 4.2;
           }
@@ -351,27 +383,30 @@ export function initAmbientAndFx() {
           n.x += n.vx * dt;
           n.y += n.vy * dt;
           if (n.x < -12) n.x = w + 12;
-          if (n.x > w + 12) n.x = -12;
+          else if (n.x > w + 12) n.x = -12;
           if (n.y < -12) n.y = h + 12;
-          if (n.y > h + 12) n.y = -12;
+          else if (n.y > h + 12) n.y = -12;
 
           actx.strokeStyle = border;
           actx.lineWidth = 0.85;
           for (let j = i + 1; j < nodes.length; j++) {
             const m = nodes[j];
-            const d = Math.hypot(n.x - m.x, n.y - m.y);
-            if (d < 135) {
+            const dx = n.x - m.x;
+            const dy = n.y - m.y;
+            const dSq = dx * dx + dy * dy;
+            if (dSq < LINK_DIST_SQ) {
+              const d = Math.sqrt(dSq);
               actx.beginPath();
               actx.moveTo(n.x, n.y);
               actx.lineTo(m.x, m.y);
-              actx.globalAlpha = (1 - d / 135) * 0.36;
+              actx.globalAlpha = (1 - d / LINK_DIST) * 0.36;
               actx.stroke();
             }
           }
 
           actx.beginPath();
           actx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-          actx.fillStyle = particleMode === 'vortex' ? chart2 : primary;
+          actx.fillStyle = nodeColor;
           actx.globalAlpha = 0.34;
           actx.fill();
         }
@@ -404,11 +439,16 @@ export function initAmbientAndFx() {
       if (!confetti.length) fctx.clearRect(0, 0, w, h);
     }
 
+    if (!particlesEnabled && !confetti.length && !ripples.length) {
+      loopRunning = false;
+      return;
+    }
+
     requestAnimationFrame(frame);
   }
 
   syncModeUi();
-  requestAnimationFrame(frame);
+  ensureLoop();
 
   return {
     launchConfetti,
@@ -422,13 +462,14 @@ export function initAmbientAndFx() {
         btn.setAttribute('aria-pressed', String(particlesEnabled));
         btn.textContent = particlesEnabled ? '✦ Constellation Field: ON' : '✦ Constellation Field: OFF';
       }
+      if (particlesEnabled) ensureLoop();
     },
     isParticlesEnabled: () => particlesEnabled
   };
 }
 
 // -------------------------------------------------------------------------
-// 3. TACTILE CURSOR FOLLOWER + 3D PERSPECTIVE TILT + HOLO FOIL + MAGNETIC BTNS
+// 3. 3D PERSPECTIVE TILT + HOLO FOIL + MAGNETIC BTNS (RAF-COALESCED)
 // -------------------------------------------------------------------------
 export function initTactilePhysics() {
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -438,61 +479,24 @@ export function initTactilePhysics() {
   }
 
   let tiltScale = 1.0;
-  const ring = document.getElementById('cursor-ring');
-  const labelEl = document.getElementById('cursor-label');
-  let tx = -100;
-  let ty = -100;
-  let rx = -100;
-  let ry = -100;
-
-  if (ring) {
-    window.addEventListener('pointermove', (e) => {
-      tx = e.clientX;
-      ty = e.clientY;
-      ring.classList.add('is-visible');
-
-      const labeled = e.target.closest('[data-cursor]');
-      const interactive = e.target.closest('a, button, [role="button"], input, select, textarea');
-      if (labeled && labeled.dataset.cursor) {
-        if (labelEl) labelEl.textContent = labeled.dataset.cursor;
-        ring.classList.add('has-label');
-        ring.classList.remove('is-active');
-      } else if (interactive) {
-        ring.classList.remove('has-label');
-        ring.classList.add('is-active');
-      } else {
-        ring.classList.remove('has-label', 'is-active');
-      }
-    }, { passive: true });
-
-    document.addEventListener('pointerleave', () => {
-      ring.classList.remove('is-visible');
-    });
-
-    let lastCursorTs = performance.now();
-    function animateCursor(ts = performance.now()) {
-      const dt = Math.min(2.2, Math.max(0.4, (ts - lastCursorTs) / 16.67));
-      lastCursorTs = ts;
-      const lerp = 1 - Math.pow(1 - 0.22, dt);
-      rx += (tx - rx) * lerp;
-      ry += (ty - ry) * lerp;
-      ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0) translate(-50%, -50%)`;
-      requestAnimationFrame(animateCursor);
-    }
-    requestAnimationFrame(animateCursor);
-  }
-
   let activeTiltEl = null;
+  let pointerRaf = 0;
+  let pendingEvt = null;
 
-  document.addEventListener('pointermove', (e) => {
-    const spot = e.target.closest('.spotlight-card, .holo-foil');
+  function flushPointerFx() {
+    pointerRaf = 0;
+    const evt = pendingEvt;
+    if (!evt || !evt.target || typeof evt.target.closest !== 'function') return;
+
+    const { target, x, y } = evt;
+    const spot = target.closest('.spotlight-card, .holo-foil');
     if (spot) {
       const rect = spot.getBoundingClientRect();
-      spot.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-      spot.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      spot.style.setProperty('--mx', `${(x - rect.left).toFixed(1)}px`);
+      spot.style.setProperty('--my', `${(y - rect.top).toFixed(1)}px`);
     }
 
-    const tiltEl = e.target.closest('.tilt-card');
+    const tiltEl = target.closest('.tilt-card');
     if (activeTiltEl && activeTiltEl !== tiltEl) {
       activeTiltEl.style.transform = '';
       activeTiltEl = null;
@@ -500,21 +504,26 @@ export function initTactilePhysics() {
     if (tiltEl && tiltScale > 0) {
       activeTiltEl = tiltEl;
       const rect = tiltEl.getBoundingClientRect();
-      const px = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
-      const py = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+      const px = (x - rect.left) / Math.max(1, rect.width) - 0.5;
+      const py = (y - rect.top) / Math.max(1, rect.height) - 0.5;
       const maxDeg = 5.5 * tiltScale;
       const rxDeg = (-py * maxDeg).toFixed(2);
       const ryDeg = (px * maxDeg).toFixed(2);
-      tiltEl.style.transform = `perspective(1000px) rotateX(${rxDeg}deg) rotateY(${ryDeg}deg) translateY(-2px)`;
+      tiltEl.style.transform = `perspective(1000px) rotateX(${rxDeg}deg) rotateY(${ryDeg}deg) translate3d(0, -2px, 0)`;
     }
 
-    const mag = e.target.closest('.magnetic-btn');
+    const mag = target.closest('.magnetic-btn');
     if (mag) {
       const rect = mag.getBoundingClientRect();
-      const dx = ((e.clientX - (rect.left + rect.width / 2)) / Math.max(1, rect.width / 2)) * 6;
-      const dy = ((e.clientY - (rect.top + rect.height / 2)) / Math.max(1, rect.height / 2)) * 4;
+      const dx = ((x - (rect.left + rect.width * 0.5)) / Math.max(1, rect.width * 0.5)) * 6;
+      const dy = ((y - (rect.top + rect.height * 0.5)) / Math.max(1, rect.height * 0.5)) * 4;
       mag.style.transform = `translate3d(${dx.toFixed(1)}px, ${(dy - 1).toFixed(1)}px, 0)`;
     }
+  }
+
+  document.addEventListener('pointermove', (e) => {
+    pendingEvt = { target: e.target, x: e.clientX, y: e.clientY };
+    if (!pointerRaf) pointerRaf = requestAnimationFrame(flushPointerFx);
   }, { passive: true });
 
   document.addEventListener('pointerout', (e) => {
