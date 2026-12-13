@@ -41,11 +41,23 @@ export function initKineticMarquee({ onPickTech, sfx }) {
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReduced) return;
 
+  let halfWidth = track.scrollWidth / 2 || 1000;
   let offset = 0;
   let hovered = false;
+  let visible = true;
   let scrollBoost = 0;
   let lastScrollY = window.scrollY;
   let direction = -1;
+
+  const updateHalfWidth = () => {
+    halfWidth = track.scrollWidth / 2 || 1000;
+  };
+  window.addEventListener('resize', updateHalfWidth, { passive: true });
+  if ('IntersectionObserver' in window && track.parentElement) {
+    new IntersectionObserver((entries) => {
+      visible = entries[0].isIntersecting;
+    }, { rootMargin: '120px 0px' }).observe(track.parentElement);
+  }
 
   track.parentElement.addEventListener('pointerenter', () => { hovered = true; });
   track.parentElement.addEventListener('pointerleave', () => { hovered = false; });
@@ -60,14 +72,18 @@ export function initKineticMarquee({ onPickTech, sfx }) {
     }
   }, { passive: true });
 
-  function animate() {
-    const halfWidth = track.scrollWidth / 2 || 1000;
-    const baseSpeed = hovered ? 0.15 : 0.65;
-    scrollBoost *= 0.92;
-    offset += direction * (baseSpeed + scrollBoost);
-    if (offset <= -halfWidth) offset += halfWidth;
-    if (offset > 0) offset -= halfWidth;
-    track.style.transform = `translate3d(${offset.toFixed(1)}px, 0, 0)`;
+  let lastTs = performance.now();
+  function animate(ts = performance.now()) {
+    const dt = Math.min(2.2, Math.max(0.4, (ts - lastTs) / 16.67));
+    lastTs = ts;
+    if (visible && !document.hidden) {
+      const baseSpeed = hovered ? 0.16 : 0.68;
+      scrollBoost *= Math.pow(0.92, dt);
+      offset += direction * (baseSpeed + scrollBoost) * dt;
+      if (offset <= -halfWidth) offset += halfWidth;
+      if (offset > 0) offset -= halfWidth;
+      track.style.transform = `translate3d(${offset.toFixed(1)}px, 0, 0)`;
+    }
     requestAnimationFrame(animate);
   }
   requestAnimationFrame(animate);

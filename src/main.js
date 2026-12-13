@@ -592,13 +592,29 @@ import {
     });
   }
 
+  let topoThemeCache = null;
+  function refreshTopoColors() {
+    topoThemeCache = {
+      bg: readCssVar('--content', '#18181b'),
+      card: readCssVar('--card', '#27272a'),
+      border: readCssVar('--border', '#3f3f46'),
+      fg: readCssVar('--foreground', '#fafafa'),
+      muted: readCssVar('--muted-foreground', '#a1a1aa'),
+      primary: readCssVar('--primary', '#115e42'),
+      accents: {
+        '--chart-1': readCssVar('--chart-1', '#115e42'),
+        '--chart-2': readCssVar('--chart-2', '#0e7490'),
+        '--chart-3': readCssVar('--chart-3', '#b45309'),
+        '--chart-4': readCssVar('--chart-4', '#334155'),
+        '--primary': readCssVar('--primary', '#115e42')
+      }
+    };
+  }
+  refreshTopoColors();
+  window.addEventListener('themechange', refreshTopoColors);
+
   function drawTopology() {
-    const bg = readCssVar('--content', '#18181b');
-    const card = readCssVar('--card', '#27272a');
-    const border = readCssVar('--border', '#3f3f46');
-    const fg = readCssVar('--foreground', '#fafafa');
-    const muted = readCssVar('--muted-foreground', '#a1a1aa');
-    const primary = readCssVar('--primary', '#115e42');
+    const { bg, card, border, fg, muted, primary, accents } = topoThemeCache;
 
     ctx.clearRect(0, 0, canvasW, canvasH);
     ctx.fillStyle = bg;
@@ -618,6 +634,20 @@ import {
     const activeId = (draggingNode && draggingNode.id) || state.layerFilter || hoveredNodeId;
     const posMap = {};
     TOPOLOGY_NODES.forEach((n) => { posMap[n.id] = getNodeCoords(n); });
+
+    // Expanding telemetry sonar pulse ring on focused or hub node
+    const beaconTarget = posMap[activeId || 'realtime'];
+    if (beaconTarget) {
+      const rWave = 14 + pulsePhase * 42;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(beaconTarget.x, beaconTarget.y, rWave, 0, Math.PI * 2);
+      ctx.strokeStyle = primary;
+      ctx.globalAlpha = (1 - pulsePhase) * (0.24 + topologyPulseBoost * 0.25);
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.restore();
+    }
 
     // Edges
     TOPOLOGY_EDGES.forEach(([aId, bId], idx) => {
@@ -639,9 +669,9 @@ import {
         const px = a.x + (b.x - a.x) * t;
         const py = a.y + (b.y - a.y) * t;
         ctx.beginPath();
-        ctx.arc(px, py, activeId ? 3 : 2.2, 0, Math.PI * 2);
+        ctx.arc(px, py, activeId ? 3.2 : 2.3, 0, Math.PI * 2);
         ctx.fillStyle = primary;
-        ctx.globalAlpha = activeId ? 0.95 : 0.6;
+        ctx.globalAlpha = activeId ? 0.95 : 0.65;
         ctx.fill();
       }
       ctx.restore();
@@ -657,7 +687,7 @@ import {
       const isHovered = hoveredNodeId === node.id || draggingNode === node;
       const dimmed = activeId && activeId !== node.id &&
         !TOPOLOGY_EDGES.some(([a, b]) => (a === activeId && b === node.id) || (b === activeId && a === node.id));
-      const accentColor = readCssVar(node.chartToken, primary);
+      const accentColor = accents[node.chartToken] || primary;
 
       ctx.save();
       ctx.globalAlpha = dimmed ? 0.42 : 1;
@@ -866,16 +896,25 @@ import {
   });
 
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let topoVisible = true;
+  const topoWrapEl = document.getElementById('topology-canvas-wrap');
+  if ('IntersectionObserver' in window && topoWrapEl) {
+    new IntersectionObserver((entries) => {
+      topoVisible = Boolean(entries[0]?.isIntersecting);
+    }, { rootMargin: '120px' }).observe(topoWrapEl);
+  }
+
   if (!prefersReducedMotion) {
-    let lastFrame = 0;
+    let lastTopoTs = performance.now();
     function tick(ts) {
-      if (ts - lastFrame > 24) {
-        const speed = 0.007 + topologyPulseBoost * 0.032;
+      const dt = Math.min(2.2, Math.max(0.35, (ts - lastTopoTs) / 16.67));
+      lastTopoTs = ts;
+      if (!document.hidden && topoVisible) {
+        const speed = (0.0046 + topologyPulseBoost * 0.024) * dt;
         pulsePhase = (pulsePhase + speed) % 1;
-        if (topologyPulseBoost > 0) topologyPulseBoost = Math.max(0, topologyPulseBoost - 0.018);
+        if (topologyPulseBoost > 0) topologyPulseBoost = Math.max(0, topologyPulseBoost - 0.012 * dt);
         stepTopologyPhysics();
         drawTopology();
-        lastFrame = ts;
       }
       requestAnimationFrame(tick);
     }
@@ -898,6 +937,7 @@ import {
     auto: true,
     hovered: false,
     dragging: false,
+    visible: true,
     dragStartX: 0,
     dragLastX: 0,
     dragMoved: false,
@@ -1080,9 +1120,10 @@ import {
       `;
       streamState.trackEl = container.querySelector('.project-stream-track');
       streamState.cards = Array.from(container.querySelectorAll('.project-stream-card'));
+      streamState.cardImgs = streamState.cards.map((c) => c.querySelector('.stream-preview-img'));
       streamState.cardLagVels = streamState.cards.map(() => 0);
       streamState.offset = 0;
-      streamState.loopWidth = list.length > 1 && streamState.trackEl ? streamState.trackEl.scrollWidth / 2 : 0;
+      streamState.loopWidth = (list.length > 1 && streamState.trackEl) ? streamState.trackEl.scrollWidth / 2 : 0;
 
       if (streamState.enterTimer) clearTimeout(streamState.enterTimer);
       streamState.enterTimer = setTimeout(() => {
@@ -1186,18 +1227,29 @@ import {
       });
     }
 
+    const projectsWrap = document.getElementById('projects-container') || document.getElementById('work');
+    if ('IntersectionObserver' in window && projectsWrap) {
+      new IntersectionObserver((entries) => {
+        streamState.visible = Boolean(entries[0]?.isIntersecting);
+      }, { rootMargin: '160px' }).observe(projectsWrap);
+    }
+    window.addEventListener('resize', () => {
+      if (state.viewMode !== 'list' && streamState.trackEl && streamState.cards.length > 1 && streamState.cards.length % 2 === 0) {
+        streamState.loopWidth = streamState.trackEl.scrollWidth / 2;
+      }
+    }, { passive: true });
+
     if (prefersReducedMotion) return;
 
     let lastTs = performance.now();
     function tickProjectStream(ts) {
-      const dt = Math.min(2.2, Math.max(0.4, (ts - lastTs) / 16.67));
+      const dt = Math.min(2.2, Math.max(0.35, (ts - lastTs) / 16.67));
       lastTs = ts;
 
-      if (state.viewMode !== 'list' && streamState.trackEl && streamState.cards.length) {
-        const half = streamState.cards.length > 1 && streamState.cards.length % 2 === 0
-          ? streamState.trackEl.scrollWidth / 2
+      if (!document.hidden && streamState.visible && state.viewMode !== 'list' && streamState.trackEl && streamState.cards.length) {
+        const half = (streamState.cards.length > 1 && streamState.cards.length % 2 === 0)
+          ? streamState.loopWidth
           : 0;
-        streamState.loopWidth = half;
 
         if (half > 0) {
           const target = (streamState.auto && !streamState.hovered && !streamState.dragging) ? -0.68 : 0;
@@ -1229,11 +1281,9 @@ import {
             const lagRot = Math.max(-1.4, Math.min(1.4, Math.cos(ts * 0.0018 - i * 0.65) * 0.55 + lagVel * 0.08));
             const imgLag = Math.max(-12, Math.min(12, -lagVel * 1.15));
 
-            card.style.setProperty('--lag-x', `${lagX.toFixed(2)}px`);
-            card.style.setProperty('--lag-y', `${waveY.toFixed(2)}px`);
-            card.style.setProperty('--lag-skew', `${lagSkew.toFixed(2)}deg`);
-            card.style.setProperty('--lag-rot', `${lagRot.toFixed(2)}deg`);
-            card.style.setProperty('--img-lag', `${imgLag.toFixed(2)}px`);
+            card.style.transform = `translate3d(${lagX.toFixed(2)}px, ${waveY.toFixed(2)}px, 0) skewX(${lagSkew.toFixed(2)}deg) rotate(${lagRot.toFixed(2)}deg)`;
+            const img = streamState.cardImgs?.[i];
+            if (img) img.style.setProperty('--img-lag', `${imgLag.toFixed(2)}px`);
           }
         }
       }

@@ -43,9 +43,9 @@
   <header class="sticky top-0 z-40 nav-glass">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="#top" id="brand-home" class="flex items-center gap-3 min-w-0 focus-ring rounded-lg py-1 group" data-cursor="TOP">
-        <span class="w-9 h-9 rounded-xl overflow-hidden shrink-0 border border-[var(--primary)]/40 shadow-sm transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-3 bg-[var(--content)]">
+        <span class="avatar-halo relative w-9 h-9 rounded-xl overflow-hidden shrink-0 border border-[var(--primary)]/40 shadow-sm transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-3 bg-[var(--content)]">
           <img src="/avatar.jpg" alt="Marlon Jr. Aberte" width="36" height="36"
-               class="w-full h-full object-cover object-top block" />
+               class="relative z-10 w-full h-full object-cover object-top block" />
         </span>
         <div class="min-w-0 leading-tight">
           <div class="text-sm font-bold tracking-tight truncate">Marlon Jr. Aberte</div>
@@ -141,7 +141,7 @@
           </div>
 
           <h1 id="hero-heading" class="hero-stagger display-title text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold text-[var(--foreground)]" style="--stagger: 1;">
-            Engineering production web systems for <span id="hero-dynamic-phrase" class="editorial-italic font-normal text-[1.08em]">real communities</span>, farms, and daily operations.
+            Engineering production web systems for <span class="hero-phrase-wrap relative inline-block"><span id="hero-dynamic-phrase" class="editorial-italic font-normal text-[1.08em]">real communities</span><svg class="hero-brush-svg pointer-events-none" viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true"><path class="hero-brush-path" d="M3 10.5C56 3.5 148 2.8 217 9.2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg></span>, farms, and daily operations.
           </h1>
 
           <!-- Interactive Perspective Lens Switcher -->
@@ -233,8 +233,9 @@
         </div>
 
         <!-- Right Column: 3D Flippable Holographic Dev Pass & Physics Topology -->
-        <div class="lg:col-span-5 min-w-0 hero-stagger" style="--stagger: 3;">
-          <div class="hero-float surface-elevated spotlight-card tilt-card rounded-2xl overflow-hidden">
+        <div class="relative lg:col-span-5 min-w-0 hero-stagger" style="--stagger: 3;">
+          <div class="hero-orbital-aura pointer-events-none" aria-hidden="true"></div>
+          <div class="relative z-10 hero-float surface-elevated spotlight-card tilt-card rounded-2xl overflow-hidden">
             <!-- 3D Flippable Holographic Developer Pass -->
             <div class="flip-scene border-b border-[var(--border)] bg-[var(--content)]/50">
               <div id="dev-pass-card" class="flip-card">

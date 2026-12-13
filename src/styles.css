@@ -1094,4 +1094,101 @@ input[type="range"] {
   }
 }
 
+/* Signature Smooth Motion Choreography (GPU-composited) */
+@keyframes avatarHaloPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 32%, transparent), 0 2px 8px color-mix(in srgb, var(--primary) 16%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 16%, transparent), 0 4px 16px color-mix(in srgb, var(--primary) 28%, transparent);
+  }
+}
+
+.avatar-halo {
+  animation: avatarHaloPulse 3.8s ease-in-out infinite;
+}
+
+.hero-phrase-wrap {
+  padding-bottom: 0.08em;
+}
+
+.hero-brush-svg {
+  position: absolute;
+  left: -1%;
+  right: -1%;
+  bottom: -0.06em;
+  width: 102%;
+  height: 0.24em;
+  color: var(--primary);
+  opacity: 0.85;
+  overflow: visible;
+}
+
+@keyframes heroBrushDraw {
+  0% {
+    stroke-dashoffset: 240;
+    opacity: 0.3;
+  }
+  22% {
+    stroke-dashoffset: 0;
+    opacity: 0.92;
+  }
+  78% {
+    stroke-dashoffset: 0;
+    opacity: 0.85;
+  }
+  100% {
+    stroke-dashoffset: -240;
+    opacity: 0.25;
+  }
+}
+
+.hero-brush-path {
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+  animation: heroBrushDraw 5.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--primary) 45%, transparent));
+}
+
+@keyframes heroOrbitalDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) scale(1.04) rotate(8deg);
+  }
+}
+
+.hero-orbital-aura {
+  position: absolute;
+  inset: 4px;
+  border-radius: 1.75rem;
+  z-index: 0;
+  background:
+    radial-gradient(65% 55% at 22% 18%, color-mix(in srgb, var(--primary) 26%, transparent), transparent 70%),
+    radial-gradient(60% 60% at 84% 82%, color-mix(in srgb, #14b8a6 22%, transparent), transparent 72%);
+  filter: blur(26px);
+  opacity: 0.78;
+  will-change: transform;
+  animation: heroOrbitalDrift 9s ease-in-out infinite;
+}
+
+.project-stream-card {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-halo,
+  .hero-brush-path,
+  .hero-orbital-aura {
+    animation: none !important;
+  }
+  .hero-brush-path {
+    stroke-dashoffset: 0;
+  }
+  .project-stream-card {
+    will-change: auto;
+  }
+}
+
 

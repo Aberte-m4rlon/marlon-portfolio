@@ -264,18 +264,35 @@ export function initAmbientAndFx() {
     return setParticleMode(next);
   }
 
-  function frame() {
+  let cachedColors = null;
+  function refreshColors() {
+    cachedColors = {
+      primary: readCssVar('--primary', '#115e42'),
+      chart2: readCssVar('--chart-2', '#0e7490'),
+      chart3: readCssVar('--chart-3', '#b45309'),
+      border: readCssVar('--border', '#e2dfd7'),
+      success: readCssVar('--success', '#34d399'),
+      foreground: readCssVar('--foreground', '#121715')
+    };
+  }
+  refreshColors();
+  window.addEventListener('themechange', refreshColors);
+
+  let lastFrameTs = performance.now();
+
+  function frame(ts = performance.now()) {
+    const dt = Math.min(2.4, Math.max(0.4, (ts - lastFrameTs) / 16.67));
+    lastFrameTs = ts;
+
     if (actx) {
       actx.clearRect(0, 0, w, h);
       if (particlesEnabled && !prefersReducedMotion) {
-        const primary = readCssVar('--primary', '#115e42');
-        const chart2 = readCssVar('--chart-2', '#0e7490');
-        const border = readCssVar('--border', '#e2dfd7');
+        const { primary, chart2, border } = cachedColors;
 
         for (let i = ripples.length - 1; i >= 0; i--) {
           const rp = ripples[i];
-          rp.r += 3.4;
-          rp.alpha *= 0.92;
+          rp.r += 3.2 * dt;
+          rp.alpha *= Math.pow(0.92, dt);
           if (rp.alpha < 0.015) {
             ripples.splice(i, 1);
             continue;
@@ -299,7 +316,6 @@ export function initAmbientAndFx() {
             const dist = Math.hypot(dx, dy);
             if (dist < 175 && dist > 1) {
               const factor = 1 - dist / 175;
-              actx.save();
               actx.beginPath();
               actx.moveTo(n.x, n.y);
               actx.lineTo(pointer.x, pointer.y);
@@ -307,65 +323,59 @@ export function initAmbientAndFx() {
               actx.globalAlpha = factor * 0.28;
               actx.lineWidth = 1.1;
               actx.stroke();
-              actx.restore();
 
               if (particleMode === 'magnetic') {
-                n.vx += (dx / dist) * factor * 0.09;
-                n.vy += (dy / dist) * factor * 0.09;
+                n.vx += (dx / dist) * factor * 0.085 * dt;
+                n.vy += (dy / dist) * factor * 0.085 * dt;
               } else if (particleMode === 'repel') {
-                n.vx -= (dx / dist) * factor * 0.36;
-                n.vy -= (dy / dist) * factor * 0.36;
+                n.vx -= (dx / dist) * factor * 0.34 * dt;
+                n.vy -= (dy / dist) * factor * 0.34 * dt;
               } else if (particleMode === 'vortex') {
-                // Tangential swirl + gentle pull
-                n.vx += (-dy / dist) * factor * 0.22 + (dx / dist) * factor * 0.04;
-                n.vy += (dx / dist) * factor * 0.22 + (dy / dist) * factor * 0.04;
+                n.vx += ((-dy / dist) * factor * 0.21 + (dx / dist) * factor * 0.04) * dt;
+                n.vy += ((dx / dist) * factor * 0.21 + (dy / dist) * factor * 0.04) * dt;
               }
             }
           }
 
-          // Gentle velocity damping toward cruise speed
-          n.vx *= 0.986;
-          n.vy *= 0.986;
+          n.vx *= Math.pow(0.986, dt);
+          n.vy *= Math.pow(0.986, dt);
           const speed = Math.hypot(n.vx, n.vy);
           if (speed < 0.16) {
-            n.vx += (Math.random() - 0.5) * 0.04;
-            n.vy += (Math.random() - 0.5) * 0.04;
+            n.vx += (Math.random() - 0.5) * 0.035;
+            n.vy += (Math.random() - 0.5) * 0.035;
           } else if (speed > 4.2) {
             n.vx = (n.vx / speed) * 4.2;
             n.vy = (n.vy / speed) * 4.2;
           }
 
-          n.x += n.vx;
-          n.y += n.vy;
+          n.x += n.vx * dt;
+          n.y += n.vy * dt;
           if (n.x < -12) n.x = w + 12;
           if (n.x > w + 12) n.x = -12;
           if (n.y < -12) n.y = h + 12;
           if (n.y > h + 12) n.y = -12;
 
+          actx.strokeStyle = border;
+          actx.lineWidth = 0.85;
           for (let j = i + 1; j < nodes.length; j++) {
             const m = nodes[j];
             const d = Math.hypot(n.x - m.x, n.y - m.y);
             if (d < 135) {
-              actx.save();
               actx.beginPath();
               actx.moveTo(n.x, n.y);
               actx.lineTo(m.x, m.y);
-              actx.strokeStyle = border;
               actx.globalAlpha = (1 - d / 135) * 0.36;
-              actx.lineWidth = 0.85;
               actx.stroke();
-              actx.restore();
             }
           }
 
-          actx.save();
           actx.beginPath();
           actx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
           actx.fillStyle = particleMode === 'vortex' ? chart2 : primary;
           actx.globalAlpha = 0.34;
           actx.fill();
-          actx.restore();
         }
+        actx.globalAlpha = 1;
       }
     }
 
@@ -373,12 +383,12 @@ export function initAmbientAndFx() {
       fctx.clearRect(0, 0, w, h);
       for (let i = confetti.length - 1; i >= 0; i--) {
         const c = confetti[i];
-        c.x += c.vx;
-        c.y += c.vy;
-        c.vx *= 0.985;
-        c.vy += 0.22;
-        c.rot += c.vrot;
-        c.life -= 0.014;
+        c.x += c.vx * dt;
+        c.y += c.vy * dt;
+        c.vx *= Math.pow(0.985, dt);
+        c.vy += 0.22 * dt;
+        c.rot += c.vrot * dt;
+        c.life -= 0.014 * dt;
         if (c.life <= 0 || c.y > h + 30) {
           confetti.splice(i, 1);
           continue;
@@ -459,12 +469,14 @@ export function initTactilePhysics() {
       ring.classList.remove('is-visible');
     });
 
-    function animateCursor() {
-      rx += (tx - rx) * 0.2;
-      ry += (ty - ry) * 0.2;
-      const w = ring.offsetWidth || 28;
-      const h = ring.offsetHeight || 28;
-      ring.style.transform = `translate3d(${(rx - w / 2).toFixed(1)}px, ${(ry - h / 2).toFixed(1)}px, 0)`;
+    let lastCursorTs = performance.now();
+    function animateCursor(ts = performance.now()) {
+      const dt = Math.min(2.2, Math.max(0.4, (ts - lastCursorTs) / 16.67));
+      lastCursorTs = ts;
+      const lerp = 1 - Math.pow(1 - 0.22, dt);
+      rx += (tx - rx) * lerp;
+      ry += (ty - ry) * lerp;
+      ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0) translate(-50%, -50%)`;
       requestAnimationFrame(animateCursor);
     }
     requestAnimationFrame(animateCursor);
