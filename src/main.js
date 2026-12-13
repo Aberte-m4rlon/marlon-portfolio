@@ -206,16 +206,16 @@ import {
       summary: 'Laravel accommodation marketplace connecting property owners, renters, and platform administrators with searchable property listings, direct owner-renter messaging, booking inquiries, and stay reviews.',
       problem: 'Local boarding houses and short-stay rentals often rely on scattered social media posts with no structured search, inquiry tracking, or verified renter feedback.',
       solution: 'Developed a three-role Laravel + Alpine.js + Flowbite web app unifying property publishing, search filtering, inquiry management, messaging threads, and review moderation.',
-      stack: ['Laravel', 'PHP', 'Blade', 'Alpine.js', 'Flowbite', 'Tailwind CSS', 'Vite'],
+      stack: ['Laravel', 'PHP', 'PostgreSQL', 'Supabase', 'Blade', 'Tailwind CSS', 'Vite'],
       highlights: [
-        'Dedicated Owner, Renter, and Admin portals with isolated controllers and profile management',
-        'Integrated owner-to-renter messaging, structured stay inquiries, and post-stay review system',
-        'Responsive Flowbite + Alpine.js interactive UI components bundled via Laravel Vite'
+        'Dedicated Owner, Renter, and Admin portals with curated verified listings across BGC, Makati, Katipunan, Ortigas, Taft, and Cebu',
+        'Integrated owner-to-renter messaging, structured stay inquiries, and resident ratings/reviews',
+        'Overhauled hospitality landing UI backed by Supabase PostgreSQL migrations and seeded listings'
       ],
       architecture: [
-        { layer: 'Interactive UI', detail: 'Blade + Alpine.js + Flowbite + Tailwind CSS' },
+        { layer: 'Interactive UI', detail: 'Blade + Alpine.js + Tailwind CSS Hospitality Showcase & Search' },
         { layer: 'Marketplace Roles', detail: 'Admin Oversight, Owner Property & Message Controllers, Renter Search & Review Flows' },
-        { layer: 'Persistence', detail: 'Laravel Eloquent ORM + Migrations + Session Authentication' }
+        { layer: 'Persistence', detail: 'Laravel Eloquent ORM + Supabase PostgreSQL / SQLite Fallback + Session Auth' }
       ]
     },
     {
