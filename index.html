@@ -347,11 +347,19 @@
           </h2>
         </div>
 
-        <div class="flex items-center gap-2.5 shrink-0">
-          <span id="project-count-label" class="font-mono text-xs text-[var(--muted-foreground)] tabular-nums">Showing 7 of 7</span>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <span id="project-count-label" class="font-mono text-xs text-[var(--muted-foreground)] tabular-nums">Showing 6 of 6</span>
+          <div id="work-stream-controls" class="inline-flex items-center gap-1 rounded-xl border border-[var(--border)] p-0.5 bg-[var(--content)]">
+            <button id="work-stream-prev" type="button" title="Nudge stream left" aria-label="Scroll projects left"
+                    class="px-2 py-1 rounded-lg text-xs font-mono text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">←</button>
+            <button id="work-stream-toggle" type="button" aria-pressed="true" title="Pause or resume automatic movement"
+                    class="px-2.5 py-1 rounded-lg text-xs font-mono text-[var(--foreground)] hover:bg-[var(--card)] cursor-pointer focus-ring">⏸ Auto</button>
+            <button id="work-stream-next" type="button" title="Nudge stream right" aria-label="Scroll projects right"
+                    class="px-2 py-1 rounded-lg text-xs font-mono text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">→</button>
+          </div>
           <div class="inline-flex rounded-xl border border-[var(--border)] p-0.5 bg-[var(--content)]" role="group" aria-label="Layout toggle">
             <button id="view-grid-btn" type="button" aria-pressed="true"
-                    class="tab-pill px-3 py-1 rounded-lg text-xs font-medium cursor-pointer focus-ring">Grid</button>
+                    class="tab-pill px-3 py-1 rounded-lg text-xs font-medium cursor-pointer focus-ring">1-Row Stream</button>
             <button id="view-list-btn" type="button" aria-pressed="false"
                     class="tab-pill px-3 py-1 rounded-lg text-xs font-medium cursor-pointer focus-ring">Index</button>
           </div>
@@ -363,11 +371,11 @@
         <div id="category-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0" role="tablist" aria-label="Filter projects by category">
           <button type="button" id="filter-all" data-category="all" role="tab" aria-selected="true"
                   class="tab-pill shrink-0 px-3.5 py-1.5 rounded-xl border border-[var(--border)] text-xs font-medium cursor-pointer focus-ring">
-            All (7)
+            All (6)
           </button>
           <button type="button" id="filter-civic" data-category="Civic Tech" role="tab" aria-selected="false"
                   class="tab-pill shrink-0 px-3.5 py-1.5 rounded-xl border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">
-            Civic Tech (4)
+            Civic Tech (3)
           </button>
           <button type="button" id="filter-ai" data-category="AI & Vision" role="tab" aria-selected="false"
                   class="tab-pill shrink-0 px-3.5 py-1.5 rounded-xl border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">
@@ -375,7 +383,7 @@
           </button>
           <button type="button" id="filter-fullstack" data-category="Full-Stack" role="tab" aria-selected="false"
                   class="tab-pill shrink-0 px-3.5 py-1.5 rounded-xl border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">
-            Full-Stack (6)
+            Full-Stack (5)
           </button>
           <button type="button" id="filter-interactive" data-category="Interactive" role="tab" aria-selected="false"
                   class="tab-pill shrink-0 px-3.5 py-1.5 rounded-xl border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">
@@ -400,8 +408,8 @@
         </button>
       </div>
 
-      <!-- Projects Container -->
-      <div id="projects-container" class="grid grid-cols-1 md:grid-cols-2 gap-6" aria-live="polite"></div>
+      <!-- Projects Container (1-Row Autonomous Stream by default) -->
+      <div id="projects-container" class="project-stream-viewport" aria-live="polite"></div>
 
       <!-- Empty State -->
       <div id="projects-empty" class="hidden surface-subtle rounded-2xl p-10 text-center space-y-3">

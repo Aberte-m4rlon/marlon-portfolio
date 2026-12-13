@@ -872,8 +872,118 @@ import {
   }
 
   // =========================================================================
-  // 2. PROJECT EXPLORER & CASE STUDY MODAL
+  // 2. PROJECT EXPLORER (1-ROW AUTONOMOUS STREAM WITH ANIMATION LAG) & MODAL
   // =========================================================================
+  const streamState = {
+    offset: 0,
+    velocity: -0.62,
+    impulse: 0,
+    auto: true,
+    hovered: false,
+    dragging: false,
+    dragStartX: 0,
+    dragLastX: 0,
+    dragMoved: false,
+    suppressClickUntil: 0,
+    loopWidth: 0,
+    trackEl: null,
+    cards: [],
+    cardLagVels: [],
+    enterTimer: null
+  };
+
+  function buildStreamCardHtml(p, idx, isClone) {
+    const hostLabel = p.liveUrl ? p.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '') : p.repo;
+    const highlightChip = p.id === 'alpasfarm'
+      ? 'ISO 3.53 · UTAUT 3.63'
+      : p.id === 'pamtrack'
+        ? '15 LGUs · OSRM Routing'
+        : p.id === 'games'
+          ? '9 Mini-Games'
+          : p.year;
+    const previewBlock = p.previewImg ? `
+      <button type="button" data-open-project="${p.id}" data-cursor="PREVIEW"
+              class="relative block w-full overflow-hidden border-b border-[var(--border)] bg-[var(--content)] text-left cursor-pointer focus-ring group/preview"
+              aria-label="Inspect live preview for ${escapeHtml(p.name)}">
+        <div class="aspect-[16/10] w-full overflow-hidden">
+          <img src="${p.previewImg}" alt="Real website preview of ${escapeHtml(p.name)}" loading="eager" draggable="false"
+               class="stream-preview-img w-full h-full object-cover object-top" />
+        </div>
+        <div class="absolute inset-x-0 bottom-0 p-2.5 flex items-center justify-between gap-2 bg-gradient-to-t from-black/75 via-black/30 to-transparent">
+          <span class="px-2 py-0.5 rounded-lg bg-black/65 backdrop-blur-md text-white font-mono text-[11px] border border-white/15">
+            ${p.iframeAllowed ? 'Live Capture + Embed' : 'Real Live Capture'}
+          </span>
+          <span class="px-2.5 py-0.5 rounded-lg bg-white/95 text-neutral-900 font-semibold text-[11px] shadow-sm transition-transform duration-200 group-hover/preview:translate-x-0.5">
+            Preview →
+          </span>
+        </div>
+      </button>
+    ` : '';
+    const isCompared = state.compareIds.includes(p.id);
+    return `
+      <article ${isClone ? 'aria-hidden="true"' : ''}
+               style="--stagger:${idx};"
+               class="project-stream-card is-entering surface-elevated spotlight-card rounded-2xl flex flex-col justify-between min-w-0 overflow-hidden group">
+        <div class="project-ribbon px-4 py-2.5 flex items-center justify-between gap-2 text-xs font-mono">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="font-bold text-[var(--foreground)]">${p.index}</span>
+            <span class="text-[var(--muted-foreground)]">/</span>
+            <span class="text-[var(--muted-foreground)] truncate">${escapeHtml(hostLabel)}</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${p.liveUrl ? '<span class="status-live px-2 py-0.5 rounded-md font-mono text-[11px] font-medium">LIVE</span>' : ''}
+            <span class="text-[var(--muted-foreground)] hidden sm:inline text-[11px]">${escapeHtml(highlightChip)}</span>
+          </div>
+        </div>
+
+        ${previewBlock}
+
+        <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3.5 min-w-0">
+          <div class="space-y-2 min-w-0">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold tracking-tight text-[var(--foreground)] truncate">${escapeHtml(p.name)}</h3>
+              <p class="text-xs font-medium text-[var(--muted-foreground)] mt-0.5 line-clamp-1">${escapeHtml(p.tagline)}</p>
+            </div>
+
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed line-clamp-2">
+              ${escapeHtml(p.summary)}
+            </p>
+
+            <div class="flex flex-wrap gap-1 pt-0.5">
+              ${p.stack.slice(0, 4).map((tech) => `
+                <button type="button" data-tech="${escapeHtml(tech)}"
+                        class="tech-filter-btn chip-neutral px-2 py-0.5 rounded-lg font-mono text-[11px] cursor-pointer hover:border-[var(--primary)] transition-colors">
+                  ${escapeHtml(tech)}
+                </button>
+              `).join('')}
+              ${p.stack.length > 4 ? `<span class="px-1.5 py-0.5 font-mono text-[11px] text-[var(--muted-foreground)]">+${p.stack.length - 4}</span>` : ''}
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-open-project="${p.id}" data-cursor="INSPECT"
+                      class="btn-primary inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer focus-ring">
+                <span>Inspect</span>
+                <span class="inline-block transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+              </button>
+              <button type="button" data-compare-toggle="${p.id}" aria-pressed="${isCompared}"
+                      class="tab-pill px-2.5 py-1.5 rounded-xl border border-[var(--border)] font-mono text-[11px] cursor-pointer focus-ring ${isCompared ? '' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">
+                ${isCompared ? '✓ Compare' : '⚖ Compare'}
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2.5 text-xs font-mono">
+              ${p.sandboxTab ? `<button type="button" data-jump-sandbox="${p.sandboxTab}" class="text-[var(--link)] hover:underline cursor-pointer">Demo</button>` : ''}
+              ${p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" data-cursor="OPEN ↗" class="text-[var(--link)] hover:underline">Live ↗</a>` : ''}
+              <a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" data-cursor="OPEN ↗" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:underline">Code ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
   function renderProjects() {
     const list = getFilteredProjects();
     const container = document.getElementById('projects-container');
@@ -881,8 +991,12 @@ import {
     const countLabel = document.getElementById('project-count-label');
     const banner = document.getElementById('active-filter-banner');
     const bannerText = document.getElementById('active-filter-text');
+    const streamControls = document.getElementById('work-stream-controls');
 
     countLabel.textContent = `Showing ${list.length} of ${PROJECTS.length}`;
+    if (streamControls) {
+      streamControls.classList.toggle('hidden', state.viewMode === 'list');
+    }
 
     const parts = [];
     if (state.category !== 'all') parts.push(`Category: ${state.category}`);
@@ -902,12 +1016,16 @@ import {
 
     if (list.length === 0) {
       container.innerHTML = '';
+      streamState.trackEl = null;
+      streamState.cards = [];
       emptyEl.classList.remove('hidden');
       return;
     }
     emptyEl.classList.add('hidden');
 
     if (state.viewMode === 'list') {
+      streamState.trackEl = null;
+      streamState.cards = [];
       container.className = 'flex flex-col gap-3';
       container.innerHTML = list.map((p) => `
         <article class="surface-elevated spotlight-card interactive-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -935,97 +1053,177 @@ import {
         </article>
       `).join('');
     } else {
-      container.className = 'grid grid-cols-1 md:grid-cols-2 gap-6';
-      container.innerHTML = list.map((p) => {
-        const hostLabel = p.liveUrl ? p.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '') : p.repo;
-        const highlightChip = p.id === 'alpasfarm'
-          ? 'ISO 3.53 · UTAUT 3.63'
-          : p.id === 'pamtrack'
-            ? '15 LGUs · OSRM Routing'
-            : p.id === 'games'
-              ? '9 Mini-Games'
-              : p.year;
-        const previewBlock = p.previewImg ? `
-          <button type="button" data-open-project="${p.id}" data-cursor="PREVIEW"
-                  class="relative block w-full overflow-hidden border-b border-[var(--border)] bg-[var(--content)] text-left cursor-pointer focus-ring group/preview"
-                  aria-label="Inspect live preview for ${escapeHtml(p.name)}">
-            <div class="aspect-[16/10] w-full overflow-hidden">
-              <img src="${p.previewImg}" alt="Real website preview of ${escapeHtml(p.name)}" loading="lazy"
-                   class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover/preview:scale-[1.04]" />
-            </div>
-            <div class="absolute inset-x-0 bottom-0 p-3 flex items-center justify-between gap-2 bg-gradient-to-t from-black/70 via-black/30 to-transparent">
-              <span class="px-2.5 py-1 rounded-lg bg-black/65 backdrop-blur-md text-white font-mono text-xs border border-white/15">
-                ${p.iframeAllowed ? 'Real Capture + Interactive Embed' : 'Real Live Capture'}
-              </span>
-              <span class="px-2.5 py-1 rounded-lg bg-white/95 text-neutral-900 font-semibold text-xs shadow-sm transition-transform duration-200 group-hover/preview:translate-x-0.5">
-                Preview Site →
-              </span>
-            </div>
-          </button>
-        ` : '';
-        return `
-        <article class="surface-elevated spotlight-card tilt-card interactive-card rounded-2xl flex flex-col justify-between min-w-0 overflow-hidden group">
-          <div class="project-ribbon px-5 py-3 flex items-center justify-between gap-2 text-xs font-mono">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="font-bold text-[var(--foreground)]">${p.index}</span>
-              <span class="text-[var(--muted-foreground)]">/</span>
-              <span class="text-[var(--muted-foreground)] truncate">${escapeHtml(hostLabel)}</span>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              ${p.liveUrl ? '<span class="status-live px-2 py-0.5 rounded-md font-mono text-xs font-medium">LIVE</span>' : ''}
-              <span class="text-[var(--muted-foreground)] hidden sm:inline">${escapeHtml(highlightChip)}</span>
-            </div>
-          </div>
-
-          ${previewBlock}
-
-          <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5 min-w-0">
-            <div class="space-y-3 min-w-0">
-              <div>
-                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)]">${escapeHtml(p.name)}</h3>
-                <p class="text-xs font-medium text-[var(--muted-foreground)] mt-0.5">${escapeHtml(p.tagline)}</p>
-              </div>
-
-              <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
-                ${escapeHtml(p.summary)}
-              </p>
-
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                ${p.stack.slice(0, 6).map((tech) => `
-                  <button type="button" data-tech="${escapeHtml(tech)}"
-                          class="tech-filter-btn chip-neutral px-2 py-0.5 rounded-lg font-mono text-xs cursor-pointer hover:border-[var(--primary)] transition-colors">
-                    ${escapeHtml(tech)}
-                  </button>
-                `).join('')}
-                ${p.stack.length > 6 ? `<span class="px-2 py-0.5 font-mono text-xs text-[var(--muted-foreground)]">+${p.stack.length - 6}</span>` : ''}
-              </div>
-            </div>
-
-            <div class="pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <button type="button" data-open-project="${p.id}" data-cursor="INSPECT"
-                        class="btn-primary inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer focus-ring">
-                  <span>Inspect Architecture</span>
-                  <span class="inline-block transition-transform duration-200 group-hover:translate-x-0.5">→</span>
-                </button>
-                <button type="button" data-compare-toggle="${p.id}" aria-pressed="${state.compareIds.includes(p.id)}"
-                        class="tab-pill px-2.5 py-2 rounded-xl border border-[var(--border)] font-mono text-xs cursor-pointer focus-ring ${state.compareIds.includes(p.id) ? '' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">
-                  ${state.compareIds.includes(p.id) ? '✓ Compare' : '⚖ Compare'}
-                </button>
-              </div>
-
-              <div class="flex items-center gap-3 text-xs font-mono">
-                ${p.sandboxTab ? `<button type="button" data-jump-sandbox="${p.sandboxTab}" class="text-[var(--link)] hover:underline cursor-pointer">Try Demo</button>` : ''}
-                ${p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" data-cursor="OPEN ↗" class="text-[var(--link)] hover:underline">Live ↗</a>` : ''}
-                <a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" data-cursor="OPEN ↗" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:underline">Code ↗</a>
-              </div>
-            </div>
-          </div>
-        </article>
+      container.className = 'project-stream-viewport';
+      const loopList = list.length > 1 ? [...list, ...list] : list;
+      const trackExtraClass = list.length === 1 ? 'mx-auto justify-center' : '';
+      container.innerHTML = `
+        <div class="project-stream-track ${trackExtraClass}">
+          ${loopList.map((p, idx) => buildStreamCardHtml(p, idx % list.length, idx >= list.length)).join('')}
+        </div>
       `;
-      }).join('');
+      streamState.trackEl = container.querySelector('.project-stream-track');
+      streamState.cards = Array.from(container.querySelectorAll('.project-stream-card'));
+      streamState.cardLagVels = streamState.cards.map(() => 0);
+      streamState.offset = 0;
+      streamState.loopWidth = list.length > 1 && streamState.trackEl ? streamState.trackEl.scrollWidth / 2 : 0;
+
+      if (streamState.enterTimer) clearTimeout(streamState.enterTimer);
+      streamState.enterTimer = setTimeout(() => {
+        streamState.cards.forEach((c) => c.classList.remove('is-entering'));
+      }, 920);
     }
   }
+
+  function syncCompareButtonsInDom() {
+    document.querySelectorAll('#projects-container [data-compare-toggle]').forEach((btn) => {
+      const active = state.compareIds.includes(btn.dataset.compareToggle);
+      btn.setAttribute('aria-pressed', String(active));
+      btn.classList.toggle('text-[var(--muted-foreground)]', !active);
+      btn.classList.toggle('hover:text-[var(--foreground)]', !active);
+      btn.textContent = active ? '✓ Compare' : '⚖ Compare';
+    });
+  }
+
+  // Autonomous 1-Row Stream + Cascading Spring Animation Lag Loop
+  (function initProjectStreamEngine() {
+    const viewport = document.getElementById('projects-container');
+    if (!viewport) return;
+
+    viewport.addEventListener('mouseenter', () => { streamState.hovered = true; });
+    viewport.addEventListener('mouseleave', () => {
+      streamState.hovered = false;
+      streamState.dragging = false;
+      viewport.classList.remove('is-dragging');
+    });
+
+    viewport.addEventListener('pointerdown', (e) => {
+      if (state.viewMode === 'list' || e.target.closest('button, a, input')) return;
+      streamState.dragging = true;
+      streamState.dragMoved = false;
+      streamState.dragStartX = e.clientX;
+      streamState.dragLastX = e.clientX;
+      viewport.classList.add('is-dragging');
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!streamState.dragging) return;
+      const dx = e.clientX - streamState.dragLastX;
+      streamState.dragLastX = e.clientX;
+      if (Math.abs(e.clientX - streamState.dragStartX) > 6) {
+        streamState.dragMoved = true;
+      }
+      streamState.offset += dx;
+      streamState.impulse = dx * 0.45;
+    });
+
+    window.addEventListener('pointerup', () => {
+      if (!streamState.dragging) return;
+      streamState.dragging = false;
+      viewport.classList.remove('is-dragging');
+      if (streamState.dragMoved) {
+        streamState.suppressClickUntil = performance.now() + 180;
+      }
+    });
+
+    viewport.addEventListener('wheel', (e) => {
+      if (state.viewMode === 'list' || !streamState.loopWidth) return;
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+      if (Math.abs(delta) > 1) {
+        e.preventDefault();
+        streamState.impulse -= delta * 0.14;
+      }
+    }, { passive: false });
+
+    let lastScrollY = window.scrollY;
+    window.addEventListener('scroll', () => {
+      const sy = window.scrollY;
+      const dy = sy - lastScrollY;
+      lastScrollY = sy;
+      if (state.viewMode !== 'list' && streamState.loopWidth) {
+        streamState.impulse -= Math.max(-18, Math.min(18, dy * 0.08));
+      }
+    }, { passive: true });
+
+    const autoBtn = document.getElementById('work-stream-toggle');
+    const prevBtn = document.getElementById('work-stream-prev');
+    const nextBtn = document.getElementById('work-stream-next');
+
+    if (autoBtn) {
+      autoBtn.addEventListener('click', () => {
+        streamState.auto = !streamState.auto;
+        autoBtn.setAttribute('aria-pressed', String(streamState.auto));
+        autoBtn.textContent = streamState.auto ? '⏸ Auto' : '▶ Auto';
+        sfx.play('click');
+      });
+    }
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        streamState.impulse += 16;
+        sfx.play('click');
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        streamState.impulse -= 16;
+        sfx.play('click');
+      });
+    }
+
+    if (prefersReducedMotion) return;
+
+    let lastTs = performance.now();
+    function tickProjectStream(ts) {
+      const dt = Math.min(2.2, Math.max(0.4, (ts - lastTs) / 16.67));
+      lastTs = ts;
+
+      if (state.viewMode !== 'list' && streamState.trackEl && streamState.cards.length) {
+        const half = streamState.cards.length > 1 && streamState.cards.length % 2 === 0
+          ? streamState.trackEl.scrollWidth / 2
+          : 0;
+        streamState.loopWidth = half;
+
+        if (half > 0) {
+          const target = (streamState.auto && !streamState.hovered && !streamState.dragging) ? -0.68 : 0;
+          streamState.velocity += (target - streamState.velocity) * 0.065 * dt;
+          streamState.impulse *= Math.pow(0.91, dt);
+          if (Math.abs(streamState.impulse) < 0.01) streamState.impulse = 0;
+
+          const totalVel = streamState.velocity + streamState.impulse;
+          if (!streamState.dragging) {
+            streamState.offset += totalVel * dt;
+          }
+          while (streamState.offset <= -half) streamState.offset += half;
+          while (streamState.offset > 0) streamState.offset -= half;
+          streamState.trackEl.style.transform = `translate3d(${streamState.offset.toFixed(2)}px, 0, 0)`;
+
+          // Progressive per-card spring animation lag + subtle wave float + preview parallax
+          const count = streamState.cards.length;
+          for (let i = 0; i < count; i++) {
+            const card = streamState.cards[i];
+            if (card.classList.contains('is-entering')) continue;
+            const prevLag = streamState.cardLagVels[i] || 0;
+            const followRate = Math.max(0.045, 0.16 - (i % 6) * 0.018);
+            const lagVel = prevLag + (totalVel - prevLag) * followRate * dt;
+            streamState.cardLagVels[i] = lagVel;
+
+            const waveY = Math.sin(ts * 0.0021 - i * 0.65) * 4.5;
+            const lagX = Math.max(-14, Math.min(14, (totalVel - lagVel) * 3.2));
+            const lagSkew = Math.max(-2.6, Math.min(2.6, lagVel * 0.24));
+            const lagRot = Math.max(-1.4, Math.min(1.4, Math.cos(ts * 0.0018 - i * 0.65) * 0.55 + lagVel * 0.08));
+            const imgLag = Math.max(-12, Math.min(12, -lagVel * 1.15));
+
+            card.style.setProperty('--lag-x', `${lagX.toFixed(2)}px`);
+            card.style.setProperty('--lag-y', `${waveY.toFixed(2)}px`);
+            card.style.setProperty('--lag-skew', `${lagSkew.toFixed(2)}deg`);
+            card.style.setProperty('--lag-rot', `${lagRot.toFixed(2)}deg`);
+            card.style.setProperty('--img-lag', `${imgLag.toFixed(2)}px`);
+          }
+        }
+      }
+      requestAnimationFrame(tickProjectStream);
+    }
+    requestAnimationFrame(tickProjectStream);
+  })();
 
   // --- SIDE-BY-SIDE SYSTEM COMPARATOR ---
   const compareModal = document.getElementById('compare-modal');
@@ -1060,7 +1258,7 @@ import {
       sfx.play('switch');
     }
     syncCompareBar();
-    renderProjects();
+    syncCompareButtonsInDom();
   }
 
   function openCompareModal(idA, idB) {
@@ -1129,13 +1327,17 @@ import {
   document.getElementById('compare-clear-btn').addEventListener('click', () => {
     state.compareIds = [];
     syncCompareBar();
-    renderProjects();
+    syncCompareButtonsInDom();
     sfx.play('click');
   });
   document.getElementById('compare-modal-close').addEventListener('click', closeCompareModal);
   document.getElementById('compare-backdrop').addEventListener('click', closeCompareModal);
 
   document.getElementById('projects-container').addEventListener('click', (e) => {
+    if (performance.now() < streamState.suppressClickUntil) {
+      e.preventDefault();
+      return;
+    }
     const cmpBtn = e.target.closest('[data-compare-toggle]');
     if (cmpBtn) {
       toggleCompareProject(cmpBtn.dataset.compareToggle);
