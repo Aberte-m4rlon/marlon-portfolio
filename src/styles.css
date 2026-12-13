@@ -858,3 +858,115 @@ input[type="range"] {
   }
 }
 
+/* =========================================================================
+   INTERACTIVE RESUME SHEET & CLEAN PDF PRINT STYLESHEET
+   ========================================================================= */
+.resume-paper {
+  position: relative;
+  background-color: var(--card);
+  border: 1px solid var(--card-border);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--foreground) 7%, transparent) inset,
+    0 20px 52px -26px color-mix(in srgb, var(--foreground) 24%, transparent);
+}
+.resume-paper::before {
+  content: "";
+  display: block;
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--primary), color-mix(in srgb, var(--primary) 55%, var(--chart-2)));
+}
+.resume-item-row {
+  transition: opacity 220ms ease, border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+.resume-item-dim {
+  opacity: 0.44;
+}
+.resume-item-highlight {
+  border-color: color-mix(in srgb, var(--primary) 42%, var(--border)) !important;
+  background-color: color-mix(in srgb, var(--primary) 5%, var(--content)) !important;
+}
+
+@media print {
+  @page {
+    size: auto;
+    margin: 11mm 12mm;
+  }
+  html, body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-size: 11pt !important;
+    line-height: 1.45 !important;
+  }
+  #ambient-canvas,
+  #fx-canvas,
+  #cursor-ring,
+  .ambient-hero-wash,
+  .grain-overlay,
+  header,
+  footer,
+  #floating-dock,
+  #compare-bar,
+  #toast-banner,
+  #project-modal,
+  #cert-modal,
+  #compare-modal,
+  #shortcuts-modal,
+  #cmd-modal,
+  #resume-modal,
+  main > section:not(#resume),
+  .resume-chrome,
+  .resume-no-print {
+    display: none !important;
+  }
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  #resume {
+    display: block !important;
+    opacity: 1 !important;
+    transform: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+  }
+  #resume .resume-paper {
+    background: #ffffff !important;
+    color: #111827 !important;
+    border: none !important;
+    box-shadow: none !important;
+    max-width: 100% !important;
+  }
+  #resume .resume-paper::before {
+    background: #115e42 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  #resume * {
+    color: #111827 !important;
+    border-color: #d1d5db !important;
+  }
+  #resume .resume-muted {
+    color: #4b5563 !important;
+  }
+  #resume .chip-tint,
+  #resume .chip-neutral,
+  #resume .status-live {
+    background: #f3f4f6 !important;
+    color: #111827 !important;
+    border: 1px solid #d1d5db !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  #resume .resume-item-dim {
+    opacity: 1 !important;
+  }
+  #resume .resume-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+

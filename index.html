@@ -58,6 +58,7 @@
         <a href="#demos" id="nav-demos" data-nav-section="demos" class="nav-link px-3 py-1.5 rounded-lg text-xs font-medium focus-ring">Sandboxes</a>
         <a href="#capabilities" id="nav-capabilities" data-nav-section="capabilities" class="nav-link px-3 py-1.5 rounded-lg text-xs font-medium focus-ring">Skills</a>
         <a href="#background" id="nav-background" data-nav-section="background" class="nav-link px-3 py-1.5 rounded-lg text-xs font-medium focus-ring">Background</a>
+        <a href="#resume" id="nav-resume" data-nav-section="resume" class="nav-link px-3 py-1.5 rounded-lg text-xs font-medium focus-ring">Resume</a>
         <a href="#terminal" id="nav-terminal" data-nav-section="terminal" class="nav-link px-3 py-1.5 rounded-lg text-xs font-medium focus-ring">CLI</a>
         <a href="#contact" id="nav-contact" data-nav-section="contact" class="nav-link px-3 py-1.5 rounded-lg text-xs font-medium focus-ring">Contact</a>
       </nav>
@@ -114,8 +115,9 @@
         <a href="#demos" class="mobile-nav-link px-3 py-2 rounded-xl surface-subtle text-xs font-medium text-center">Live Sandboxes</a>
         <a href="#capabilities" class="mobile-nav-link px-3 py-2 rounded-xl surface-subtle text-xs font-medium text-center">Skills Matrix</a>
         <a href="#background" class="mobile-nav-link px-3 py-2 rounded-xl surface-subtle text-xs font-medium text-center">Education &amp; Certs</a>
+        <a href="#resume" class="mobile-nav-link px-3 py-2 rounded-xl surface-subtle text-xs font-medium text-center">Resume / CV</a>
         <a href="#terminal" class="mobile-nav-link px-3 py-2 rounded-xl surface-subtle text-xs font-medium text-center">CLI Terminal</a>
-        <a href="#contact" class="mobile-nav-link px-3 py-2 rounded-xl btn-primary text-xs font-medium text-center">Contact Me</a>
+        <a href="#contact" class="col-span-2 mobile-nav-link px-3 py-2 rounded-xl btn-primary text-xs font-medium text-center">Contact Me</a>
       </div>
     </div>
   </header>
@@ -173,10 +175,17 @@
           <div class="flex flex-wrap items-center gap-2.5 pt-1">
             <a href="#work" id="hero-cta-work" data-cursor="EXPLORE"
                class="btn-primary magnetic-btn focus-ring inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold">
-              Explore 7 Projects
+              Explore 6 Projects
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
               </svg>
+            </a>
+            <a href="#resume" id="hero-resume-btn" data-cursor="RESUME"
+               class="btn-secondary magnetic-btn focus-ring inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium">
+              <svg class="w-4 h-4 text-[var(--primary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/>
+              </svg>
+              View Resume
             </a>
             <a href="#demos" id="hero-cta-sandbox" data-cursor="PLAY"
                class="btn-secondary magnetic-btn focus-ring inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium">
@@ -1003,19 +1012,83 @@
       </div>
     </section>
 
+    <!-- INTERACTIVE RESUME / CURRICULUM VITAE SECTION -->
+    <section id="resume" aria-labelledby="resume-heading" class="py-14 sm:py-20 border-b border-[var(--border)] scroll-mt-16 reveal">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7 resume-chrome">
+        <div class="space-y-1.5">
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--muted-foreground)]">05 / Curriculum Vitae</p>
+          <h2 id="resume-heading" class="section-title text-2xl sm:text-4xl font-extrabold text-[var(--foreground)]">
+            Interactive <span class="editorial-italic font-normal">Resume</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-2xl">
+            Click any project row or credential inside the sheet to inspect its live preview, filter by role track, switch to ATS plain text, or print cleanly to PDF.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <div class="inline-flex rounded-xl border border-[var(--border)] p-0.5 bg-[var(--content)]" role="tablist" aria-label="Resume view format">
+            <button id="resume-mode-sheet" type="button" data-resume-mode="sheet" role="tab" aria-selected="true"
+                    class="tab-pill px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer focus-ring">
+              Formatted Sheet
+            </button>
+            <button id="resume-mode-ats" type="button" data-resume-mode="ats" role="tab" aria-selected="false"
+                    class="tab-pill px-3 py-1.5 rounded-lg text-xs font-medium text-[var(--muted-foreground)] cursor-pointer focus-ring">
+              ATS Plain Text
+            </button>
+          </div>
+
+          <button id="resume-copy-btn" type="button" data-cursor="COPY"
+                  class="btn-secondary px-3.5 py-2 rounded-xl text-xs font-medium cursor-pointer focus-ring inline-flex items-center gap-1.5">
+            ⎘ Copy Text
+          </button>
+          <button id="resume-fullscreen-btn" type="button" data-cursor="EXPAND"
+                  class="btn-secondary px-3.5 py-2 rounded-xl text-xs font-medium cursor-pointer focus-ring inline-flex items-center gap-1.5">
+            ⤢ Fullscreen
+          </button>
+          <button id="resume-print-btn" type="button" data-cursor="PDF"
+                  class="btn-primary magnetic-btn px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer focus-ring inline-flex items-center gap-1.5">
+            🖨 Print / Save PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Role Focus Highlighter -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5 resume-chrome">
+        <div id="resume-focus-bar" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Tailor resume highlight focus">
+          <span class="font-mono text-xs text-[var(--muted-foreground)] mr-1">Highlight Focus:</span>
+          <button type="button" data-resume-focus="all" role="tab" aria-selected="true"
+                  class="tab-pill px-3 py-1.5 rounded-xl border border-[var(--border)] text-xs font-medium cursor-pointer focus-ring">
+            Full-Stack Overview
+          </button>
+          <button type="button" data-resume-focus="civic" role="tab" aria-selected="false"
+                  class="tab-pill px-3 py-1.5 rounded-xl border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">
+            PHP / Laravel &amp; Civic Tech
+          </button>
+          <button type="button" data-resume-focus="ai" role="tab" aria-selected="false"
+                  class="tab-pill px-3 py-1.5 rounded-xl border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer focus-ring">
+            AI, Vision &amp; React/TS
+          </button>
+        </div>
+        <span class="font-mono text-xs text-[var(--muted-foreground)]">100% Verified Portfolio Data · Letter / A4 Print Ready</span>
+      </div>
+
+      <!-- Rendered Resume Document -->
+      <div id="resume-sheet-container" aria-live="polite"></div>
+    </section>
+
     <!-- INTERACTIVE DEVELOPER CLI SECTION -->
     <section id="terminal" aria-labelledby="terminal-heading" class="py-14 sm:py-20 border-b border-[var(--border)] scroll-mt-16 reveal">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div class="space-y-1">
-          <p class="font-mono text-xs uppercase tracking-widest text-[var(--muted-foreground)]">05 / Interactive Shell</p>
+          <p class="font-mono text-xs uppercase tracking-widest text-[var(--muted-foreground)]">06 / Interactive Shell</p>
           <h2 id="terminal-heading" class="section-title text-2xl sm:text-4xl font-extrabold text-[var(--foreground)]">
             Control Portfolio via <span class="editorial-italic font-normal">CLI</span>
           </h2>
         </div>
         <div class="flex flex-wrap gap-1.5" aria-label="Quick terminal commands">
           <button type="button" data-cli="whoami" class="cli-chip chip-neutral px-2.5 py-1 rounded-lg font-mono text-xs cursor-pointer hover:border-[var(--primary)] transition-colors">whoami</button>
+          <button type="button" data-cli="resume" class="cli-chip chip-neutral px-2.5 py-1 rounded-lg font-mono text-xs cursor-pointer hover:border-[var(--primary)] transition-colors">resume</button>
           <button type="button" data-cli="certs" class="cli-chip chip-neutral px-2.5 py-1 rounded-lg font-mono text-xs cursor-pointer hover:border-[var(--primary)] transition-colors">certs</button>
-          <button type="button" data-cli="certs 1" class="cli-chip chip-neutral px-2.5 py-1 rounded-lg font-mono text-xs cursor-pointer hover:border-[var(--primary)] transition-colors">certs 1</button>
           <button type="button" data-cli="accent cobalt" class="cli-chip chip-neutral px-2.5 py-1 rounded-lg font-mono text-xs cursor-pointer hover:border-[var(--primary)] transition-colors">accent cobalt</button>
           <button type="button" data-cli="open alpasfarm" class="cli-chip chip-neutral px-2.5 py-1 rounded-lg font-mono text-xs cursor-pointer hover:border-[var(--primary)] transition-colors">open alpasfarm</button>
           <button type="button" data-cli="confetti" class="cli-chip chip-neutral px-2.5 py-1 rounded-lg font-mono text-xs cursor-pointer hover:border-[var(--primary)] transition-colors">confetti</button>
@@ -1041,7 +1114,7 @@
         <form id="cli-form" class="flex items-center gap-2.5 px-4 py-3 border-t border-[var(--border)] bg-[var(--content)]">
           <label for="cli-input" class="font-mono text-xs font-bold shrink-0" style="color: var(--primary);">$</label>
           <input id="cli-input" type="text" autocomplete="off" spellcheck="false"
-                 placeholder="Type a command (try: help, theme dark, accent plum, certs 5, demo gate, confetti)..."
+                 placeholder="Type a command (try: help, resume, theme dark, accent plum, certs 5, demo gate, confetti)..."
                  class="w-full bg-transparent text-xs font-mono text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none" />
           <button type="submit" class="btn-secondary px-3 py-1 rounded-lg font-mono text-xs cursor-pointer shrink-0">Run</button>
         </form>
@@ -1053,7 +1126,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         <div class="lg:col-span-5 space-y-5 min-w-0">
           <div class="space-y-1.5">
-            <p class="font-mono text-xs uppercase tracking-widest text-[var(--muted-foreground)]">06 / Connect</p>
+            <p class="font-mono text-xs uppercase tracking-widest text-[var(--muted-foreground)]">07 / Connect</p>
             <h2 id="contact-heading" class="section-title text-2xl sm:text-4xl font-extrabold text-[var(--foreground)]">
               Let’s build something <span class="editorial-italic font-normal">useful</span> together.
             </h2>
@@ -1248,6 +1321,7 @@
       <a href="#work" data-dock-section="work" class="dock-item px-2.5 py-1.5 rounded-xl text-xs font-medium text-[var(--muted-foreground)] shrink-0">Work</a>
       <a href="#demos" data-dock-section="demos" class="dock-item px-2.5 py-1.5 rounded-xl text-xs font-medium text-[var(--muted-foreground)] shrink-0">Sandboxes</a>
       <a href="#background" data-dock-section="background" class="dock-item px-2.5 py-1.5 rounded-xl text-xs font-medium text-[var(--muted-foreground)] shrink-0">Certs</a>
+      <a href="#resume" data-dock-section="resume" class="dock-item px-2.5 py-1.5 rounded-xl text-xs font-medium text-[var(--muted-foreground)] shrink-0">Resume</a>
       <a href="#terminal" data-dock-section="terminal" class="dock-item px-2.5 py-1.5 rounded-xl text-xs font-medium text-[var(--muted-foreground)] shrink-0 hidden sm:inline">CLI</a>
       <span class="w-px h-5 bg-[var(--border)] mx-0.5 shrink-0" aria-hidden="true"></span>
       <button id="dock-accent-btn" type="button" title="Cycle live accent color (Shortcut: A)"
@@ -1267,6 +1341,30 @@
               class="dock-item chip-tint px-2.5 py-1.5 rounded-xl text-xs font-mono font-semibold cursor-pointer shrink-0 tabular-nums">
         ★ <span id="explorer-badge">0/8</span>
       </button>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN INTERACTIVE RESUME MODAL -->
+  <div id="resume-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+    <div id="resume-modal-backdrop" class="fixed inset-0 overlay-backdrop"></div>
+    <div class="relative z-10 w-full sm:max-w-4xl max-h-[94vh] flex flex-col rounded-t-2xl sm:rounded-2xl bg-[var(--card)] border border-[var(--card-border)] shadow-2xl overflow-hidden animate-in">
+      <div class="px-5 py-4 border-b border-[var(--border)] bg-[var(--content)] flex items-center justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-wider text-[var(--muted-foreground)]">Curriculum Vitae · Reader Mode</span>
+          <h3 id="resume-modal-title" class="text-base sm:text-lg font-bold tracking-tight text-[var(--foreground)]">Marlon Jr. Aberte — Software Developer Resume</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="resume-modal-copy" type="button" class="btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer focus-ring">⎘ Copy Text</button>
+          <button id="resume-modal-print" type="button" class="btn-primary px-3.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer focus-ring">🖨 Print / PDF</button>
+          <button id="resume-modal-close" type="button" aria-label="Close fullscreen resume"
+                  class="btn-secondary p-2 rounded-xl cursor-pointer shrink-0 focus-ring">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="resume-modal-body" class="p-4 sm:p-6 overflow-y-auto thin-scroll bg-[var(--content)]/45"></div>
     </div>
   </div>
 

@@ -331,7 +331,9 @@ import {
     farmForecastDays: 60,
     farmAutoStream: false,
     compareIds: [],
-    devPassFlipped: false
+    devPassFlipped: false,
+    resumeMode: 'sheet',
+    resumeFocus: 'all'
   };
 
   // =========================================================================
@@ -2729,12 +2731,358 @@ import {
   });
 
   // =========================================================================
+  // 4C. INTERACTIVE RESUME / CURRICULUM VITAE ENGINE (SHEET, ATS, PRINT, MODAL)
+  // =========================================================================
+  const resumeContainer = document.getElementById('resume-sheet-container');
+  const resumeModal = document.getElementById('resume-modal');
+  const resumeModalBody = document.getElementById('resume-modal-body');
+
+  function buildResumePlainText() {
+    return [
+      'MARLON JR. ABERTE',
+      'Junior Software Developer | Full-Stack Web Developer',
+      'Bulalacao, Oriental Mindoro, Philippines',
+      'Mobile: 09566832892 | Email: abertemarlonjr@gmail.com',
+      'LinkedIn: https://www.linkedin.com/in/marlon-jr-aberte-b54305428',
+      'GitHub: https://github.com/Aberte-m4rlon | Flagship: https://alpasfarm.online/',
+      '',
+      'PROFILE',
+      'Junior Software & Full-Stack Web Developer and BSIT student at Mindoro State University - Bongabong Campus building resilient production web systems across PHP/Laravel, MySQL/PostgreSQL, TypeScript/React, and Python computer vision. Lead developer of ALPASFARM (alpasfarm.online), validated with real end users on ISO/IEC 25010 (3.53/4.00) and UTAUT (3.63/4.00).',
+      '',
+      'EXPERIENCE & FLAGSHIP PRODUCTION SYSTEM',
+      'Lead Developer - ALPASFARM (https://alpasfarm.online/) | Jun 2026 - Nov 2026',
+      '- Engineered 12+ operational modules across 10+ migrations, 15 Eloquent models, 13 controllers, and 35+ responsive Blade views plus React/TypeScript companion PWA (alpasfarm.vercel.app).',
+      '- Integrated Roboflow & YOLO/ONNX computer vision AI Health & Re-ID Scanner, guided 8-view camera screening (Gemini -> Groq fallback), Tapo RTSP Gate Camera counting, and QR ear-tag scanning.',
+      '- Implemented Cloudflare and Google OAuth authentication, automated health alerts, linear-regression weight-growth forecasting, and interactive Chart.js profitability dashboards.',
+      '- Validated software quality and usability with real end users: 3.53 / 4.00 overall mean on ISO/IEC 25010 quality metrics and 3.63 / 4.00 on UTAUT user acceptance standards.',
+      '',
+      'SELECTED SHIPPED SYSTEMS',
+      '- Pamasahe Tracker (PamTrack) | https://pamtrack-rouge.vercel.app — React 18, TypeScript, Leaflet, OSRM, Supabase PostgreSQL (15 LGUs of Oriental Mindoro, strict fare integrity, live trip sharing, offline safety siren).',
+      '- BPLO Permit & Review Portal | https://bplo-0.vercel.app — Laravel, PHP 8.3, Blade, Tailwind CSS, MySQL/SQLite (municipal staff permit review, receipt audit, shared multi-portal schema).',
+      '- Barangay Operations System (BORS) | https://barangay-sage.vercel.app — Node.js, Express, Handlebars, Socket.IO, WebRTC, Sequelize (certificate issuance, realtime channels, PWA).',
+      '- QuickStay | https://quickstay-liart.vercel.app — Laravel, PHP, PostgreSQL, Supabase, Blade, Tailwind CSS (3-role accommodation marketplace, owner-renter messaging, reviews).',
+      '- Lumi & Friends — Learn & Play | https://games-chi-sable.vercel.app — React, TypeScript, Tailwind CSS, Supabase (9 modular early-childhood educational web games).',
+      '',
+      'TECHNICAL SKILLS',
+      '- Languages: PHP, JavaScript, TypeScript, Python, HTML5, CSS3, SQL',
+      '- Frameworks & UI: Laravel 10, React 18, Blade, Tailwind CSS, Bootstrap, Alpine.js, Chart.js, Framer Motion, Node.js, Express, Handlebars',
+      '- Databases & Persistence: MySQL, PostgreSQL, Supabase (RLS, Realtime, Storage), SQLite, Eloquent ORM, Sequelize, TanStack Query, Zod',
+      '- AI, Vision & Geospatial: Roboflow, YOLO / ONNX Runtime, Gemini Vision, Groq Fallback, Tapo RTSP Gateways, OpenStreetMap, Leaflet, OSRM',
+      '- Security & DevOps: Cloudflare, Google OAuth, Socket.IO, WebRTC, Git / GitHub, Docker, Vercel',
+      '',
+      'EDUCATION',
+      'Bachelor of Science in Information Technology | Aug 2023 - Present',
+      'Mindoro State University - Bongabong Campus (Labasan, Bongabong, Oriental Mindoro, Philippines)',
+      'Coursework: Software Development, Database Design & Management, Web Technologies, Networking, System Analysis, UI/UX Design',
+      'Academic Reference: Glenda C. Binay - Instructor, Information Technology Society (ITS), MinSU Bongabong Campus',
+      '',
+      'VERIFIED CERTIFICATIONS & CREDENTIALS (11 TOTAL)',
+      '- Cyber Threat Management - Cisco Networking Academy (NetAcad Verified, Oct 27, 2026)',
+      '- 8th MIMAROPA Regional IT Congress (CODE GREEN 2026) - DWCC School of IT & JPCS (Nov 20, 2026)',
+      '- Inside COASP: Offensive Security for Modern AI Systems (2 CPE) - InfosecTrain (ID: ISTE26x784860812, Aug 12, 2026)',
+      '- Code to Success: Mastering SDLC - Clarendon College / JPCS & PSITE MIMAROPA (Aug 12, 2026)',
+      '- Cloud Computing Essentials: AWS, Azure & Google Cloud - Clarendon College / JPCS & PSITE MIMAROPA (Aug 11, 2026)',
+      '- Plus 6 verified JPCS MinSU & PSITE MIMAROPA certificates in Cybersecurity, AI, UI/UX, and Digital Responsibility'
+    ].join('\n');
+  }
+
+  function resumeMatchClass(tracks) {
+    if (state.resumeFocus === 'all') return '';
+    return tracks.includes(state.resumeFocus) ? 'resume-item-highlight' : 'resume-item-dim';
+  }
+
+  function buildResumeSheetHtml({ isModal = false } = {}) {
+    if (state.resumeMode === 'ats' && !isModal) {
+      const plain = buildResumePlainText();
+      return `
+        <div id="resume-sheet" class="resume-paper max-w-4xl mx-auto rounded-2xl overflow-hidden">
+          <div class="p-6 sm:p-8 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+              <div class="font-mono text-xs uppercase tracking-wider text-[var(--muted-foreground)]">ATS-Parseable Plain Text Resume · Ready to Paste</div>
+              <button type="button" data-resume-action="copy" class="btn-secondary px-3 py-1 rounded-lg font-mono text-xs cursor-pointer">⎘ Copy All</button>
+            </div>
+            <pre class="font-mono text-xs leading-relaxed text-[var(--foreground)] whitespace-pre-wrap break-words bg-[var(--content)]/60 border border-[var(--border)] rounded-xl p-4 sm:p-5 overflow-x-auto">${escapeHtml(plain)}</pre>
+          </div>
+        </div>
+      `;
+    }
+
+    const secondaryProjects = PROJECTS.filter((p) => p.id !== 'alpasfarm');
+    const skillGroups = [
+      { label: 'Languages', items: 'PHP · JavaScript · TypeScript · Python · HTML5 · CSS3 · SQL', tracks: ['civic', 'ai'] },
+      { label: 'Frameworks & UI', items: 'Laravel 10 · React 18 · Blade · Tailwind CSS · Bootstrap · Alpine.js · Chart.js · Framer Motion · Node.js / Express', tracks: ['civic', 'ai'] },
+      { label: 'Databases & Validation', items: 'MySQL · PostgreSQL · Supabase (RLS, Realtime, Storage) · SQLite · Eloquent ORM · Sequelize · TanStack Query · Zod', tracks: ['civic', 'ai'] },
+      { label: 'AI, Vision & Geospatial', items: 'Roboflow · YOLO / ONNX Runtime · Gemini Vision · Groq Fallback · Tapo RTSP Gateways · OpenStreetMap · Leaflet · OSRM', tracks: ['ai'] },
+      { label: 'Security & Shipping', items: 'Cloudflare · Google OAuth · Socket.IO · WebRTC · Git / GitHub · Docker · Vercel', tracks: ['civic', 'ai'] }
+    ];
+
+    const keyCreds = [
+      CREDENTIALS.find((c) => c.id === 'cisco-ctm'),
+      CREDENTIALS.find((c) => c.id === 'mimaropa-8th'),
+      CREDENTIALS.find((c) => c.id === 'infosectrain-coasp'),
+      CREDENTIALS.find((c) => c.id === 'mastering-sdlc'),
+      CREDENTIALS.find((c) => c.id === 'cloud-essentials'),
+      CREDENTIALS.find((c) => c.id === 'minds-meet-interface')
+    ].filter(Boolean);
+
+    return `
+      <article id="${isModal ? 'resume-sheet-modal' : 'resume-sheet'}" class="resume-paper max-w-4xl mx-auto rounded-2xl overflow-hidden">
+        <div class="p-6 sm:p-10 space-y-7">
+          <!-- MASTHEAD -->
+          <header class="resume-block pb-5 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="space-y-1.5 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--foreground)]">Marlon Jr. Aberte</h3>
+                <span class="status-live px-2 py-0.5 rounded-md font-mono text-[11px] font-medium">Open to Roles</span>
+              </div>
+              <p class="text-sm sm:text-base font-semibold text-[var(--primary)]">Junior Software Developer · Full-Stack Web Developer</p>
+              <p class="resume-muted text-xs text-[var(--muted-foreground)]">Bulalacao, Oriental Mindoro, Philippines · BSIT @ Mindoro State University – Bongabong</p>
+            </div>
+
+            <div class="flex flex-col sm:items-end gap-1 font-mono text-xs text-[var(--muted-foreground)] shrink-0">
+              <div class="flex flex-wrap sm:justify-end gap-x-3 gap-y-1">
+                <button type="button" data-resume-copy="abertemarlonjr@gmail.com" title="Copy email"
+                        class="hover:text-[var(--primary)] underline underline-offset-2 cursor-pointer">abertemarlonjr@gmail.com</button>
+                <button type="button" data-resume-copy="09566832892" title="Copy mobile number"
+                        class="hover:text-[var(--primary)] underline underline-offset-2 cursor-pointer">09566832892</button>
+              </div>
+              <div class="flex flex-wrap sm:justify-end gap-x-3 gap-y-1">
+                <a href="https://github.com/Aberte-m4rlon" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">github.com/Aberte-m4rlon</a>
+                <a href="https://www.linkedin.com/in/marlon-jr-aberte-b54305428" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">LinkedIn ↗</a>
+                <a href="https://alpasfarm.online/" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">alpasfarm.online ↗</a>
+              </div>
+            </div>
+          </header>
+
+          <!-- SUMMARY -->
+          <section class="resume-block space-y-2">
+            <h4 class="font-mono text-xs uppercase tracking-widest text-[var(--muted-foreground)] resume-muted">Summary</h4>
+            <p class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed">
+              Junior Software &amp; Full-Stack Web Developer and BSIT student building dependable production systems across <strong>PHP/Laravel</strong>, <strong>MySQL/PostgreSQL</strong>, <strong>TypeScript/React</strong>, and <strong>Python computer vision</strong>. Lead developer of <a href="https://alpasfarm.online/" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] underline underline-offset-2">alpasfarm.online</a>, empirically validated with real end users on <strong>ISO/IEC 25010 (3.53/4.00)</strong> and <strong>UTAUT (3.63/4.00)</strong>.
+            </p>
+          </section>
+
+          <!-- EXPERIENCE / FLAGSHIP -->
+          <section class="resume-block space-y-3 pt-5 border-t border-[var(--border)]">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-mono text-xs uppercase tracking-widest text-[var(--muted-foreground)] resume-muted">Engineering Experience &amp; Flagship System</h4>
+              <span class="font-mono text-[11px] text-[var(--muted-foreground)] resume-no-print">Click title to inspect</span>
+            </div>
+
+            <div class="resume-item-row ${resumeMatchClass(['civic', 'ai'])} rounded-xl border border-[var(--border)] bg-[var(--content)]/40 p-4 space-y-2.5">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" data-resume-project="alpasfarm" class="text-sm sm:text-base font-bold text-[var(--foreground)] hover:text-[var(--primary)] cursor-pointer text-left">
+                    Lead Developer — ALPASFARM (alpasfarm.online) ↗
+                  </button>
+                  <span class="chip-tint px-2 py-0.5 rounded font-mono text-[11px]">ISO 3.53 · UTAUT 3.63</span>
+                </div>
+                <span class="font-mono text-xs text-[var(--muted-foreground)] shrink-0">Jun 2026 – Nov 2026</span>
+              </div>
+              <ul class="space-y-1.5 text-xs text-[var(--muted-foreground)] resume-muted list-disc pl-4 leading-relaxed">
+                <li>Engineered 12+ operational modules across 10+ migrations, 15 Eloquent models, 13 controllers, and 35+ responsive Blade views plus React/TypeScript companion PWA (<span class="font-mono text-[var(--foreground)]">alpasfarm.vercel.app</span>).</li>
+                <li>Integrated Roboflow &amp; YOLO/ONNX computer vision AI Health &amp; Re-ID Scanner, guided 8-view camera screening (Gemini → Groq fallback), Tapo RTSP Gate Camera counting, and QR ear-tag scanning.</li>
+                <li>Implemented Cloudflare and Google OAuth authentication, automated health alerts, linear-regression weight-growth forecasting, and interactive Chart.js profitability dashboards.</li>
+                <li>Validated software quality and usability with real end users: <strong>3.53 / 4.00</strong> overall mean on ISO/IEC 25010 quality metrics and <strong>3.63 / 4.00</strong> on UTAUT user acceptance standards.</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- SHIPPED SOFTWARE SYSTEMS -->
+          <section class="resume-block space-y-3 pt-5 border-t border-[var(--border)]">
+            <h4 class="font-mono text-xs uppercase tracking-widest text-[var(--muted-foreground)] resume-muted">Selected Shipped Systems</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${secondaryProjects.map((p) => {
+                const tracks = [
+                  ...(p.categories.includes('Civic Tech') || p.stack.some((s) => s.includes('Laravel')) ? ['civic'] : []),
+                  ...(p.stack.some((s) => s.includes('React') || s.includes('TypeScript')) || p.categories.includes('AI & Vision') ? ['ai'] : [])
+                ];
+                return `
+                  <button type="button" data-resume-project="${p.id}"
+                          class="resume-item-row ${resumeMatchClass(tracks)} text-left rounded-xl border border-[var(--border)] bg-[var(--content)]/35 hover:border-[var(--primary)] p-3.5 space-y-1.5 cursor-pointer focus-ring">
+                    <div class="flex items-start justify-between gap-2">
+                      <span class="text-xs sm:text-sm font-bold text-[var(--foreground)]">${escapeHtml(p.name)}</span>
+                      <span class="font-mono text-[11px] text-[var(--muted-foreground)] shrink-0">${escapeHtml(p.year)}</span>
+                    </div>
+                    <p class="text-xs text-[var(--muted-foreground)] resume-muted leading-snug line-clamp-2">${escapeHtml(p.tagline)}</p>
+                    <div class="font-mono text-[11px] text-[var(--primary)] truncate">${escapeHtml(p.stack.slice(0, 5).join(' · '))}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- TECHNICAL SKILLS -->
+          <section class="resume-block space-y-2.5 pt-5 border-t border-[var(--border)]">
+            <h4 class="font-mono text-xs uppercase tracking-widest text-[var(--muted-foreground)] resume-muted">Technical Skills</h4>
+            <div class="space-y-1.5 text-xs">
+              ${skillGroups.map((g) => `
+                <div class="resume-item-row ${resumeMatchClass(g.tracks)} grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-3 py-1 px-2 rounded-lg border border-transparent">
+                  <div class="sm:col-span-3 font-mono font-semibold text-[var(--foreground)]">${escapeHtml(g.label)}</div>
+                  <div class="sm:col-span-9 text-[var(--muted-foreground)] resume-muted">${escapeHtml(g.items)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- EDUCATION & CERTIFICATIONS -->
+          <section class="resume-block grid grid-cols-1 md:grid-cols-12 gap-5 pt-5 border-t border-[var(--border)]">
+            <div class="md:col-span-5 space-y-2">
+              <h4 class="font-mono text-xs uppercase tracking-widest text-[var(--muted-foreground)] resume-muted">Education &amp; Reference</h4>
+              <div class="space-y-1">
+                <div class="text-xs sm:text-sm font-bold text-[var(--foreground)]">BS in Information Technology</div>
+                <div class="text-xs font-medium text-[var(--foreground)]">Mindoro State University – Bongabong Campus</div>
+                <div class="font-mono text-[11px] text-[var(--muted-foreground)] resume-muted">Aug 2023 – Present · Oriental Mindoro, PH</div>
+                <p class="text-xs text-[var(--muted-foreground)] resume-muted pt-1 leading-relaxed">
+                  Coursework: Software Development, Database Design &amp; Management, Web Technologies, Networking, System Analysis, UI/UX Design.
+                </p>
+                <div class="pt-2 text-xs text-[var(--muted-foreground)] resume-muted">
+                  <strong class="text-[var(--foreground)]">Reference:</strong> Glenda C. Binay — Instructor, ITS (MinSU Bongabong)
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-7 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-mono text-xs uppercase tracking-widest text-[var(--muted-foreground)] resume-muted">Verified Credentials (11 Total)</h4>
+                <a href="#background" class="font-mono text-[11px] text-[var(--link)] hover:underline resume-no-print">3D Stack →</a>
+              </div>
+              <ul class="space-y-1.5 text-xs">
+                ${keyCreds.map((c) => `
+                  <li class="flex items-baseline justify-between gap-2">
+                    ${c.image
+                      ? `<button type="button" data-resume-cert="${c.id}" class="text-left text-[var(--foreground)] hover:text-[var(--primary)] hover:underline cursor-pointer truncate">${escapeHtml(c.title)}</button>`
+                      : `<span class="text-[var(--foreground)] truncate">${escapeHtml(c.title)} <span class="font-mono text-[11px] text-[var(--primary)]">(${escapeHtml(c.badge || 'Verified')})</span></span>`
+                    }
+                    <span class="font-mono text-[11px] text-[var(--muted-foreground)] resume-muted shrink-0">${escapeHtml(c.date)}</span>
+                  </li>
+                `).join('')}
+              </ul>
+              <p class="text-[11px] font-mono text-[var(--muted-foreground)] resume-muted pt-1">
+                + 5 additional verified JPCS MinSU &amp; PSITE MIMAROPA cybersecurity, AI &amp; software certificates
+              </p>
+            </div>
+          </section>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderResume() {
+    if (!resumeContainer) return;
+    resumeContainer.innerHTML = buildResumeSheetHtml({ isModal: false });
+    if (resumeModal && !resumeModal.classList.contains('hidden') && resumeModalBody) {
+      resumeModalBody.innerHTML = buildResumeSheetHtml({ isModal: true });
+    }
+  }
+
+  function openResumeModal() {
+    if (!resumeModal || !resumeModalBody) return;
+    resumeModalBody.innerHTML = buildResumeSheetHtml({ isModal: true });
+    resumeModal.classList.remove('hidden');
+    sfx.play('switch');
+  }
+
+  function closeResumeModal() {
+    if (!resumeModal) return;
+    resumeModal.classList.add('hidden');
+  }
+
+  function printResumePdf() {
+    if (state.resumeMode === 'ats') {
+      state.resumeMode = 'sheet';
+      document.querySelectorAll('[data-resume-mode]').forEach((b) => {
+        const active = b.dataset.resumeMode === 'sheet';
+        b.setAttribute('aria-selected', String(active));
+        b.classList.toggle('text-[var(--muted-foreground)]', !active);
+      });
+      renderResume();
+    }
+    if (resumeModal && !resumeModal.classList.contains('hidden')) {
+      closeResumeModal();
+    }
+    sfx.play('click');
+    setTimeout(() => window.print(), 60);
+  }
+
+  function bindResumeClicks(root) {
+    if (!root) return;
+    root.addEventListener('click', (e) => {
+      const projBtn = e.target.closest('[data-resume-project]');
+      if (projBtn) {
+        if (resumeModal && !resumeModal.classList.contains('hidden')) closeResumeModal();
+        openProjectModal(projBtn.dataset.resumeProject);
+        return;
+      }
+      const certBtn = e.target.closest('[data-resume-cert]');
+      if (certBtn) {
+        if (resumeModal && !resumeModal.classList.contains('hidden')) closeResumeModal();
+        openCertModal(certBtn.dataset.resumeCert);
+        return;
+      }
+      const copyVal = e.target.closest('[data-resume-copy]');
+      if (copyVal) {
+        copyText(copyVal.dataset.resumeCopy, `Copied ${copyVal.dataset.resumeCopy}`);
+        return;
+      }
+      const actionBtn = e.target.closest('[data-resume-action]');
+      if (actionBtn && actionBtn.dataset.resumeAction === 'copy') {
+        copyText(buildResumePlainText(), 'Full ATS plain-text resume copied');
+      }
+    });
+  }
+  bindResumeClicks(resumeContainer);
+  bindResumeClicks(resumeModalBody);
+
+  document.querySelectorAll('[data-resume-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.resumeMode = btn.dataset.resumeMode;
+      sfx.play('click');
+      document.querySelectorAll('[data-resume-mode]').forEach((b) => {
+        const active = b.dataset.resumeMode === state.resumeMode;
+        b.setAttribute('aria-selected', String(active));
+        b.classList.toggle('text-[var(--muted-foreground)]', !active);
+      });
+      renderResume();
+    });
+  });
+
+  const resumeFocusBar = document.getElementById('resume-focus-bar');
+  if (resumeFocusBar) {
+    resumeFocusBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-resume-focus]');
+      if (!btn) return;
+      state.resumeFocus = btn.dataset.resumeFocus;
+      sfx.play('switch');
+      document.querySelectorAll('[data-resume-focus]').forEach((b) => {
+        const active = b.dataset.resumeFocus === state.resumeFocus;
+        b.setAttribute('aria-selected', String(active));
+        b.classList.toggle('text-[var(--muted-foreground)]', !active);
+      });
+      renderResume();
+    });
+  }
+
+  document.getElementById('resume-copy-btn')?.addEventListener('click', () => {
+    copyText(buildResumePlainText(), 'Full ATS plain-text resume copied');
+  });
+  document.getElementById('resume-print-btn')?.addEventListener('click', printResumePdf);
+  document.getElementById('resume-fullscreen-btn')?.addEventListener('click', openResumeModal);
+  document.getElementById('resume-modal-close')?.addEventListener('click', closeResumeModal);
+  document.getElementById('resume-modal-backdrop')?.addEventListener('click', closeResumeModal);
+  document.getElementById('resume-modal-copy')?.addEventListener('click', () => {
+    copyText(buildResumePlainText(), 'Full ATS plain-text resume copied');
+  });
+  document.getElementById('resume-modal-print')?.addEventListener('click', printResumePdf);
+
+  // =========================================================================
   // 5. INTERACTIVE DEVELOPER CLI (LIVE UI CONTROL + TAB AUTOCOMPLETE)
   // =========================================================================
   const cliOutput = document.getElementById('cli-output');
   const cliInput = document.getElementById('cli-input');
   const CLI_COMPLETIONS = [
-    'help', 'whoami', 'education', 'certs', 'certs 1', 'certs 5', 'resume',
+    'help', 'whoami', 'education', 'certs', 'certs 1', 'certs 5',
+    'resume', 'resume open', 'resume print', 'resume copy', 'resume ats',
     'ls projects', 'open alpasfarm', 'open pamtrack', 'open bplo', 'open games',
     'compare alpasfarm pamtrack', 'play', 'flip',
     'demo pam', 'demo farm', 'demo arcade', 'demo lab',
@@ -2776,8 +3124,8 @@ import {
         '  whoami                  — Developer profile, location & summary',
         '  education               — Degree, university & academic reference',
         '  certs / certs <1-10>    — List credentials or open named certificate #N',
-        '  resume                  — Concise resume snapshot with ISO/UTAUT scores',
-        '  ls projects             — List all 7 featured repositories',
+        '  resume [open|print|copy]— Show resume snapshot, jump to sheet, print PDF, or copy',
+        '  ls projects             — List all 6 featured repositories',
         '  open <project>          — Open interactive case study (e.g. open alpasfarm)',
         '  compare <a> <b>         — Compare 2 systems side-by-side (e.g. compare alpasfarm pamtrack)',
         '  play                    — Launch the 20s Code Sprint Bug-Squash Mini-Game',
@@ -2830,7 +3178,8 @@ import {
       }
       return;
     }
-    if (lower === 'resume') {
+    if (lower === 'resume' || lower === 'cv') {
+      document.getElementById('resume')?.scrollIntoView({ behavior: 'smooth' });
       appendCliLine(trimmed, [
         '=== MARLON JR. ABERTE — SOFTWARE DEVELOPER RESUME SNAPSHOT ===',
         'Bulalacao, Oriental Mindoro, PH | 09566832892 | abertemarlonjr@gmail.com',
@@ -2839,8 +3188,36 @@ import {
         '  • Roboflow CV AI Health & Re-ID Scanner, Gate Camera counting, QR ear-tag scanning',
         '  • Cloudflare + Google OAuth, linear-regression weight forecasting, Chart.js dashboards',
         '  • End-user validation: 3.53 / 4.00 (ISO/IEC 25010) & 3.63 / 4.00 (UTAUT)',
-        'BSIT — Mindoro State University – Bongabong Campus (Aug 2023 – Present)'
+        'BSIT — Mindoro State University – Bongabong Campus (Aug 2023 – Present)',
+        'Tip: Scrolled to #resume section. Run "resume open", "resume print", "resume ats", or "resume copy".'
       ]);
+      return;
+    }
+    if (lower === 'resume open' || lower === 'resume modal') {
+      openResumeModal();
+      appendCliLine(trimmed, ['Opened Fullscreen Interactive Resume sheet.']);
+      return;
+    }
+    if (lower === 'resume print' || lower === 'resume pdf') {
+      appendCliLine(trimmed, ['Launching clean A4/Letter PDF print dialog for Marlon Jr. Aberte Resume...']);
+      printResumePdf();
+      return;
+    }
+    if (lower === 'resume copy') {
+      copyText(buildResumePlainText(), 'Full ATS plain-text resume copied');
+      appendCliLine(trimmed, ['Copied full ATS plain-text resume to clipboard.']);
+      return;
+    }
+    if (lower === 'resume ats') {
+      state.resumeMode = 'ats';
+      document.querySelectorAll('[data-resume-mode]').forEach((b) => {
+        const active = b.dataset.resumeMode === 'ats';
+        b.setAttribute('aria-selected', String(active));
+        b.classList.toggle('text-[var(--muted-foreground)]', !active);
+      });
+      renderResume();
+      document.getElementById('resume')?.scrollIntoView({ behavior: 'smooth' });
+      appendCliLine(trimmed, ['Switched #resume section to ATS Plain Text mode.']);
       return;
     }
     if (lower === 'ls projects' || lower === 'projects' || lower === 'ls') {
@@ -3257,6 +3634,24 @@ import {
       action: () => openProjectModal(p.id)
     })),
     {
+      title: 'View Interactive Resume / CV',
+      subtitle: 'Scroll to formatted sheet, switch ATS plain text, or inspect credentials',
+      tag: 'Resume',
+      action: () => { document.getElementById('resume')?.scrollIntoView({ behavior: 'smooth' }); }
+    },
+    {
+      title: 'Open Fullscreen Resume Reader',
+      subtitle: 'Read Marlon Jr. Aberte CV in distraction-free modal view',
+      tag: 'Resume',
+      action: openResumeModal
+    },
+    {
+      title: 'Print / Save Resume as PDF',
+      subtitle: 'Clean A4 / Letter print layout with zero portfolio chrome',
+      tag: 'PDF',
+      action: printResumePdf
+    },
+    {
       title: 'Play Code Sprint — 20s Bug-Squash Mini-Game',
       subtitle: 'Interactive canvas arcade with combos & high scores',
       tag: 'Arcade',
@@ -3442,6 +3837,7 @@ import {
     if (e.key === 'Escape') {
       if (!cmdModal.classList.contains('hidden')) closeCmdPalette();
       else if (!shortcutsModal.classList.contains('hidden')) closeShortcutsModal();
+      else if (resumeModal && !resumeModal.classList.contains('hidden')) closeResumeModal();
       else if (!compareModal.classList.contains('hidden')) closeCompareModal();
       else if (!certModal.classList.contains('hidden')) closeCertModal();
       else if (!projectModal.classList.contains('hidden')) closeProjectModal();
@@ -3573,6 +3969,7 @@ import {
   renderProjects();
   renderCapabilities();
   renderCredentials();
+  renderResume();
   populateMindoroSelects();
   updatePamtrackUI();
   renderFarmAnimals();
