@@ -113,7 +113,7 @@ export default async function handler(req, res) {
       } catch {
         outcome = 'relay_challenge';
         provider = 'formsubmit';
-        return res.status(502).json({ ok: false, fallbackBrowser: true, error: 'Upstream relay returned non-JSON' });
+        return res.status(200).json({ ok: false, fallbackBrowser: true, error: 'Upstream relay requires browser submit' });
       }
 
       const successFlag = data.success === true || data.success === 'true';
@@ -140,7 +140,7 @@ export default async function handler(req, res) {
 
       outcome = 'relay_error';
       provider = 'formsubmit';
-      return res.status(502).json({
+      return res.status(200).json({
         ok: false,
         fallbackBrowser: true,
         error: data.message || 'Delivery relay rejected the request',
@@ -149,7 +149,7 @@ export default async function handler(req, res) {
       console.error('FormSubmit relay error:', err);
       outcome = 'relay_error';
       provider = 'formsubmit';
-      return res.status(502).json({ ok: false, fallbackBrowser: true, error: 'Relay network error' });
+      return res.status(200).json({ ok: false, fallbackBrowser: true, error: 'Relay network error' });
     }
   } finally {
     metric('contact.submissions', 1, { outcome, provider });
