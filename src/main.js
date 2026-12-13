@@ -191,36 +191,8 @@ import {
       ]
     },
     {
-      id: 'trackiffy',
-      index: '05',
-      name: 'Trackiffy',
-      repo: 'Aberte-m4rlon/Trackiffy',
-      tagline: 'Multi-Role Public Budget, Project & Disbursement Transparency Tracker',
-      categories: ['Civic Tech', 'Full-Stack'],
-      layers: ['civic', 'data'],
-      year: '2025',
-      liveUrl: 'https://trackiffy-two.vercel.app',
-      repoUrl: 'https://github.com/Aberte-m4rlon/Trackiffy',
-      previewImg: '/previews/trackiffy.jpg',
-      iframeAllowed: true,
-      summary: 'Civic accountability web application tracking community budgets, infrastructure projects, and disbursements across five dedicated role views—Captain, Treasurer, Auditor, Project Officer, and Citizen.',
-      problem: 'Tracking how local public funds move from budget allocation to project disbursement requires strict separation of duties and readable citizen-facing reports.',
-      solution: 'Implemented five tailored dashboards over a MySQL/Sequelize ledger with Chart.js visual breakdowns, PDFKit audit document generation, and one-click CSV data exports.',
-      stack: ['Node.js', 'Express', 'Sequelize', 'MySQL', 'Chart.js', 'PDFKit', 'Tailwind CSS'],
-      highlights: [
-        'Five dedicated role dashboards: Citizen, Barangay Captain, Treasurer, Project Officer, and Auditor',
-        'Disbursement creation, budget tracking, and immutable audit trail screens',
-        'Automated PDFKit financial reports and JSON-to-CSV export pipelines'
-      ],
-      architecture: [
-        { layer: 'Role Views', detail: '5 Tailored Dashboards (Citizen, Captain, Treasurer, Project Officer, Auditor) + Chart.js' },
-        { layer: 'Export & Reporting', detail: 'Server-Side PDFKit Report Builder + json2csv Data Exporter' },
-        { layer: 'Ledger Database', detail: 'Express + Sequelize ORM + MySQL Seeded Project/Disbursement Schema' }
-      ]
-    },
-    {
       id: 'quickstay',
-      index: '06',
+      index: '05',
       name: 'QuickStay',
       repo: 'Aberte-m4rlon/quickstay',
       tagline: 'Three-Sided Property Rental, Inquiry & Direct Messaging Platform',
@@ -248,7 +220,7 @@ import {
     },
     {
       id: 'games',
-      index: '07',
+      index: '06',
       name: 'Lumi & Friends — Learn & Play',
       repo: 'Aberte-m4rlon/games',
       tagline: 'Interactive 9-Module Early-Childhood Educational Web Arcade',
@@ -292,8 +264,8 @@ import {
       short: 'Backend & Civic',
       headline: 'Multi-role relational backends built for data integrity and daily operations.',
       description: 'Experienced designing relational MySQL and PostgreSQL schemas, REST APIs, Eloquent/Sequelize models, secure OAuth/Cloudflare authentication, and multi-role municipal portals.',
-      skills: ['Laravel 10', 'PHP', 'MySQL', 'PostgreSQL', 'Node.js', 'Express', 'Sequelize', 'Supabase', 'PDFKit'],
-      projectIds: ['alpasfarm', 'bplo', 'barangay', 'trackiffy', 'quickstay', 'pamtrack']
+      skills: ['Laravel 10', 'PHP', 'MySQL', 'PostgreSQL', 'Node.js', 'Express', 'Sequelize', 'Supabase'],
+      projectIds: ['alpasfarm', 'bplo', 'barangay', 'quickstay', 'pamtrack']
     },
     {
       id: 'ai',
@@ -462,13 +434,13 @@ import {
       phrase: 'scalable web apps',
       layer: 'frontend',
       category: 'Full-Stack',
-      note: 'Full-stack product engineering from database migrations and REST APIs to responsive Blade, Tailwind, and React/TypeScript PWAs — shipped across <strong class="text-[var(--foreground)] font-semibold">6 production &amp; academic full-stack systems</strong>.'
+      note: 'Full-stack product engineering from database migrations and REST APIs to responsive Blade, Tailwind, and React/TypeScript PWAs — shipped across <strong class="text-[var(--foreground)] font-semibold">5 production &amp; academic full-stack systems</strong>.'
     },
     civic: {
       phrase: 'Mindoro LGUs',
       layer: 'civic',
       category: 'Civic Tech',
-      note: 'Building transparent, dependable municipal software for Oriental Mindoro — including <strong class="text-[var(--foreground)] font-semibold">PamTrack</strong> (15 LGUs), <strong class="text-[var(--foreground)] font-semibold">BPLO Permit Portal</strong>, <strong class="text-[var(--foreground)] font-semibold">Barangay Operations (BORS)</strong>, and <strong class="text-[var(--foreground)] font-semibold">Trackiffy</strong>.'
+      note: 'Building transparent, dependable municipal software for Oriental Mindoro — including <strong class="text-[var(--foreground)] font-semibold">PamTrack</strong> (15 LGUs), <strong class="text-[var(--foreground)] font-semibold">BPLO Permit Portal</strong>, and <strong class="text-[var(--foreground)] font-semibold">Barangay Operations (BORS)</strong>.'
     },
     ai: {
       phrase: 'smart vision farms',
@@ -971,11 +943,9 @@ import {
           ? 'ISO 3.53 · UTAUT 3.63'
           : p.id === 'pamtrack'
             ? '15 LGUs · OSRM Routing'
-            : p.id === 'trackiffy'
-              ? '5 Role Dashboards'
-              : p.id === 'games'
-                ? '9 Mini-Games'
-                : p.year;
+            : p.id === 'games'
+              ? '9 Mini-Games'
+              : p.year;
         const previewBlock = p.previewImg ? `
           <button type="button" data-open-project="${p.id}" data-cursor="PREVIEW"
                   class="relative block w-full overflow-hidden border-b border-[var(--border)] bg-[var(--content)] text-left cursor-pointer focus-ring group/preview"
