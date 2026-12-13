@@ -234,7 +234,7 @@ header, main, footer {
   display: inline;
 }
 
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+@media (max-width: 767px), (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
   #cursor-ring {
     display: none !important;
   }

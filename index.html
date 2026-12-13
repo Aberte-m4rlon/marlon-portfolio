@@ -43,9 +43,9 @@
   <header class="sticky top-0 z-40 nav-glass">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="#top" id="brand-home" class="flex items-center gap-3 min-w-0 focus-ring rounded-lg py-1 group" data-cursor="TOP">
-        <span class="w-9 h-9 rounded-xl flex items-center justify-center font-mono text-xs font-bold shrink-0 shadow-sm transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-3"
-              style="background-color: var(--primary); color: var(--primary-foreground);">
-          MA
+        <span class="w-9 h-9 rounded-xl overflow-hidden shrink-0 border border-[var(--primary)]/40 shadow-sm transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-3 bg-[var(--content)]">
+          <img src="/avatar.jpg" alt="Marlon Jr. Aberte" width="36" height="36"
+               class="w-full h-full object-cover object-top block" />
         </span>
         <div class="min-w-0 leading-tight">
           <div class="text-sm font-bold tracking-tight truncate">Marlon Jr. Aberte</div>
@@ -63,7 +63,7 @@
         <a href="#contact" id="nav-contact" data-nav-section="contact" class="nav-link px-3 py-1.5 rounded-lg text-xs font-medium focus-ring">Contact</a>
       </nav>
 
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <button id="sound-toggle-btn" type="button" aria-pressed="false"
                 class="btn-secondary focus-ring p-2 rounded-xl cursor-pointer inline-flex items-center justify-center"
                 aria-label="Enable tactile sound effects" title="Toggle tactile UI sound FX">
@@ -87,13 +87,13 @@
         </button>
 
         <button id="cmd-palette-trigger" type="button"
-                class="btn-secondary focus-ring inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer"
+                class="btn-secondary focus-ring inline-flex items-center gap-2 p-2 sm:px-3 sm:py-1.5 rounded-xl text-xs font-medium cursor-pointer"
                 aria-label="Open command palette">
-          <svg class="w-3.5 h-3.5 text-[var(--muted-foreground)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[var(--muted-foreground)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
           </svg>
           <span class="hidden sm:inline">Jump</span>
-          <kbd class="font-mono text-xs px-1.5 py-0.5 rounded-md bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">⌘K</kbd>
+          <kbd class="hidden sm:inline font-mono text-xs px-1.5 py-0.5 rounded-md bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">⌘K</kbd>
         </button>
 
         <button id="mobile-menu-toggle" type="button"
@@ -588,17 +588,17 @@
           <!-- Left: Smart Gate Live CV Feed + Animal Selector -->
           <div class="lg:col-span-5 space-y-4 min-w-0">
             <div class="rounded-2xl p-4 surface-subtle space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <span class="live-dot" aria-hidden="true"></span>
-                  <span class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Tapo RTSP Gate CV</span>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="live-dot shrink-0" aria-hidden="true"></span>
+                  <span class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)] truncate">Tapo RTSP Gate CV</span>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2 shrink-0">
                   <button id="farm-autostream-btn" type="button" aria-pressed="false"
-                          class="tab-pill px-2 py-0.5 rounded-md border border-[var(--border)] text-[11px] font-mono cursor-pointer">
+                          class="tab-pill whitespace-nowrap shrink-0 px-2.5 py-0.5 rounded-md border border-[var(--border)] text-[11px] font-mono cursor-pointer">
                     Auto-Stream
                   </button>
-                  <button id="farm-reset-gate" type="button" class="text-xs font-mono text-[var(--link)] hover:underline cursor-pointer">Reset</button>
+                  <button id="farm-reset-gate" type="button" class="text-xs font-mono text-[var(--link)] hover:underline cursor-pointer shrink-0">Reset</button>
                 </div>
               </div>
 
@@ -1297,28 +1297,28 @@
       <ul id="explorer-list" class="space-y-1.5 text-xs"></ul>
     </div>
 
-    <div class="dock-glass rounded-2xl px-2 py-1.5 flex items-center gap-1 overflow-x-auto no-scrollbar" role="toolbar" aria-label="Floating interactive dock">
-      <a href="#work" data-dock-section="work" class="dock-item px-2.5 py-1.5 rounded-xl text-xs font-medium text-[var(--muted-foreground)] shrink-0">Work</a>
-      <a href="#demos" data-dock-section="demos" class="dock-item px-2.5 py-1.5 rounded-xl text-xs font-medium text-[var(--muted-foreground)] shrink-0">Sandboxes</a>
-      <a href="#background" data-dock-section="background" class="dock-item px-2.5 py-1.5 rounded-xl text-xs font-medium text-[var(--muted-foreground)] shrink-0">Certs</a>
-      <a href="#resume" data-dock-section="resume" class="dock-item px-2.5 py-1.5 rounded-xl text-xs font-medium text-[var(--muted-foreground)] shrink-0">Resume</a>
+    <div class="dock-glass rounded-2xl px-1.5 sm:px-2 py-1 sm:py-1.5 flex items-center gap-0.5 sm:gap-1 overflow-x-auto no-scrollbar" role="toolbar" aria-label="Floating interactive dock">
+      <a href="#work" data-dock-section="work" class="dock-item px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-medium text-[var(--muted-foreground)] shrink-0">Work</a>
+      <a href="#demos" data-dock-section="demos" class="dock-item px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-medium text-[var(--muted-foreground)] shrink-0">Lab</a>
+      <a href="#background" data-dock-section="background" class="dock-item px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-medium text-[var(--muted-foreground)] shrink-0">Certs</a>
+      <a href="#resume" data-dock-section="resume" class="dock-item px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-medium text-[var(--muted-foreground)] shrink-0">Resume</a>
       <a href="#terminal" data-dock-section="terminal" class="dock-item px-2.5 py-1.5 rounded-xl text-xs font-medium text-[var(--muted-foreground)] shrink-0 hidden sm:inline">CLI</a>
-      <span class="w-px h-5 bg-[var(--border)] mx-0.5 shrink-0" aria-hidden="true"></span>
+      <span class="w-px h-4 sm:h-5 bg-[var(--border)] mx-0.5 shrink-0" aria-hidden="true"></span>
       <button id="dock-accent-btn" type="button" title="Cycle live accent color (Shortcut: A)"
-              class="dock-item px-2.5 py-1.5 rounded-xl text-xs font-mono text-[var(--foreground)] cursor-pointer shrink-0 inline-flex items-center gap-1.5">
+              class="dock-item px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-xl text-xs font-mono text-[var(--foreground)] cursor-pointer shrink-0 inline-flex items-center gap-1.5">
         <span class="w-2.5 h-2.5 rounded-full" style="background-color: var(--primary);"></span>
         <span class="hidden sm:inline">Accent</span>
       </button>
       <button id="dock-shortcuts-btn" type="button" title="Keyboard shortcuts & Easter eggs (?)"
-              class="dock-item px-2 py-1.5 rounded-xl text-xs font-mono text-[var(--muted-foreground)] cursor-pointer shrink-0">
+              class="dock-item hidden sm:inline-flex px-2 py-1.5 rounded-xl text-xs font-mono text-[var(--muted-foreground)] cursor-pointer shrink-0">
         ?
       </button>
       <button id="dock-cmd-btn" type="button" title="Open Command Palette (⌘K)"
-              class="dock-item px-2.5 py-1.5 rounded-xl text-xs font-mono text-[var(--muted-foreground)] cursor-pointer shrink-0">
+              class="dock-item hidden sm:inline-flex px-2.5 py-1.5 rounded-xl text-xs font-mono text-[var(--muted-foreground)] cursor-pointer shrink-0">
         ⌘K
       </button>
       <button id="explorer-btn" type="button" aria-expanded="false" aria-controls="explorer-popover"
-              class="dock-item chip-tint px-2.5 py-1.5 rounded-xl text-xs font-mono font-semibold cursor-pointer shrink-0 tabular-nums">
+              class="dock-item chip-tint px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-mono font-semibold cursor-pointer shrink-0 tabular-nums">
         ★ <span id="explorer-badge">0/8</span>
       </button>
     </div>
@@ -1328,27 +1328,27 @@
   <div id="resume-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
     <div id="resume-modal-backdrop" class="fixed inset-0 overlay-backdrop"></div>
     <div class="relative z-10 w-full sm:max-w-4xl max-h-[94vh] flex flex-col rounded-t-2xl sm:rounded-2xl bg-[var(--card)] border border-[var(--card-border)] shadow-2xl overflow-hidden animate-in">
-      <div class="px-5 py-4 border-b border-[var(--border)] bg-[var(--content)] flex items-center justify-between gap-4">
-        <div>
-          <span class="font-mono text-xs uppercase tracking-wider text-[var(--muted-foreground)]">Curriculum Vitae · Reader Mode</span>
-          <h3 id="resume-modal-title" class="text-base sm:text-lg font-bold tracking-tight text-[var(--foreground)]">Marlon Jr. Aberte — Software Developer Resume</h3>
+      <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-[var(--border)] bg-[var(--content)] flex flex-wrap items-center justify-between gap-2.5 sm:gap-4">
+        <div class="order-1 min-w-0 flex-1">
+          <span class="font-mono text-[11px] sm:text-xs uppercase tracking-wider text-[var(--muted-foreground)] block">Curriculum Vitae · Reader Mode</span>
+          <h3 id="resume-modal-title" class="text-sm sm:text-lg font-bold tracking-tight text-[var(--foreground)] truncate">Marlon Jr. Aberte — Software Developer Resume</h3>
         </div>
-        <div class="flex items-center gap-2 shrink-0">
+        <button id="resume-modal-close" type="button" aria-label="Close fullscreen resume"
+                class="order-2 sm:order-3 btn-secondary p-2 rounded-xl cursor-pointer shrink-0 focus-ring">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+        <div class="order-3 sm:order-2 w-full sm:w-auto flex flex-wrap items-center gap-2 shrink-0">
           <a href="/resume/Marlon_Jr_Aberte_Software_Developer_Resume.pdf" target="_blank" rel="noopener noreferrer"
              class="btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium focus-ring">Open PDF ↗</a>
           <button id="resume-modal-print" type="button"
                   class="btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer focus-ring">🖨 Print</button>
           <a href="/resume/Marlon_Jr_Aberte_Software_Developer_Resume.pdf" download="Marlon_Jr_Aberte_Software_Developer_Resume.pdf"
              class="btn-primary px-3.5 py-1.5 rounded-xl text-xs font-semibold focus-ring">⬇ Download PDF</a>
-          <button id="resume-modal-close" type="button" aria-label="Close fullscreen resume"
-                  class="btn-secondary p-2 rounded-xl cursor-pointer shrink-0 focus-ring">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <path d="M18 6 6 18M6 6l12 12"/>
-            </svg>
-          </button>
         </div>
       </div>
-      <div id="resume-modal-body" class="p-4 sm:p-6 overflow-y-auto thin-scroll bg-[var(--content)]/45"></div>
+      <div id="resume-modal-body" class="p-3 sm:p-6 overflow-y-auto thin-scroll bg-[var(--content)]/45"></div>
     </div>
   </div>
 
@@ -1453,7 +1453,7 @@
         </button>
       </div>
 
-      <div id="cert-zoom-stage" class="p-4 sm:p-6 bg-[var(--content)]/60 flex items-center justify-center relative" style="min-height: 360px; max-height: 66vh;">
+      <div id="cert-zoom-stage" class="p-4 sm:p-6 bg-[var(--content)]/60 flex items-center justify-center relative min-h-[220px] sm:min-h-[360px] max-h-[66vh]">
         <img id="cert-modal-img" alt="Official named certificate full preview" draggable="false"
              class="w-full max-h-[60vh] object-contain rounded-xl border border-[var(--border)] shadow-lg bg-white" />
       </div>
