@@ -13,7 +13,7 @@ Read this site to review Marlon Jr. Aberte's shipped engineering projects (ALPAS
 ## Key Production Systems
 - [ALPASFARM](https://alpasfarm.online/): Smart livestock management, Roboflow/YOLO health & gate CV, ISO/IEC 25010 3.53/4.00 & UTAUT 3.63/4.00.
 - [PamTrack](https://pamtrack-rouge.vercel.app): Oriental Mindoro commuter fare monitor and OSRM/Leaflet safety app.
-- [BPLO Review Portal](https://bplo-0.vercel.app): Laravel municipal business permit review portal.
+- [BPLO Review Portal](https://bplo-0.vercel.app): Municipality of Bongabong Laravel business permit application, review, and QR verification portal.
 - [Barangay Operations System](https://barangay-sage.vercel.app): Express, Socket.IO, WebRTC barangay management.
-- [QuickStay](https://quickstay-liart.vercel.app): Laravel + Supabase three-sided accommodation marketplace.
-- [Lumi & Friends](https://games-chi-sable.vercel.app): 9-module React + TypeScript educational arcade.
+- [QuickStay](https://quickstay-liart.vercel.app): Laravel + Supabase verified boarding houses marketplace across Mindoro.
+- [Lumi & Friends](https://games-chi-sable.vercel.app): 9-module React + TypeScript Play & Learn Studio with daily quests and XP.

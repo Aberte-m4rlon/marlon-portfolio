@@ -15,10 +15,10 @@ Use this portfolio to inspect Marlon Jr. Aberte's production web systems, civic 
 ## Shipped Systems
 1. **ALPASFARM** (https://alpasfarm.online/) — Lead Developer. Production smart livestock platform built with Laravel 10, MySQL, React/TypeScript PWA, Roboflow / YOLO computer vision, Tapo RTSP gate counting, QR ear-tag scanning, linear regression weight forecasting, Cloudflare & Google OAuth. Empirically validated: ISO/IEC 25010 **3.53 / 4.00**, UTAUT **3.63 / 4.00**.
 2. **Pamasahe Tracker (PamTrack)** (https://pamtrack-rouge.vercel.app) — React 18, TypeScript, Tailwind CSS, Leaflet, OSRM routing, Supabase PostgreSQL (15 LGUs of Oriental Mindoro).
-3. **BPLO Permit & Review Portal** (https://bplo-0.vercel.app) — Laravel 10 & PHP 8.3 municipal permit staff review portal.
+3. **BPLO Permit & Review Portal** (https://bplo-0.vercel.app) — Municipality of Bongabong Laravel 10 & PHP 8.3 automated business permit application, tracking, and QR verification portal.
 4. **Barangay Operations System (BORS)** (https://barangay-sage.vercel.app) — Node.js, Express, Handlebars, Socket.IO, WebRTC, Sequelize.
-5. **QuickStay** (https://quickstay-liart.vercel.app) — Three-sided property rental marketplace built with Laravel, Blade, Alpine.js, PostgreSQL/Supabase.
-6. **Lumi & Friends — Learn & Play** (https://games-chi-sable.vercel.app) — 9-module interactive educational arcade built with React, TypeScript, Vite, Supabase.
+5. **QuickStay** (https://quickstay-liart.vercel.app) — Verified boarding houses marketplace across Oriental & Occidental Mindoro built with Laravel, Blade, PostgreSQL/Supabase.
+6. **Lumi & Friends — Play & Learn Studio** (https://games-chi-sable.vercel.app) — 9-module interactive early-learning studio with daily quests & XP built with React, TypeScript, Vite, Supabase.
 
 ## Verified Technical Stack
 - **Frontend:** React 18, TypeScript, Tailwind CSS, Vite, Leaflet, Chart.js

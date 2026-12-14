@@ -140,7 +140,7 @@ import { svgIcon } from './icons.js';
       index: '03',
       name: 'BPLO Permit & Review Portal',
       repo: 'Aberte-m4rlon/BPLO0',
-      tagline: 'Standalone Business Permits & Licensing Office Staff Review System',
+      tagline: 'Municipality of Bongabong — Automated Business Permit & QR Verification Portal',
       categories: ['Civic Tech', 'Full-Stack'],
       layers: ['civic', 'data'],
       year: '2026',
@@ -148,18 +148,18 @@ import { svgIcon } from './icons.js';
       repoUrl: 'https://github.com/Aberte-m4rlon/BPLO0',
       previewImg: '/previews/bplo.jpg',
       iframeAllowed: true,
-      summary: 'Dedicated Laravel staff portal for Business Permits and Licensing Office (BPLO) personnel to review applications, audit requirements and payment receipts, and release verified business permits across a multi-portal LGU ecosystem.',
-      problem: 'Municipal permit processing often fragments across paper folders, separate cashier slips, and disconnected field inspection logs.',
-      solution: 'Architected a decoupled Laravel + Blade review portal connected via shared relational schema and private document storage to both the Applicant portal and Field Inspector system.',
+      summary: 'Official digital BPLO portal for the Municipality of Bongabong, Oriental Mindoro enabling applicants to submit permits online, track BPLO review status, settle fees, and verify issued Mayor\'s Permits via scannable QR codes.',
+      problem: 'Municipal permit processing often fragments across paper folders, separate cashier slips, and manual authenticity checks without unified applicant tracking.',
+      solution: 'Architected a Laravel + Blade business permit application, BPLO review, fee breakdown, and QR verification portal connected to shared LGU records and private upload storage.',
       stack: ['Laravel', 'PHP 8.3', 'Blade', 'Tailwind CSS', 'Vite', 'MySQL / SQLite'],
       highlights: [
-        'End-to-end staff workflow covering requirement checklist auditing, payment receipt verification, and permit issuance',
-        'Shared database and private upload architecture linking Applicant submissions directly to BPLO reviewers and Inspectors',
-        'LAN-ready local deployment tooling (serve-lan.bat) for resilient municipal office operations'
+        '4-step citizen & staff workflow: Apply Online, Track BPLO Review Status, Settle Fee Breakdown & Download QR-Verified Mayor\'s Permit',
+        'Public QR authenticity verification plus shared database & private upload disk syncing Applicant, BPLO Reviewer, and Inspector portals',
+        'LAN-ready local deployment tooling (serve-lan.bat) for resilient municipal office operations in Bongabong'
       ],
       architecture: [
-        { layer: 'Staff Interface', detail: 'Laravel Blade Templates + Tailwind CSS v4 + Vite Asset Pipeline' },
-        { layer: 'Domain Workflow', detail: 'PHP 8.3 Controllers for Application Review, Requirement Verification & Permit Release' },
+        { layer: 'Municipal Citizen & Staff UI', detail: 'Laravel Blade Templates + Tailwind CSS + Vite Asset Pipeline' },
+        { layer: 'Permit & QR Workflow', detail: 'PHP 8.3 Controllers for Application Review, Fee Settlement & QR Permit Verification' },
         { layer: 'Cross-Portal Bridge', detail: 'Shared Relational Schema & Private Upload Disk synced with Applicant & Inspector Apps' }
       ]
     },
@@ -196,35 +196,35 @@ import { svgIcon } from './icons.js';
       index: '05',
       name: 'QuickStay',
       repo: 'Aberte-m4rlon/quickstay',
-      tagline: 'Three-Sided Property Rental, Inquiry & Direct Messaging Platform',
+      tagline: 'Verified Boarding Houses Across Mindoro — Bedspaces & Landlord Portal',
       categories: ['Full-Stack'],
       layers: ['frontend', 'data'],
-      year: '2025',
+      year: '2026',
       liveUrl: 'https://quickstay-liart.vercel.app',
       repoUrl: 'https://github.com/Aberte-m4rlon/quickstay',
       previewImg: '/previews/quickstay.jpg',
       iframeAllowed: true,
-      summary: 'Laravel accommodation marketplace connecting property owners, renters, and platform administrators with searchable property listings, direct owner-renter messaging, booking inquiries, and stay reviews.',
-      problem: 'Local boarding houses and short-stay rentals often rely on scattered social media posts with no structured search, inquiry tracking, or verified renter feedback.',
-      solution: 'Developed a three-role Laravel + Alpine.js + Flowbite web app unifying property publishing, search filtering, inquiry management, messaging threads, and review moderation.',
+      summary: 'Laravel accommodation marketplace helping students and renters discover verified boarding houses, private rooms, dormitories, and real-time bedspace slots across Oriental & Occidental Mindoro with ID-checked landlords.',
+      problem: 'Students and workers across Mindoro towns rely on scattered social media posts without interactive town maps, live bedspace counts, or landlord verification.',
+      solution: 'Developed a three-role Laravel + Blade hospitality portal featuring municipality/room/budget search, interactive Mindoro boarding house mapping, ID-checked owners, direct messaging, and resident ratings.',
       stack: ['Laravel', 'PHP', 'PostgreSQL', 'Supabase', 'Blade', 'Tailwind CSS', 'Vite'],
       highlights: [
-        'Dedicated Owner, Renter, and Admin portals with curated verified listings across BGC, Makati, Katipunan, Ortigas, Taft, and Cebu',
-        'Integrated owner-to-renter messaging, structured stay inquiries, and resident ratings/reviews',
-        'Overhauled hospitality landing UI backed by Supabase PostgreSQL migrations and seeded listings'
+        'Covers 10 Oriental & Occidental Mindoro towns including Calapan City, San Jose, Pinamalayan, Victoria, Mamburao, and Sablayan',
+        'Interactive Boarding House Map, real-time open bedspace counts, and verified resident reviews across Owner, Renter & Admin portals',
+        'Redesigned hospitality UI backed by Supabase PostgreSQL migrations, municipality filtering, and monthly budget search'
       ],
       architecture: [
-        { layer: 'Interactive UI', detail: 'Blade + Alpine.js + Tailwind CSS Hospitality Showcase & Search' },
-        { layer: 'Marketplace Roles', detail: 'Admin Oversight, Owner Property & Message Controllers, Renter Search & Review Flows' },
+        { layer: 'Interactive Hospitality UI', detail: 'Blade + Vite + Tailwind CSS Mindoro Boarding House Showcase & Map' },
+        { layer: 'Marketplace Roles', detail: 'ID-Checked Owner Property & Inquiry Controllers, Renter Search & Review Flows, Admin Moderation' },
         { layer: 'Persistence', detail: 'Laravel Eloquent ORM + Supabase PostgreSQL / SQLite Fallback + Session Auth' }
       ]
     },
     {
       id: 'games',
       index: '06',
-      name: 'Lumi & Friends — Learn & Play',
+      name: 'Lumi & Friends — Play & Learn Studio',
       repo: 'Aberte-m4rlon/games',
-      tagline: 'Interactive 9-Module Early-Childhood Educational Web Arcade',
+      tagline: 'Ages 3–4 Educational Web Studio · 9 Modules, Daily Quests & XP Progress',
       categories: ['Interactive'],
       layers: ['frontend', 'data'],
       year: '2026',
@@ -232,19 +232,19 @@ import { svgIcon } from './icons.js';
       repoUrl: 'https://github.com/Aberte-m4rlon/games',
       previewImg: '/previews/games.jpg',
       iframeAllowed: true,
-      summary: 'Playful TypeScript/React learning arcade featuring nine interactive mini-games—Alphabet, Numbers, Colors, Shapes, Animals, Tracing, Matching, Memory, and Puzzles—paired with Supabase persistence.',
-      problem: 'Early learners benefit from distraction-free, touch-friendly visual exercises that run immediately in any browser without heavy app-store installs.',
-      solution: 'Crafted nine modular React + TypeScript game engines with clear visual cues, tracing canvases, and cloud-backed progress storage via Supabase.',
+      summary: 'Playful React/TypeScript early-learning studio featuring Lumi voice companion prompts, Daily 3-Game Quests with surprise chest rewards, Lv. XP progression, and 9 modular games across phonics, counting, colors, shapes, tracing, and puzzles.',
+      problem: 'Early learners benefit from distraction-free, touch-friendly visual exercises with gentle gamification that run immediately in any browser.',
+      solution: 'Crafted nine modular React + TypeScript game engines grouped across Words & Letters, Math & Shapes, Colors & Nature, and Brain & Puzzles, complete with XP leveling and Supabase persistence.',
       stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Supabase', 'Lucide'],
       highlights: [
-        '9 self-contained interactive games: Alphabet, Animal, Color, Matching, Memory, Number, Puzzle, Shape, and Tracing',
-        'Clean modular src/games/ architecture making new learning activities fast to author and test',
-        'Supabase integration for persistent learner sessions and progress tracking'
+        'Interactive Play & Learn Studio featuring Daily 3-Game Quests, Lv. XP leveling, surprise chests, and dedicated Parent controls',
+        '9 modular activities across Phonics, Counting, Colors, Geometry, Animals, Matching, Memory, Puzzles & Tracing',
+        'Supabase integration for persistent learner sessions and activity progress tracking'
       ],
       architecture: [
-        { layer: 'Game Modules', detail: '9 Modular TypeScript Game Engines (Tracing, Memory, Puzzle, Matching, Literacy & Numeracy)' },
-        { layer: 'UI & State', detail: 'React + TypeScript + Tailwind CSS Touch-First Interface' },
-        { layer: 'Cloud Sync', detail: 'Supabase JS Client for Progress & Activity Persistence' }
+        { layer: 'Game Modules', detail: '9 Modular TypeScript Game Engines (Phonics, Counting, Tracing, Memory, Puzzle & Matching)' },
+        { layer: 'Studio & Gamification', detail: 'React + TypeScript + Tailwind CSS Touch-First UI with Daily Quests & XP Progression' },
+        { layer: 'Cloud Sync', detail: 'Supabase JS Client for Progress & Parent-Gated Activity Persistence' }
       ]
     }
   ];
